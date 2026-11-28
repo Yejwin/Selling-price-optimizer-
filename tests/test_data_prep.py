@@ -213,6 +213,31 @@ def test_assign_fee_category_sources():
     assert out["fee_category_source"].tolist() == ["title_rule", "bucket_default", "category_map"]
 
 
+def test_amazon_fee_category_override_beats_crosswalk_except_for_title_rules():
+    df = pd.DataFrame({
+        "asin": ["a", "b", "c"],
+        "fee_category": ["Shoes", "Shoes", "Watches"],
+        "fee_category_source": ["category_map", "category_map", "title_rule"],
+        "amazon_fee_category_override": ["Sports - Footwear", "", "Sports - Footwear"],
+    })
+    cw = pd.DataFrame({"fee_category_draft": ["Shoes", "Watches"],
+                       "amazon_fee_category": ["Shoes", "Watches"], "confidence": ["high", "high"]})
+    out = dp.assign_amazon_fee_category(df, cw)
+    assert out["amazon_fee_category"].tolist() == ["Sports - Footwear", "Shoes", "Watches"]
+
+
+def test_crosswalk_and_overrides_use_real_official_names():
+    from src import fees
+    official = set(fees.load_profile().referral)
+    cw = dp.load_crosswalk()
+    assert set(cw["amazon_fee_category"]) <= official
+    cmap = dp.load_category_map()
+    ov = set(cmap["amazon_fee_category_override"].dropna()) - {""}
+    assert ov <= official
+    drafts = set(cmap["fee_category_draft"]) | {r["fee_category"] for r in RULES["rules"]}
+    assert drafts <= set(cw["fee_category_draft"])
+
+
 def test_attach_category_map_keeps_row_count():
     df = dp.add_features(make([("a", "C", 100, 0, 0), ("b", "Unknown", 100, 0, 0)]))
     cmap = pd.DataFrame({"dataset_category": ["C"], "english_name": ["See"], "parent_group": ["P"],

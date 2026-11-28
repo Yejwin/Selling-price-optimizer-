@@ -1,0 +1,113 @@
+# Amazon India seller fees (non-referral parts). Referral fees + closing-fee group membership
+# are GENERATED into config/fees_amazon_in_referral.yaml by src/fee_page_parser.py.
+#
+# Every value below comes from https://sell.amazon.in/fees-and-pricing (accessed 2026-11-28).
+# Tables that the page shows only as IMAGES were transcribed by hand from the image named in
+# `source_image` (downloaded from the page on the same date). confidence values:
+#   official                       - read from page text
+#   official_transcribed_image     - read from an official image; verify against the image if in doubt
+# Unknown values stay TODO. All fees EXCLUDE GST (page: "We will apply 18% GST to all fees").
+
+source_url: https://sell.amazon.in/fees-and-pricing
+date_accessed: "2026-11-28"
+referral_file: config/fees_amazon_in_referral.yaml
+
+gst_on_fees_pct: 18            # confidence: official (page text)
+
+defaults:                      # modelling choices, not facts (documented in README)
+  channel: FC                  # FC | easy_ship | self_ship
+  step_level: standard         # premium_advanced | standard | basic. New sellers start at Standard (page text on payments)
+  region: national             # FC/standard sizes: regional | national. National = higher fee = conservative
+  shipping_charged_to_customer: 0   # closing fee is based on item price INCLUDING shipping charges; 0 = free delivery
+
+# ---------------------------------------------------------------- closing fee ----
+# Bands are on "item price including shipping charges". Edges per the images: 0-300, 301-500,
+# 501-1000, above 1000. Treated as (0,300], (300,500], (500,1000], (1000, inf).
+closing_fee:
+  FC:
+    confidence: official_transcribed_image
+    source_image: Closing_feeFulfilment_center_excluding_Seller_Flex_Sept_26.jpg
+    effective: "2026-09-07"    # image header "Effective September 7th, 2026" -> includes the Sept-2026 increase
+    # Rs 0-300 and 301-500 depend on the category's group (#/A/B and ##/C/D); see referral file.
+    groups:
+      "#": 27     # Standard Fee, 0-300   (also stated in page text)
+      "A": 21     # select categories, 0-300
+      "B": 14     # select categories, 0-300
+      "##": 23    # Standard Fee, 301-500
+      "C": 19     # select categories, 301-500
+      "D": 15     # select categories, 301-500
+    band_501_1000: 30
+    above_1000_standard: 55
+    above_1000_select: 75   # "*" categories (page text list: Chimneys, Refrigerators, Major Appliances - Other products, Home Entertainment - Other products)
+  easy_ship:
+    confidence: official_transcribed_image
+    source_image: Closing_Fee_for_Easy_shipEasyship_Prime_Sept2026.jpg
+    effective: "2026-09-07"
+    all_categories: [{up_to: 300, fee: 2}, {up_to: 500, fee: 23}, {up_to: 1000, fee: 48}, {up_to: null, fee: 79}]
+  self_ship:
+    confidence: official_transcribed_image
+    source_image: Closing_fee_SelfShip_Sept26.pngV2.jpg
+    effective: "2026-09-07"
+    all_categories: [{up_to: 300, fee: 20}, {up_to: 500, fee: 26}, {up_to: 1000, fee: 51}, {up_to: null, fee: 101}]
+  seller_flex: TODO            # image Closing_FeeSeller_Flex_Sept26.jpg not transcribed (not used by this prototype)
+
+# ---------------------------------------------------------- weight handling fee ----
+# Page text: minimum chargeable weight 500 g; charged on the HIGHER of actual and volumetric
+# weight; volumetric kg = L x B x H (cm) / 5000. Heavy & Bulky: > 22.5 kg, longest side > 183 cm,
+# girth > 300 cm (girth = L + 2*(W+H)), or listed large categories.
+# Slab structure (standard size), per shipment:
+#   first_500g | 500g-1kg | 1-2kg | + per additional kg after 2 kg (up to 5 kg) | + per additional kg after 5 kg
+# Partial kilograms are rounded UP. Check: page example "3.5 kg on Easy Ship = 112 + (34 + 34) = 180".
+weight_handling:
+  FC:
+    confidence: official_transcribed_image
+    source_image: FC_WHF_FeePricing26.jpg
+    effective: "2026-03-16"
+    standard_size:
+      premium_advanced:
+        regional: {first_500g: 37, to_1kg: 52, to_2kg: 76, per_kg_2_to_5: 24, per_kg_above_5: 13}
+        national: {first_500g: 63, to_1kg: 83, to_2kg: 120, per_kg_2_to_5: 34, per_kg_above_5: 18}
+      standard:
+        regional: {first_500g: 39, to_1kg: 54, to_2kg: 78, per_kg_2_to_5: 24, per_kg_above_5: 13}
+        national: {first_500g: 65, to_1kg: 85, to_2kg: 122, per_kg_2_to_5: 34, per_kg_above_5: 18}
+      basic:
+        regional: {first_500g: 42, to_1kg: 58, to_2kg: 82, per_kg_2_to_5: 24, per_kg_above_5: 13}
+        national: {first_500g: 69, to_1kg: 89, to_2kg: 126, per_kg_2_to_5: 34, per_kg_above_5: 18}
+    heavy_bulky:
+      confidence: official_transcribed_image
+      source_image: FC_HB_WHF_FeePricing26.jpg
+      first_12kg:
+        premium_advanced: {local: 108, regional: 158, national: 298}
+        standard: {local: 110, regional: 160, national: 300}
+        basic: {local: 114, regional: 164, national: 304}
+      per_kg_12_to_25: {local: 6, regional: 10, national: 18}
+      per_kg_above_25: {local: 5, regional: 6, national: 12}
+  easy_ship:
+    confidence: official_transcribed_image
+    source_image: ES_WHF_FeePricing26.jpg
+    effective: "2026-03-16"
+    # Flat fee (no regional/national split). Note: a page TEXT example ("Easy Ship regional 800 g =
+    # INR 68 = 51 + 17") contradicts this dated image; we follow the image.
+    standard_size:
+      premium_advanced: {first_500g: 53, to_1kg: 73, to_2kg: 110, per_kg_2_to_5: 34, per_kg_above_5: 18}
+      standard: {first_500g: 55, to_1kg: 75, to_2kg: 112, per_kg_2_to_5: 34, per_kg_above_5: 18}
+      basic: {first_500g: 59, to_1kg: 79, to_2kg: 116, per_kg_2_to_5: 34, per_kg_above_5: 18}
+  self_ship: 0                 # page text: no Amazon shipping fee; seller pays own courier (an input to the model)
+  seller_flex: TODO
+
+# --------------------------------------------------------------- other FC fees ----
+pick_and_pack:                 # FC only, per unit sold. confidence: official (page text)
+  standard_first_kg: 17        # "Rs 17 for Standard items up to 1kg"
+  standard_per_kg_1_to_5: 5    # "Rs 5 for each additional kilogram up to 5kg"
+  standard_per_5kg_above_5: 2  # "Rs 2 for each additional 5kg thereafter"
+  heavy_bulky_per_unit: 26     # "Heavy and Bulky items are charged at Rs 26 per unit sold"
+
+storage:                       # FC only. confidence: official (page text)
+  per_cubic_foot_per_month: 50
+
+# Page worked examples (used as unit tests in tests/test_fees.py):
+#   referral: Dried fruits Rs 750 x 0% = 0; Apparel - Baby Rs 1,450 x 7% = 101.5
+#   closing FC: Beverages Rs 249 (Group #) = 27; Shorts Rs 450 (Group D) = 15
+#   closing Easy Ship: Sandals Rs 299 = 2; Rs 450 = 23
+#   closing Self Ship: Face wash Rs 299 = 20; Shirt Rs 499 = 26
+#   weight FC: 700 g book, regional = 54. Easy Ship: 350 g = 55; 3.5 kg = 180

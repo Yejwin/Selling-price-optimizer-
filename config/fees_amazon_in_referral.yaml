@@ -1,0 +1,3215 @@
+# GENERATED from the official Amazon India fee page snapshot. Do not edit by hand.
+source_url: https://sell.amazon.in/fees-and-pricing
+date_accessed: '2026-11-28'
+confidence: official
+generated_by: python -m src.fee_page_parser (do not edit by hand)
+notes:
+- 'Referral fee = item price x pct of the band the WHOLE price falls in (page example: Apparel - Baby at Rs 1,450 x 7% = Rs
+  101.5). Not marginal.'
+- 'Bands: up_to is inclusive (''<= 1,000''); the next band starts above it (''> 1,000'').'
+- 'Page footnote: fees exclude GST; 18% GST applies to all fees.'
+- 'Duplicate rows dropped (identical rules): [''Musical Instruments - Other products'']'
+- closing_group_* come from the page's group lists (text). Group-list names were matched to referral names via CLOSING_GROUP_ALIASES
+  in src/fee_page_parser.py. Categories in no list get the 'Standard Fee' column (#/##), as labelled in the official closing-fee
+  image.
+- 'Closing-group note: group #: ''Home Entertainment Others'' has no referral category on the page (ignored)'
+- 'Closing-group note: group ##: ''Home Entertainment Others'' has no referral category on the page (ignored)'
+- 'Closing-group note: group above_1000_select: ''Home Entertainment – Other products'' has no referral category on the page
+  (ignored)'
+referral:
+- section: Automotive, Car & Accessories
+  category: Automotive - Helmets & Riding Gloves
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Automotive, Car & Accessories
+  category: Automotive - Tyres & Rims
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 7.0
+  effective: from June 10,2026
+  superseded:
+  - valid: until June 9,2026
+    bands:
+    - up_to: 1000.0
+      pct: 0.0
+    - up_to: null
+      pct: 3.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Automotive, Car & Accessories
+  category: Automotive Vehicles - 2-Wheelers, 4-Wheelers and Electric Vehicles
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 50000.0
+    pct: 5.0
+  - up_to: null
+    pct: 2.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Automotive, Car & Accessories
+  category: Automotive – Car and Bike parts, Brakes, Styling and body fittings, Transmission, Engine parts, Exhaust systems,
+    Interior fitting, Suspension and Wipers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 16.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Automotive, Car & Accessories
+  category: Automotive – Cleaning kits (Sponges, Brush, Duster, Cloths and liquids), Car interior & exterior care (Waxes,
+    polish, Shampoo and other), Car and Bike Lighting and Paints
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 13.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Automotive, Car & Accessories
+  category: Automotive Accessories (Floor Mats, Seat/Car/Bike Covers) and Riding Gear (Face Covers and Gloves)
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 14.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Automotive, Car & Accessories
+  category: Vehicle Tools and Appliances
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Automotive, Car & Accessories
+  category: Oils, Lubricants
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 11.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Automotive, Car & Accessories
+  category: Automotive – Batteries and air fresheners
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Automotive, Car & Accessories
+  category: Car Electronics Devices
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: 500.0
+    pct: 7.5
+  - up_to: 1000.0
+    pct: 9.5
+  - up_to: null
+    pct: 12.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Automotive, Car & Accessories
+  category: Car Cradles, Lens Kits & Tablet Cases
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 5.0
+  - up_to: null
+    pct: 28.5
+  closing_group_0_300: '#'
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Automotive, Car & Accessories
+  category: Car Electronics Accessories
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 5.0
+  - up_to: null
+    pct: 15.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Baby Products, Toys & Education
+  category: Toys - Drones
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 30.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Baby Products, Toys & Education
+  category: Toys - Party Supplies, Balloons, Banners, Masks, Confetti, Birthday Celebration
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.5
+  closing_group_0_300: B
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Baby Products, Toys & Education
+  category: Toys - Games and Puzzles, Boards Games, Adult Games and Building Sets
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Baby Products, Toys & Education
+  category: Toys - Infant and Pre-school Toys (Electronic and Non-Electronic)
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 11.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Baby Products, Toys & Education
+  category: Toys - Outdoor, Activity and Sports Toys
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 10.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Baby Products, Toys & Education
+  category: Toys - Plush Toys, Action Figures and Dolls
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 10.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Baby Products, Toys & Education
+  category: Toys - Remote and Non-Remote Controlled Vehicles and Vehicle Sets
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Baby Products, Toys & Education
+  category: Toys - STEM, Art and Craft, Learning and Development Toys
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 11.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Baby Products, Toys & Education
+  category: Baby Hardlines - Swings, Bouncers and Rockers, Carriers, Walkers, Baby Safety - Guards and Locks, Baby Room Décor,
+    Baby Furniture, Baby Car Seats and Accessories
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 6.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Baby Products, Toys & Education
+  category: Baby Strollers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 9.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Baby Products, Toys & Education
+  category: Baby and Kids-Furniture and Home Décor
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Baby Products, Toys & Education
+  category: Baby-Walker
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 5.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Baby Products, Toys & Education
+  category: Baby - Diapers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 9.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Books, Music, Movies, Video Games, Entertainment
+  category: Books
+  bands:
+  - up_to: 250.0
+    pct: 0.0
+  - up_to: 500.0
+    pct: 2.0
+  - up_to: 1000.0
+    pct: 4.0
+  - up_to: null
+    pct: 13.5
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Books, Music, Movies, Video Games, Entertainment
+  category: School Textbook Bundles
+  bands:
+  - up_to: 250.0
+    pct: 2.0
+  - up_to: 1000.0
+    pct: 3.0
+  - up_to: 1500.0
+    pct: 4.0
+  - up_to: null
+    pct: 4.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Books, Music, Movies, Video Games, Entertainment
+  category: Video Games - Consoles
+  bands:
+  - up_to: 500.0
+    pct: 7.0
+  - up_to: 1000.0
+    pct: 5.0
+  - up_to: null
+    pct: 9.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Books, Music, Movies, Video Games, Entertainment
+  category: Video Games - Accessories
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 5.0
+  - up_to: null
+    pct: 13.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Books, Music, Movies, Video Games, Entertainment
+  category: Video Games - Online Game Services
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 2000.0
+    pct: 2.0
+  - up_to: null
+    pct: 3.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Books, Music, Movies, Video Games, Entertainment
+  category: Movies
+  bands:
+  - up_to: 500.0
+    pct: 6.5
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 6.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Books, Music, Movies, Video Games, Entertainment
+  category: Music
+  bands:
+  - up_to: 500.0
+    pct: 6.5
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 6.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Books, Music, Movies, Video Games, Entertainment
+  category: Musical Instruments - DJ & VJ Equipment, Recording and Computer, Cables & Leads, PA & Stage
+  bands:
+  - up_to: 300.0
+    pct: 6.0
+  - up_to: 500.0
+    pct: 4.5
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 11.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Books, Music, Movies, Video Games, Entertainment
+  category: Musical Instruments - Microphones
+  bands:
+  - up_to: 300.0
+    pct: 9.5
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 11.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Books, Music, Movies, Video Games, Entertainment
+  category: Musical Instruments - Keyboards
+  bands:
+  - up_to: 500.0
+    pct: 8.0
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Books, Music, Movies, Video Games, Entertainment
+  category: Musical Instruments - Guitars
+  bands:
+  - up_to: 500.0
+    pct: 10.0
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 10.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Industrial, Medical, Scientific Supplies & Office Products
+  category: Masks
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Industrial, Medical, Scientific Supplies & Office Products
+  category: Personal Care Appliances - Weighing Scales and Fat Analyzers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 13.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Industrial, Medical, Scientific Supplies & Office Products
+  category: 3D Printers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Industrial, Medical, Scientific Supplies & Office Products
+  category: Business and Industrial Supplies - Scientific Supplies
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 15000.0
+    pct: 11.5
+  - up_to: null
+    pct: 7.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Industrial, Medical, Scientific Supplies & Office Products
+  category: Business & Industrial Supplies - Commercial, Food Handling Equipment and Health Supplies
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 5.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Industrial, Medical, Scientific Supplies & Office Products
+  category: Business and Industrial Supplies - Electrical Testing, Dimensional Measurement, Thermal Printers, Barcode Scanners
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 6.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Industrial, Medical, Scientific Supplies & Office Products
+  category: Power & Hand Tools and Water Dispensers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 10.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Industrial, Medical, Scientific Supplies & Office Products
+  category: Stethoscopes
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 10.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Industrial, Medical, Scientific Supplies & Office Products
+  category: Packing materials
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 5.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Industrial, Medical, Scientific Supplies & Office Products
+  category: Office products - Office supplies
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 13.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Industrial, Medical, Scientific Supplies & Office Products
+  category: Office products - Electronic Devices
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 11.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Industrial, Medical, Scientific Supplies & Office Products
+  category: Office products - Arts and Crafts
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 5.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Industrial, Medical, Scientific Supplies & Office Products
+  category: Office products - Writing Instruments
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 14.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Accessories
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 19.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Sweat Shirts and Jackets
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 18.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Shorts
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 24.0
+  closing_group_0_300: A
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Baby
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 7.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Ethnic wear
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 16.5
+  closing_group_0_300: '#'
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Other innerwear
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 18.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Sleepwear
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 19.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Sarees and Dress Materials
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 15.0
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Men's T-shirts (except Polos, Tank tops and full sleeve tops)
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 23.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Women’s Innerwear and Lingerie
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 18.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Dress
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 19.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Shirts
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 21.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Socks and Stockings
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 19.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Apparel - Thermals
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 19.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Pants - Trousers, Jeans, Trackpants and Leggings
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 19.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Backpacks, Laptop Sleeves and Bags
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 14.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Eyewear - Sunglasses, Frames and zero power eye glasses
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 18.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Fashion Jewellery
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 22.5
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Fine Jewellery - Gold Coins
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 6.0
+  closing_group_0_300: B
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Fine Jewellery - studded
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 13.0
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Fine Jewellery - unstudded and solitaire
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 5.0
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Silver Jewellery
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 13.0
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Silver Coins & Bars
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 6.0
+  closing_group_0_300: B
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Handbags
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Luggage - Suitcase & Trolleys
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 5.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Luggage - Travel Accessories
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Flip Flops, Fashion Sandals and Slippers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 15.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Kids shoes
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 16.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Shoes
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Wallets
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 14.0
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Clothing, Fashion, Fashion Accessories, Jewellery, Luggage, Shoes
+  category: Watches
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 15.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Camera Lenses
+  bands:
+  - up_to: 1000.0
+    pct: 7.0
+  - up_to: null
+    pct: 10.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Camera and Camcorder
+  bands:
+  - up_to: 1000.0
+    pct: 5.0
+  - up_to: 19000.0
+    pct: 7.0
+  - up_to: 49000.0
+    pct: 9.0
+  - up_to: null
+    pct: 7.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Camera Accessories
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 5.0
+  - up_to: null
+    pct: 13.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Cases, Covers and Skins, and Screen Guards
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 25.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Accessories - Electronics, PC and Wireless
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 5.0
+  - up_to: null
+    pct: 17.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Electronic Devices (except TV, Camera & Camcorder, Camera Lenses and Accessories, GPS Devices, Speakers)
+  bands:
+  - up_to: 1000.0
+    pct: 9.0
+  - up_to: null
+    pct: 11.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: GPS Devices
+  bands:
+  - up_to: 300.0
+    pct: 13.5
+  - up_to: 500.0
+    pct: 12.5
+  - up_to: null
+    pct: 13.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Hard Disks
+  bands:
+  - up_to: 1000.0
+    pct: 9.5
+  - up_to: null
+    pct: 12.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Headsets, Headphones and Earphones
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 18.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Keyboards and Mouse
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 5.0
+  - up_to: null
+    pct: 17.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Kindle Accessories
+  bands:
+  - up_to: null
+    pct: 25.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: not listed -> Standard Fee column (#/##)
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Laptop and Camera Battery
+  bands:
+  - up_to: 300.0
+    pct: 14.0
+  - up_to: 500.0
+    pct: 12.5
+  - up_to: 1000.0
+    pct: 14.0
+  - up_to: null
+    pct: 15.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Laptops
+  bands:
+  - up_to: null
+    pct: 6.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Desktops
+  bands:
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Monitors
+  bands:
+  - up_to: 1000.0
+    pct: 6.5
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Mobile phones
+  bands:
+  - up_to: null
+    pct: 5.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Tablets (including Graphic Tablets)
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: 12000.0
+    pct: 6.0
+  - up_to: null
+    pct: 10.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Scanners and Printers
+  bands:
+  - up_to: 1000.0
+    pct: 9.0
+  - up_to: null
+    pct: 10.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Memory Cards
+  bands:
+  - up_to: 500.0
+    pct: 16.0
+  - up_to: 1000.0
+    pct: 5.0
+  - up_to: null
+    pct: 16.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Speakers
+  bands:
+  - up_to: 500.0
+    pct: 11.0
+  - up_to: 1000.0
+    pct: 11.5
+  - up_to: null
+    pct: 14.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Power Banks and Chargers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 20.5
+  closing_group_0_300: '#'
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Smart Watches and Accessories
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 5.0
+  - up_to: null
+    pct: 17.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: PC Components - RAM and Motherboards
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: null
+    pct: 5.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Entertainment Collectibles
+  bands:
+  - up_to: 300.0
+    pct: 13.0
+  - up_to: null
+    pct: 17.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: not listed -> Standard Fee column (#/##)
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Software products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 2000.0
+    pct: 7.5
+  - up_to: null
+    pct: 9.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Cables and Adapters - Electronics, PC and Wireless
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 20.0
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Musical Instruments - Other products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 11.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Television
+  bands:
+  - up_to: null
+    pct: 6.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Modems & Networking Devices
+  bands:
+  - up_to: null
+    pct: 14.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: USB Flash Drives - Pen Drives
+  bands:
+  - up_to: null
+    pct: 16.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Landline Phones
+  bands:
+  - up_to: null
+    pct: 7.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Electronics (Camera, Mobile, PC, Wireless) & Accessories
+  category: Projectors, Home Theatre Systems, Binoculars and Telescopes
+  bands:
+  - up_to: null
+    pct: 6.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Grocery, Food & Pet Supplies
+  category: Grocery - Herbs and Spices
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Grocery, Food & Pet Supplies
+  category: Grocery - Dried fruits and nuts
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 9.0
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Grocery, Food & Pet Supplies
+  category: Grocery - Hampers and gifting
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 11.5
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Grocery, Food & Pet Supplies
+  category: Grocery & Gourmet - Oils
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 5.0
+  closing_group_0_300: B
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Grocery, Food & Pet Supplies
+  category: Grocery and Gourmet - Beverages
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 10.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Grocery, Food & Pet Supplies
+  category: Pet Foods
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 6.5
+  - up_to: null
+    pct: 9.5
+  closing_group_0_300: '#'
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Grocery, Food & Pet Supplies
+  category: Pet - Aquatics Supplies
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 14.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Grocery, Food & Pet Supplies
+  category: Pet Accessories including Apparel, Collar, Leash and Harness
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Grocery, Food & Pet Supplies
+  category: Pet comforters including Bed, Feeder, Cages, Carriers, Crates, Kennels and Doors
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Grocery, Food & Pet Supplies
+  category: Pet Essentials including Health Care, Grooming Aids, Shower and Bath Supplies, Supplements and Vitamins, Tick
+    and Flea Control, Dental Care
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 14.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Beauty - Fragrance
+  bands:
+  - up_to: 500.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 14.0
+  - up_to: null
+    pct: 10.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Beauty - Haircare, Bath and Shower
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Beauty - Makeup
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 7.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Luxury Beauty
+  bands:
+  - up_to: 500.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 9.0
+  - up_to: null
+    pct: 10.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Face Wash
+  bands:
+  - up_to: 500.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 9.0
+  - up_to: null
+    pct: 9.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Moisturizer cream
+  bands:
+  - up_to: 500.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 9.0
+  - up_to: null
+    pct: 9.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Sunscreen
+  bands:
+  - up_to: 500.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 9.0
+  - up_to: null
+    pct: 9.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Deodrants
+  bands:
+  - up_to: 500.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 6.5
+  - up_to: null
+    pct: 7.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Facial steamers
+  bands:
+  - up_to: 500.0
+    pct: 0.0
+  - up_to: null
+    pct: 7.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Personal Care Appliances - Grooming and Styling
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 9.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Personal Care Appliances - Electric Massagers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 14.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Personal Care Appliances - Glucometer and Glucometer Strips
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 5.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Personal Care Appliances - Thermometers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 10.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Personal Care Appliances - Blood Pressure Monitors
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 7.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Personal Care Appliances - Electric Pain Relief Devices (Electric Heating Pads, Electric Hot Water Bags, EMS,
+    Tens)
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 7.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Personal Care Appliances - Electric Tooth brush, Oral Irrigators and Accessories
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 7.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Health and Household - Sports Nutrition and Meal Replacement Shakes
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: 500.0
+    pct: 9.0
+  - up_to: null
+    pct: 9.5
+  closing_group_0_300: '#'
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Health and Household - Medical Equipment, Sexual Wellness, Adult Incontinence, Elderly Care
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 2.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Health and Household - Ayurvedic, Homeopathic and Alternate Medicine products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 7.0
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Health and Household - Household Cleaning, Laundry, Air Fresheners, Personal Hygiene (Hand Wash )
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Feminine Hygiene and Care
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Health and Household - Vitamins & Mineral Health Supplements
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: 500.0
+    pct: 9.0
+  - up_to: 1000.0
+    pct: 10.5
+  - up_to: null
+    pct: 11.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Body Support - Wearables and Soft Aids
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 2.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: OTC Medicine
+  bands:
+  - up_to: 500.0
+    pct: 12.0
+  - up_to: null
+    pct: 15.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Health, Beauty, Personal Care & Personal Care Appliances
+  category: Pharmacy - Prescription Medicines
+  bands:
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Bean Bags & Inflatables
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Rugs and Doormats
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 9.0
+  closing_group_0_300: A
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Mattresses
+  bands:
+  - up_to: 500.0
+    pct: 25.5
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 20000.0
+    pct: 16.0
+  - up_to: null
+    pct: 13.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Clocks
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 10.0
+  closing_group_0_300: '#'
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Wall Art
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 13.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Home Fragrance and Candles
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Bedsheets, Blankets and covers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.5
+  closing_group_0_300: '#'
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Home furnishing (Excluding curtain and curtain accessories)
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 11.0
+  closing_group_0_300: '#'
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Home improvement - Accessories
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 13.5
+  closing_group_0_300: A
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Office Furniture - Study Table, Office and Gaming Chairs
+  bands:
+  - up_to: 500.0
+    pct: 16.5
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 15000.0
+    pct: 15.5
+  - up_to: null
+    pct: 11.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Tiles & Flooring Accessories
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Wires (Electrical Wires/cables for house wiring, adhoc usage)
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: null
+    pct: 10.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Home Storage (Excluding Kitchen Containers, Boxes, Bottles, and Kitchen Storage)
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 15.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Home Improvement - Wallpapers and Wallpaper Accessories
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 6.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Home Decor Products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 17.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Wall Paints and Tools
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 6.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Home - Waste & Recycling
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Craft materials
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 5.0
+  closing_group_0_300: A
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Water Purifier and Accessories
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 5000.0
+    pct: 6.5
+  - up_to: null
+    pct: 7.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Water Heaters and Accessories
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 5000.0
+    pct: 8.0
+  - up_to: null
+    pct: 9.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Home improvement - Kitchen & Bath (Fittings, accessories), Cleaning Supplies, Electricals, Hardware, Building
+    Materials
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Sanitaryware - Toilets, Bathtubs, Basins/Sinks, Bath Mirrors & Vanities, and Shower Enclosures/partitions
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 10000.0
+    pct: 8.0
+  - up_to: null
+    pct: 6.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Home Safety and Security Systems
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 6.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Inverter and Batteries
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 4.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Cleaning and Home Appliances
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 5000.0
+    pct: 7.5
+  - up_to: null
+    pct: 8.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Ladders
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Indoor Lighting – Wall, ceiling fixture lights, lamp bases, lamp shades and Smart Lighting
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Doors and Windows (wooden, metal, PVC/UPVC Doors & Windows)
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 5000.0
+    pct: 6.0
+  - up_to: null
+    pct: 2.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: LED Bulbs and Battens
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 14.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Cushion Covers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 10.0
+  closing_group_0_300: '#'
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Curtains and Curtain Accessories
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 16.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Slipcovers and Kitchen Linens
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 15.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Safes and Lockers with Locking Mechanism
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Lawn & Garden - Solar Panels
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 2.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Lawn & Garden - Leaf blower and Water pump
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 6.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Lawn & Garden- Chemical Pest Control, Bird control, Plant protection, Foggers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 9.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Lawn & Garden - Solar Devices (Panels, Inverters, Charge controller, Battery, Lights, Solar gadgets)
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Lawn and Garden - Plants, Seeds, Bulbs and Gardening Tools
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 11.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Home, Décor, Home Improvement, Furniture, Outdoor, Lawn & Garden
+  category: Lawn & Garden - Outdoor equipments (Saws, Lawn Mowers, Cultivator, Tiller, String Trimmers, Water Pumps, Generators,
+    Barbeque Grills, Greenhouses)
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 6.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Kitchen, Large & Small Appliances
+  category: Kitchen - Glassware & Ceramicware
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Kitchen, Large & Small Appliances
+  category: Kitchen - Gas Stoves & Pressure Cookers
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 1500.0
+    pct: 6.0
+  - up_to: null
+    pct: 10.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Kitchen, Large & Small Appliances
+  category: Containers, Boxes, Bottles, and Kitchen Storage
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Kitchen, Large & Small Appliances
+  category: Cookware, Tableware & Dinnerware
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Kitchen, Large & Small Appliances
+  category: Kitchen Tools & Supplies - Choppers, Knives, Bakeware & Accessories
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Kitchen, Large & Small Appliances
+  category: Major Appliances Accessories
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 16.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Kitchen, Large & Small Appliances
+  category: Chimneys
+  bands:
+  - up_to: null
+    pct: 9.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: true
+  closing_group_source: listed
+- section: Kitchen, Large & Small Appliances
+  category: Refrigerators
+  bands:
+  - up_to: null
+    pct: 5.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: true
+  closing_group_source: listed
+- section: Kitchen, Large & Small Appliances
+  category: Small Appliances
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 5000.0
+    pct: 4.5
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Kitchen, Large & Small Appliances
+  category: Fans and Robotic Vacuums
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 5000.0
+    pct: 7.0
+  - up_to: null
+    pct: 8.0
+  effective: from June 10,2026
+  superseded:
+  - valid: until June 9,2026
+    bands:
+    - up_to: 1000.0
+      pct: 0.0
+    - up_to: 5000.0
+      pct: 4.5
+    - up_to: null
+      pct: 8.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Sports, Gym & Sporting Equipment
+  category: Bicycles
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 6.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Sports, Gym & Sporting Equipment
+  category: Gym Equipments
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 35000.0
+    pct: 12.0
+  - up_to: null
+    pct: 10.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Sports, Gym & Sporting Equipment
+  category: Sports - Footwear
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 16.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Sports, Gym & Sporting Equipment
+  category: Sports - Cricket and Badminton Equipments, Tennis, Table Tennis, Squash, Football, Volleyball, Basketball, Throwball
+    and Swimming
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Sports, Gym & Sporting Equipment
+  category: Sports - Cricket Bats, Badminton Racquets, Tennis Racquets, Pickleball Paddles, Squash Racquets and TT Tables
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 7.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Sports, Gym & Sporting Equipment
+  category: Sports Collectibles
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: null
+    pct: 17.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Coin Collectibles
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: null
+    pct: 15.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Furniture - Other products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 15000.0
+    pct: 15.5
+  - up_to: null
+    pct: 11.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Toys - Other Products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 11.5
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Grocery and Gourmet - Other products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 9.0
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Office - Other products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 11.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Beauty - Other Products
+  bands:
+  - up_to: 500.0
+    pct: 0.0
+  - up_to: null
+    pct: 9.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Health and Household - Other Products
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: null
+    pct: 11.5
+  closing_group_0_300: '#'
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Business & Industrial Supplies - Other Products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 15000.0
+    pct: 8.0
+  - up_to: null
+    pct: 5.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Kitchen - Other Products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Video Games - Other products
+  bands:
+  - up_to: 300.0
+    pct: 0.0
+  - up_to: 1000.0
+    pct: 5.0
+  - up_to: null
+    pct: 12.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Lawn and Garden - Other products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 15000.0
+    pct: 10.0
+  - up_to: null
+    pct: 5.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Luggage - Other products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 8.0
+  closing_group_0_300: B
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Baby - Other Products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 7.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Pet - Other Products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 12.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Apparel - Other Products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 19.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Home - other products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 18.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Home improvement - other products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 13.5
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Indoor Lighting - Others
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 16.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Sports - Other products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 13.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Major Appliances - Other products
+  bands:
+  - up_to: null
+    pct: 5.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: true
+  closing_group_source: listed
+- section: Others
+  category: Personal Care Appliances - Other products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 7.5
+  closing_group_0_300: '#'
+  closing_group_301_500: D
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Automotive - Other products
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 16.0
+  closing_group_0_300: A
+  closing_group_301_500: C
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: Others
+  category: Consumable Physical Gift Card
+  bands:
+  - up_to: null
+    pct: 5.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: not listed -> Standard Fee column (#/##)
+- section: Others
+  category: E-mail Gift Card
+  bands:
+  - up_to: null
+    pct: 0.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: not listed -> Standard Fee column (#/##)
+- section: Others
+  category: Warranty Services
+  bands:
+  - up_to: 300.0
+    pct: 10.0
+  - up_to: 500.0
+    pct: 29.0
+  - up_to: null
+    pct: 30.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: New Fee Categories
+  category: Breast pumps
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 7.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: New Fee Categories
+  category: Diaper bags
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 7.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: New Fee Categories
+  category: Gym Weights
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 5.5
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: New Fee Categories
+  category: Large Furniture - Sofa, Beds, Wardrobes, Recliners, Living & Dining room chairs and tables
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: 15000.0
+    pct: 15.5
+  - up_to: null
+    pct: 11.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: New Fee Categories
+  category: Netting Cover
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 5.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: New Fee Categories
+  category: Shelfs, Cabinets, Racks & Item Stands
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 13.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+- section: New Fee Categories
+  category: 'Health and Household – Regulated Healthcare: Menstrual Cups, Contact Lenses, Diagnostic Kits, Pain Relief'
+  bands:
+  - up_to: 1000.0
+    pct: 0.0
+  - up_to: null
+    pct: 2.0
+  closing_group_0_300: '#'
+  closing_group_301_500: '##'
+  closing_above_1000_select: false
+  closing_group_source: listed
+closing_fee_groups:
+  '#':
+    title: 'For items priced between INR 0–300, ₹27 closing fee applies to select fee categories (Group #)'
+    members:
+    - Apparel - Baby
+    - Apparel - Dress
+    - Apparel - Ethnic Wear
+    - Apparel - Shirts
+    - Apparel - Socks & Stockings
+    - Apparel - Thermals
+    - Automotive - Batteries and Air fresheners
+    - Automotive - Car and Bike parts, Brakes, Styling and body fittings, Transmission, Engine parts, Exhaust systems, Interior
+      fitting, Suspension and Wipers
+    - Baby - Diapers
+    - Baby - Other Products
+    - Baby & kids-Furniture and home decor
+    - Baby Hardlines - Swings, Bouncers and Rockers, Carriers, Walkers Baby Safety - Guards & Locks Baby Room Decor Baby Furniture
+      Baby Car Seats & Accessories
+    - Baby Strollers
+    - Baby-Walker
+    - Backpacks
+    - Bean bags & inflatables
+    - Beauty - Haircare, Bath & Shower
+    - Beauty - Make-up
+    - Bedsheets, Blankets and Covers
+    - Bicycles
+    - Body Support - Wearables & Soft Aids
+    - Breast pumps
+    - Camera & Camcorder
+    - Camera Accessories
+    - Camera Lenses
+    - Car Cradles, Lens Kits and Tablet Cases
+    - Car Electronics Accessories
+    - Car Electronics Devices
+    - Chimneys
+    - Cleaning and Home Appliances
+    - Clocks
+    - Coins Collectibles
+    - Cushion Covers
+    - Desktops
+    - Diaper bags
+    - Doors and Windows (wooden, metal, PVC/UPVC Doors & Windows)
+    - Electronic Devices (Excluding TV, Camera & Camcorder, Camera Lenses & Accessories, GPS Devices, Speakers)
+    - Face Wash
+    - Facial Steamers
+    - Fans and Robotic Vacuums
+    - Feminine Hygiene and Care
+    - Flipflops
+    - Gas Stoves and Pressure Cookers
+    - Glassware and Ceramicware
+    - GPS Devices
+    - Grocery and Gourmet - Beverages
+    - Grooming and Styling
+    - Guitars
+    - Gym Equipment
+    - Gym Weights
+    - Handbags
+    - Hard Disks
+    - Headphones
+    - Health and Household - Other Products
+    - Health and Household – Regulated Healthcare Menstrual Cups, Contact Lenses, Diagnostic Kits, Pain Relief
+    - Health and Household - Sports Nutrition and meal replacement shakes
+    - Home Entertainment Others
+    - Home furnishing (Excluding Curtain and Curtain Accessories)
+    - Home Safety & Security Systems
+    - Inverter and Batteries
+    - Keyboards
+    - Keyboards & Mouses
+    - Kid Shoes
+    - Kitchen - Containers and Storage
+    - Kitchen - Cookware, Tableware & Dinnerware
+    - Kitchen - Other Products
+    - Kitchen - Tools, Supplies & Accessories
+    - Kitchen & Bath (Fittings, accessories), Cleaning Supplies, Electricals, Hardware, Building Materials
+    - Landline Phones
+    - Laptop and Camera Battery
+    - Laptop Sleeves and Bags
+    - Laptops
+    - Large Appliances - Refrigerators
+    - Large Furniture - Sofa, Beds, Wardrobes, Recliners, Living & Dining room chairs and tables
+    - Lawn and Garden - Outdoor equipment, mowers and power tools
+    - Luxury Beauty
+    - Major appliance accessories
+    - Major Appliances - Other Products
+    - Mattresses
+    - Memory Cards
+    - Mobile Phones
+    - Modems & Networking Devices
+    - Moisturizer cream
+    - Monitors
+    - Movies
+    - Music
+    - Musical Instruments - DJ & VJ Equipment, Recording and Computer, Cables & Leads, PA & Stage
+    - Musical Instruments - Microphones
+    - Musical Instruments - Other Products
+    - NETTING COVER
+    - Office Furniture - study table, office and Gaming chairs
+    - Office Products - Arts and Crafts
+    - Office Products - Writing Instruments
+    - OTC Medicine
+    - Other - Furniture
+    - Pants - Trousers, Jeans, Trackpants & leggings
+    - PC Components - RAM & Motherboards
+    - Pen Drives
+    - Personal Care Appliances - Blood Pressure Monitors
+    - Personal Care Appliances - Electric Massagers
+    - Personal Care Appliances - Electric Pain Relief Devices (Electric Heating Pads, Electric Hot Water Bags, EMS, Tens)
+    - Personal Care Appliances - Electric Tooth brush, Oral Irrigators & Accessories
+    - Personal Care Appliances - Glucometer and Glucometer Strips
+    - Personal Care Appliances - Other Products
+    - Personal Care Appliances - Thermometers
+    - Personal Care Appliances - Weighing Scales and Fat Analyzers
+    - Pet - Aquatics Supplies
+    - Pet Accessories including Apparel, Collar, Leash & Harness
+    - Pet comforters including Bed, Feeder, Cages, Carriers, Crates, Kennels & Doors
+    - Pet essentials including Health Care, Grooming Aids, Shower & Bath Supplies, Supplements & Vitamins, Tick & Flea Control,
+      Dental Care
+    - Pet Food
+    - Power Banks & Chargers
+    - Power, Hand Tool and Water Dispenser
+    - Prescription Medicines
+    - Projectors, Home Theatre Systems, Binoculars and Telescopes
+    - Safes and Lockers
+    - Sanitaryware - Toilets, Bathtubs, Basins/Sinks, Bath Mirrors & Vanities, and Shower Enclosures/partitions
+    - Scanners and Printers
+    - School Textbook Bundles
+    - Shelfs, Cabinets, Racks & Item Stands
+    - Shoes
+    - Small Appliances
+    - Smart Watches and Accessories
+    - Speakers
+    - Sports - Cricket and Badminton Equipment, Tennis, Table Tennis, Squash, Football, Volleyball, Basketball, Throwball,
+      Swimming
+    - Sports - Cricket Bats, Badminton Racquets, Tennis Racquets, Pickleball Paddles, Squash Racquets and TT Tables
+    - Sports - Footwear
+    - Sports - Other Products
+    - Sports Collectibles
+    - Stethoscope
+    - Suitcase & Trolleys
+    - Sunscreen
+    - Tablets
+    - Televisions
+    - Tiles & Flooring Accessories
+    - Toys - Drones
+    - Toys - Games & Puzzles, Boards Games, Adult Games and Construction Toys
+    - Toys - Infant and Pre-school Toys (Electronic and Non-Electronic)
+    - Toys - Outdoor, Activity and Sports Toys
+    - Toys - Plush Toys, Action Figures and Dolls
+    - Toys - Remote and Non-Remote-Controlled Vehicles & Vehicle Sets
+    - Toys - STEM, Art and Craft, learning and development Toys
+    - Travel Accessories
+    - Video Games - Online game services
+    - Video Games - Other Products
+    - Video Games Accessories
+    - Video Games Consoles
+    - Vitamins & Mineral Health Supplements
+    - Warranty
+    - Watches
+    - Water Heaters and Accessories
+    - Water Purifier and Accessories
+    - Wires (Electrical Wires/cables for house wiring, ad hoc usage)
+  '##':
+    title: 'For items priced between INR 301–500, ₹23 closing fee applies to select fee categories (Group ##)'
+    members:
+    - Apparel - Baby
+    - Apparel - Dress
+    - Apparel - Shirts
+    - Apparel - Socks & Stockings
+    - Apparel - Thermals
+    - Automotive - Batteries and Air fresheners
+    - Automotive - Car and Bike parts, Brakes, Styling and body fittings, Transmission, Engine parts, Exhaust systems, Interior
+      fitting, Suspension and Wipers
+    - Baby - Diapers
+    - Baby - Other Products
+    - Baby & kids-Furniture and home decor
+    - Baby Hardlines - Swings, Bouncers and Rockers, Carriers, Walkers Baby Safety - Guards & Locks Baby Room Decor Baby Furniture
+      Baby Car Seats & Accessories
+    - Baby Strollers
+    - Baby-Walker
+    - Backpacks
+    - Bean bags & inflatables
+    - Beauty - Haircare, Bath & Shower
+    - Beauty - Make-up
+    - Bicycles
+    - Body Support - Wearables & Soft Aids
+    - Breast pumps
+    - Camera & Camcorder
+    - Camera Accessories
+    - Camera Lenses
+    - Car Electronics Accessories
+    - Car Electronics Devices
+    - Chimneys
+    - Cleaning and Home Appliances
+    - Coins Collectibles
+    - Desktops
+    - Diaper bags
+    - Doors and Windows (wooden, metal, PVC/UPVC Doors & Windows)
+    - Electronic Devices (Excluding TV, Camera & Camcorder, Camera Lenses & Accessories, GPS Devices, Speakers)
+    - Face Wash
+    - Facial Steamers
+    - Fans and Robotic Vacuums
+    - Feminine Hygiene and Care
+    - Fine Gold Coins
+    - Fine Silver Coins
+    - Flipflops
+    - Gas Stoves and Pressure Cookers
+    - Glassware and Ceramicware
+    - GPS Devices
+    - Grocery & Gourmet - Oils
+    - Grocery and Gourmet - Beverages
+    - Grooming and Styling
+    - Guitars
+    - Gym Equipment
+    - Gym Weights
+    - Handbags
+    - Hard Disks
+    - Headphones
+    - 'Health and Household – Regulated Healthcare: Menstrual Cups, Contact Lenses, Diagnostic Kits, Pain Relief'
+    - Home Entertainment Others
+    - Home Safety & Security Systems
+    - Inverter and Batteries
+    - Keyboards
+    - Keyboards & Mouses
+    - Kid Shoes
+    - Kitchen - Containers and Storage
+    - Kitchen - Cookware, Tableware & Dinnerware
+    - Kitchen - Other Products
+    - Kitchen - Tools, Supplies & Accessories
+    - Kitchen & Bath (Fittings, accessories), Cleaning Supplies, Electricals, Hardware, Building Materials
+    - Landline Phones
+    - Laptop and Camera Battery
+    - Laptop Sleeves and Bags
+    - Laptops
+    - Large Appliances - Refrigerators
+    - Large Furniture - Sofa, Beds, Wardrobes, Recliners, Living & Dining room chairs and tables
+    - Lawn and Garden - Outdoor equipment, mowers and power tools
+    - Luxury Beauty
+    - Major appliance accessories
+    - Major Appliances - Other Products
+    - Mattresses
+    - Memory Cards
+    - Mobile Phones
+    - Modems & Networking Devices
+    - Moisturizer cream
+    - Monitors
+    - Movies
+    - Music
+    - Musical Instruments - DJ & VJ Equipment, Recording and Computer, Cables & Leads, PA & Stage
+    - Musical Instruments - Microphones
+    - Musical Instruments - Other Products
+    - Netting Cover
+    - Office Furniture - study table, office and Gaming chairs
+    - Office Products - Arts and Crafts
+    - Office Products - Writing Instruments
+    - OTC Medicine
+    - Other - Furniture
+    - Pants - Trousers, Jeans, Trackpants & leggings
+    - PC Components - RAM & Motherboards
+    - Pen Drives
+    - Personal Care Appliances - Blood Pressure Monitors
+    - Personal Care Appliances - Electric Massagers
+    - Personal Care Appliances - Electric Pain Relief Devices (Electric Heating Pads, Electric Hot Water Bags, EMS, Tens)
+    - Personal Care Appliances - Electric Tooth brush, Oral Irrigators & Accessories
+    - Personal Care Appliances - Glucometer and Glucometer Strips
+    - Personal Care Appliances - Thermometers
+    - Personal Care Appliances - Weighing Scales and Fat Analyzers
+    - Pet - Aquatics Supplies
+    - Pet Accessories including Apparel, Collar, Leash &Harness
+    - Pet comforters including Bed, Feeder, Cages, Carriers, Crates, Kennels & Doors
+    - Pet essentials including Health Care, Grooming Aids, Shower & Bath Supplies, Supplements & Vitamins, Tick & Flea Control,
+      Dental Care
+    - Power, Hand Tool and Water Dispenser
+    - Prescription Medicines
+    - Projectors, Home Theatre Systems, Binoculars and Telescopes
+    - Safes and Lockers
+    - Sanitaryware - Toilets, Bathtubs, Basins/Sinks, Bath Mirrors & Vanities, and Shower Enclosures/partitions
+    - Scanners and Printers
+    - School Textbook Bundles
+    - Shelfs, Cabinets, Racks & Item Stands
+    - Shoes
+    - Small Appliances
+    - Smart Watches and Accessories
+    - Speakers
+    - Sports - Cricket and Badminton Equipment, Tennis, Table Tennis, Squash, Football, Volleyball, Basketball, Throwball,
+      Swimming
+    - Sports - Cricket Bats, Badminton Racquets, Tennis Racquets, Pickleball Paddles, Squash Racquets and TT Tables
+    - Sports - Footwear
+    - Sports - Other Products
+    - Sports Collectibles
+    - Stethoscope
+    - Suitcase & Trolleys
+    - Sunscreen
+    - Tablets
+    - Televisions
+    - Tiles & Flooring Accessories
+    - Toys - Drones
+    - Toys - Games & Puzzles, Boards Games, Adult Games and Construction Toys
+    - Toys - Infant and Pre-school Toys (Electronic and Non-Electronic)
+    - Toys - Outdoor, Activity and Sports Toys
+    - Toys - Party Supplies, Balloons, Banners, Masks, Confetti, Birthday celebration
+    - Toys - Plush Toys, Action Figures and Dolls
+    - Toys - Remote and Non-Remote-Controlled Vehicles & Vehicle Sets
+    - Toys - STEM, Art and Craft, learning and development Toys
+    - Travel Accessories
+    - Video Games - Online game services
+    - Video Games - Other Products
+    - Video Games Accessories
+    - Video Games Consoles
+    - Vitamins & Mineral Health Supplements
+    - Warranty
+    - Watches
+    - Water Heaters and Accessories
+    - Water Purifier and Accessories
+    - Wires (Electrical Wires/cables for house wiring, ad hoc usage)
+  A:
+    title: For items priced between INR 0–300, ₹21 closing fee applies to select fee categories (Group A)
+    members:
+    - 3D Printer
+    - Accessories - Electronics, PC and Wireless
+    - Apparel - Men's T-shirts (except Tank tops and full sleeve tops)
+    - Apparel - Other products
+    - Apparel - Shorts
+    - Apparel - Sweat Shirts and Jackets
+    - Apparel – Women’s Innerwear and Lingerie
+    - Apparel Accessories
+    - Apparel Other Innerwear
+    - Automotive - Cleaning kits (Sponges, Brush, Duster, Cloths and liquids), Car interior & exterior care (Waxes, polish,
+      Shampoo and other), Car and Bike Lighting and Paints
+    - Automotive - Helmets and Riding Gloves
+    - Automotive - Oils, Lubricants
+    - Automotive - Other Products
+    - Automotive - Tyres and Rims
+    - Automotive Accessories - Floor Mats, Seat, Car and Bike Covers
+    - Automotive Vehicles - 2-Wheelers, 4-Wheelers and Electric Vehicle
+    - Beauty - Other Products
+    - Business & Industrial Supplies - Commercial, Food Handling Equipment, and Health Supplies
+    - Business & Industrial Supplies - Electrical Testing, Dimensional Measurement,Thermal Printers, Barcode Scanners
+    - Business & Industrial Supplies - Other Products
+    - Business & Scientific Supplies
+    - Cases, Covers, Skins & Screen Guards
+    - Craft Materials
+    - Curtains and Curtain Accessories
+    - Deodorants
+    - Eyewear - Sunglasses, Frames and Zero Power Eye Glasses
+    - Fragrance
+    - Home - Other Products
+    - Home - Waste and Recycling
+    - Home Decor Products
+    - Home Fragrance and Candles
+    - Home improvement - Other Products
+    - Home improvement - Wallpapers & Wallpaper Accessories
+    - Home Improvement Accessories
+    - Home Storage (Excluding Kitchen Containers, Boxes, Bottles, and Kitchen Storage)
+    - Indoor Lighting - Wall, ceiling fixture lights, lamp bases, lamp shades and Smart Lighting
+    - Ladders
+    - Lawn & Garden - Leaf blower and Water pump
+    - Lawn & Garden - Other Products
+    - Lawn & Garden - Solar Panels
+    - Lawn and Garden - Chemical Pest Control, Mosquito Nets, Bird Control, Plant Protection, Foggers
+    - Lawn and Garden - Plants, Seeds, Bulbs, and Gardening Tools
+    - Lawn and Garden - Solar Devices, Inverters, Charge Controller, Battery, Lights, Solar Gadgets
+    - LED Bulbs and Battens
+    - Masks
+    - Medical Equipment, Sexual Wellness, Adult Incontinence, Elderly Care
+    - Office - Electronic Devices
+    - Office - Other Products
+    - Office Products - Office Supplies
+    - Other Indoor Lighting
+    - Packing Materials
+    - Pet - Other Products
+    - Rugs and Doormats
+    - Sleepwear
+    - Slipcovers and Kitchen Linens
+    - Software Products
+    - Vehicle Tools and Appliances
+    - Wall Art
+    - Wall Paints and Tools
+  B:
+    title: For items priced between INR 0–300, ₹14 closing fee applies to select fee categories (Group B)
+    members:
+    - Apparel - Sarees and Dress Materials
+    - Books
+    - Cables and Adapters – Electronics, Computers and Wireless
+    - Fashion Jewellery
+    - Fine Jewellery - Gold Coins
+    - Fine Jewellery - Studded
+    - Fine Jewellery - Unstudded and Solitaire
+    - Grocery - Dried fruits and nuts
+    - Grocery - Herbs and Spices
+    - Grocery & Gourmet - Oils
+    - Grocery & Gourmet - Other Products
+    - Grocery and Gourmet - Hampers and gifting
+    - Health and Household - ayurvedic, homeopathic and alternate medicine products
+    - Health and Household - Household Cleaning, Laundry, Air Fresheners, Personal Hygiene (Handwash)
+    - Luggage - Other Products
+    - Silver Coins and Bars
+    - Silver Jewellery
+    - Toys - Other Products
+    - Toys - Party Supplies, Balloons, Banners, Masks, Confetti, Birthday Celebration
+    - Wallets
+  C:
+    title: For items priced between INR 301–500, a ₹19 closing fee applies to select fee categories (Group C)
+    members:
+    - 3D Printer
+    - Accessories - Electronics, PC and Wireless
+    - Apparel - Men's T-shirts (except Tank tops and full sleeve tops)
+    - Apparel - Other products
+    - Apparel - Sweat Shirts and Jackets
+    - Apparel – Women’s Innerwear and Lingerie
+    - Apparel Accessories
+    - Apparel Other Innerwear
+    - Automotive - Cleaning kits (Sponges, Brush, Duster, Cloths and liquids), Car interior & exterior care (Waxes, polish,
+      Shampoo and other), Car and Bike Lighting and Paints
+    - Automotive - Helmets and Riding Gloves
+    - Automotive - Oils, Lubricants
+    - Automotive - Other Products
+    - Automotive - Tyres and Rims
+    - Automotive Accessories
+    - Automotive Vehicles - 2-Wheelers, 4-Wheelers and Electric Vehicle
+    - Beauty - Fragrance
+    - Beauty - Other Products
+    - Business & Industrial Supplies - Commercial, Food Handling Equipment, and Health Supplies
+    - Business & Industrial Supplies - Electrical Testing, Dimensional Measurement, Thermal Printers, Barcode Scanners
+    - Business & Industrial Supplies - Other Products
+    - Business & Scientific Supplies
+    - Cases, Covers, Skins & Screen Guards
+    - Curtains and Curtain Accessories
+    - Deodorants
+    - Eyewear - Sunglasses, Frames and Zero Power Eye Glasses
+    - Health and Household - Medical Equipment, Sexual Wellness, Adult Incontinence, Elderly Care
+    - Home - Other Products
+    - Home - Waste and Recycling
+    - Home Decor Products
+    - Home Fragrance and Candles
+    - Home improvement - Other Products
+    - Home improvement - Wallpapers & Wallpaper Accessories
+    - Home Storage (Excluding Kitchen Containers, Boxes, Bottles, and Kitchen Storage)
+    - Indoor Lighting - Other products
+    - Indoor Lighting - Wall, ceiling fixture lights, lamp bases, lamp shades and Smart Lighting
+    - Ladders
+    - Lawn & Garden - Leaf blower and Water pump
+    - Lawn & Garden - Other Products
+    - Lawn & Garden - Solar Panels
+    - Lawn and Garden - Chemical Pest Control, Mosquito Nets, Bird Control, Plant Protection, Foggers
+    - Lawn and Garden - Plants, Seeds, Bulbs, and Gardening Tools
+    - Lawn and Garden - Solar Devices, Inverters, Charge Controller, Battery, Lights, Solar Gadgets
+    - LED Bulbs and Battens
+    - Masks
+    - Office - Electronic Devices
+    - Office - Other Products
+    - Office Products - Office Supplies
+    - Packing Materials
+    - Pet - Other Products
+    - Sleepwear
+    - Slipcovers and Kitchen Linens
+    - Software Products
+    - Vehicle Tools and Appliances
+    - Wall Art
+    - Wall Paints and Tools
+  D:
+    title: For items priced between INR 301–500, a ₹15 closing fee applies to select fee categories (Group D)
+    members:
+    - Apparel - Ethnic Wear
+    - Apparel - Sarees and Dress Materials
+    - Apparel - Shorts
+    - Bedsheets, Blankets and Covers
+    - Books
+    - Cables and Adapters
+    - Car Cradles, Lens Kits and Tablet Cases
+    - Clocks
+    - Craft Materials
+    - Cushion Covers
+    - Fashion Jewelry
+    - Fine Jewelry - Solitaire
+    - Fine Studded Jewelry
+    - Fine Un-studded Jewelry
+    - Grocery - Dried fruits and nuts
+    - Grocery - Herbs and Spices
+    - Grocery & Gourmet - Other Products
+    - Grocery and Gourmet - Hampers and gifting
+    - Health and Household - Ayurvedic, Homeopathic and Alternate Medicine products
+    - Health and Household - Household Cleaning, Laundry, Air Fresheners, Personal Hygiene (Handwash, Feminine Hygiene, Oral
+      Care)
+    - Health and Household - Other Products
+    - Health and Household - Sports Nutrition and meal replacement shakes
+    - Home furnishing (Excluding Curtain and Curtain Accessories)
+    - Home Improvement Accessories
+    - Luggage - Other Products
+    - Personal Care Appliances - Other Products
+    - Pet Food
+    - Power Banks & Chargers
+    - Rugs and Doormats
+    - Silver Jewelry
+    - Toys - Other Products
+    - Wallets
+  above_1000_select:
+    title: '*For items priced above INR 1,000, ₹75 closing fee applies to select fee categories'
+    members:
+    - Chimneys
+    - Refrigerators
+    - Major Appliances – Other Products
+    - Home Entertainment – Other products

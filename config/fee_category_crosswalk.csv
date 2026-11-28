@@ -1,0 +1,103 @@
+fee_category_draft,amazon_fee_category,confidence,note
+Apparel - Accessories,Apparel - Accessories,high,
+Apparel - Dresses,Apparel - Dress,high,
+Apparel - Ethnic Wear,Apparel - Ethnic wear,high,sarees could be 'Apparel - Sarees and Dress Materials' (15% vs 16.5% above Rs 1000)
+Apparel - Innerwear,Apparel - Other innerwear,medium,men's innerwear/thermals; women's bras are closer to 'Women’s Innerwear and Lingerie' (18% vs 18.5%)
+Apparel - Innerwear & Sleepwear,Apparel - Women’s Innerwear and Lingerie,medium,bucket mixes lingerie and nightwear ('Apparel - Sleepwear' 19%)
+Apparel - Jeans,"Pants - Trousers, Jeans, Trackpants and Leggings",high,
+Apparel - Kids,Apparel - Other Products,medium,'Apparel - Baby' (7%) applies only to baby apparel
+Apparel - Other,Apparel - Other Products,medium,mixed tops/trousers/hoodies from storefront buckets
+Apparel - Outerwear,Apparel - Sweat Shirts and Jackets,high,
+Apparel - Shirts,Apparel - Shirts,high,
+Apparel - Sportswear,Apparel - Other Products,medium,mixes shorts ('Apparel - Shorts' 24%) track pants (19%) and tees
+Apparel - Suits,Apparel - Other Products,medium,no suit-specific row on the page
+Apparel - Sweaters,Apparel - Sweat Shirts and Jackets,medium,
+Apparel - Sweatshirts,Apparel - Sweat Shirts and Jackets,high,
+Apparel - T-shirts & Polos,"Apparel - Men's T-shirts (except Polos, Tank tops and full sleeve tops)",medium,polos are excluded from this row on the page (would fall under 'Apparel - Other Products')
+Apparel - Trousers,"Pants - Trousers, Jeans, Trackpants and Leggings",high,
+Apparel - Women's Western Wear,Apparel - Other Products,medium,tops/shirts mostly; dresses would be 'Apparel - Dress'
+Arts & Crafts,Office products - Arts and Crafts,high,
+Automotive - Helmets,Automotive - Helmets & Riding Gloves,high,
+Automotive - Other,Automotive - Other products,medium,broad car & motorbike bucket
+Baby Products,Baby - Other Products,medium,diapers would be 'Baby - Diapers'
+Backpacks,"Backpacks, Laptop Sleeves and Bags",high,
+Beauty - Bath & Shower,"Beauty - Haircare, Bath and Shower",high,
+Beauty - Fragrance,Beauty - Fragrance,high,
+Beauty - Haircare,"Beauty - Haircare, Bath and Shower",high,
+Beauty - Makeup,Beauty - Makeup,high,
+Beauty - Men's Grooming,Beauty - Other Products,medium,razors/beard oil/face wash; face wash has its own row
+Beauty - Skincare,Beauty - Other Products,medium,"face wash, moisturiser and sunscreen have their own rows (9-9.5% above Rs 500)"
+Camera Accessories,Camera Accessories,high,
+Cameras,Camera and Camcorder,high,
+Collectibles,Sports Collectibles,high,
+Computer Accessories,"Accessories - Electronics, PC and Wireless",high,keyboards/mice have own row with same rates
+Computer Components,PC Components - RAM and Motherboards,medium,graphics cards etc. are not named on the page
+Data Storage,Hard Disks,medium,pen drives would be 'USB Flash Drives - Pen Drives' (16% flat)
+Desktops,Desktops,high,
+Electronics Accessories,"Accessories - Electronics, PC and Wireless",high,
+Eyewear - Contact Lenses,"Health and Household – Regulated Healthcare: Menstrual Cups, Contact Lenses, Diagnostic Kits, Pain Relief",high,
+Eyewear - Sunglasses,"Eyewear - Sunglasses, Frames and zero power eye glasses",high,
+Fashion Jewellery,Fashion Jewellery,high,
+Fine Jewellery,Fine Jewellery - studded,medium,studded (13%) vs unstudded/solitaire (5%) unknown; studded chosen = higher fee (conservative)
+Fine Jewellery - Gemstones,Fine Jewellery - studded,medium,loose gemstones have no own row; studded chosen = higher fee (conservative)
+Fine Jewellery - Gold,Fine Jewellery - Gold Coins,medium,title rule matched mostly gold coins / coin pendants
+Fine Jewellery - Silver,Silver Jewellery,medium,silver coins would be 'Silver Coins & Bars' (6% vs 13%)
+Furniture,"Large Furniture - Sofa, Beds, Wardrobes, Recliners, Living & Dining room chairs and tables",high,dining tables and garden sofa/chair sets
+Grocery - Beverages,Grocery and Gourmet - Beverages,high,
+Grocery - Other,Grocery and Gourmet - Other products,high,
+Handbags,Handbags,high,
+Headphones,"Headsets, Headphones and Earphones",high,
+Health & Personal Care - Other,Health and Household - Other Products,medium,
+Health - Adult Diapers,"Health and Household - Medical Equipment, Sexual Wellness, Adult Incontinence, Elderly Care",high,
+Health - Ayurveda,"Health and Household - Ayurvedic, Homeopathic and Alternate Medicine products",high,
+Health - Medical Devices,"Health and Household - Medical Equipment, Sexual Wellness, Adult Incontinence, Elderly Care",medium,BP monitors/thermometers/glucometers have own rows
+Health - Nutrition,Health and Household - Vitamins & Mineral Health Supplements,medium,
+Health - OTC Medicine,OTC Medicine,high,
+Health - Sexual Wellness,"Health and Household - Medical Equipment, Sexual Wellness, Adult Incontinence, Elderly Care",high,
+Health - Sports Nutrition,Health and Household - Sports Nutrition and Meal Replacement Shakes,high,
+Home - Decor,Home Decor Products,high,
+Home - Household Supplies,"Health and Household - Household Cleaning, Laundry, Air Fresheners, Personal Hygiene (Hand Wash )",medium,contents of this bucket are unclear
+Home - Lighting,"Indoor Lighting – Wall, ceiling fixture lights, lamp bases, lamp shades and Smart Lighting",high,
+Home - Other,Home - other products,medium,broad home & kitchen bucket
+Home - Storage & Organisation,"Home Storage (Excluding Kitchen Containers, Boxes, Bottles, and Kitchen Storage)",high,
+Home Furnishing,Home furnishing (Excluding curtain and curtain accessories),medium,"cushion covers, bedsheets, rugs and slipcovers have own rows (10%, 8.5%, 9%, 15.5% above Rs 1000)"
+Household Cleaning,"Health and Household - Household Cleaning, Laundry, Air Fresheners, Personal Hygiene (Hand Wash )",high,
+Industrial & Scientific,Business & Industrial Supplies - Other Products,medium,broad bucket
+Kitchen,Kitchen - Other Products,medium,"cookware (12.5%) and containers (12%) have own rows, similar rates"
+Laptops,Laptops,high,
+Large Appliances,Major Appliances - Other products,medium,refrigerators have own row (5%); air coolers/washing machines/ACs here
+Lawn & Garden,"Lawn and Garden - Plants, Seeds, Bulbs and Gardening Tools",medium,solar garden lights would be 'Solar Devices' (8%)
+Luggage - Other,Luggage - Other products,medium,
+Luggage - Suitcases & Trolleys,Luggage - Suitcase & Trolleys,high,
+Luggage - Travel Accessories,Luggage - Travel Accessories,high,
+Luxury Beauty,Luxury Beauty,high,
+Memory Cards,Memory Cards,high,
+Mobile Accessories,"Cases, Covers and Skins, and Screen Guards",medium,bucket is mostly cases and screen guards; cables/chargers have own rows
+Mobile Accessories - Power Banks,Power Banks and Chargers,high,
+Mobile Phones,Mobile phones,high,
+Monitors,Monitors,high,
+Musical Instruments,Musical Instruments - Other products,medium,guitars/keyboards/microphones have own rows
+Networking Devices,Modems & Networking Devices,high,
+Office Products,Office products - Office supplies,medium,
+Personal Care Appliances,Personal Care Appliances - Grooming and Styling,medium,
+Pet Food,Pet Foods,high,
+Pet Products,Pet - Other Products,medium,"dogs/cats/fish/birds buckets mix food (Pet Foods), accessories and aquatics"
+Printers,Scanners and Printers,high,
+Security Cameras,Home Safety and Security Systems,medium,
+Shoe Accessories,Shoes,medium,no shoe-care row on the page
+Shoes,Shoes,high,sports shoes would be 'Sports - Footwear' (16% vs 8%); kids shoes have own row
+Small Appliances,Small Appliances,high,
+Software,Software products,high,
+Speakers,Speakers,high,
+Sports - Bicycles,Bicycles,medium,cycling accessories are not bicycles
+Sports - Fitness Accessories,Sports - Other products,medium,
+Sports - Fitness Equipment,Gym Equipments,high,
+Sports - Other,Sports - Other products,medium,"broad; cricket/badminton equipment have own rows (8.5%, 7.5%)"
+TV & Home Entertainment,"Projectors, Home Theatre Systems, Binoculars and Telescopes",medium,mixes TVs and accessories
+Tablets,Tablets (including Graphic Tablets),high,
+Televisions,Television,high,
+Video Game Consoles,Video Games - Consoles,high,
+Wallets,Wallets,high,
+Watch Accessories,Smart Watches and Accessories,medium,most matched titles were smartwatch straps/chargers
+Watches,Watches,high,
+Wearables,Smart Watches and Accessories,high,

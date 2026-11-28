@@ -40,6 +40,7 @@ CLEAN_PARQUET = ROOT / "data" / "processed" / "listings_clean.parquet"
 CATEGORY_MAP = ROOT / "config" / "category_map.csv"
 TITLE_RULES = ROOT / "config" / "fee_category_rules.yaml"
 RULE_TITLES_PARQUET = ROOT / "data" / "processed" / "rule_bucket_titles.parquet"
+CROSSWALK = ROOT / "config" / "fee_category_crosswalk.csv"
 
 # Columns kept from the CSV. title / imgUrl / productURL are dropped: they are
 # large, and we do not use text or images in this prototype.
@@ -169,6 +170,8 @@ def load_category_map(path: Path = CATEGORY_MAP) -> pd.DataFrame:
 
 def attach_category_map(df: pd.DataFrame, cmap: pd.DataFrame) -> pd.DataFrame:
     cols = ["dataset_category", "english_name", "parent_group", "fee_category_draft", "confidence"]
+    if "amazon_fee_category_override" in cmap:
+        cols.append("amazon_fee_category_override")
     out = df.merge(
         cmap[cols].rename(columns={"dataset_category": "categoryName", "confidence": "map_confidence"}),
         on="categoryName", how="left", validate="many_to_one",
@@ -245,6 +248,31 @@ def assign_fee_category(df: pd.DataFrame, rule_hits: pd.DataFrame, buckets: list
         ["title_rule", "bucket_default"], default="category_map",
     )
     return out.drop(columns=["title_rule_fee_category"])
+
+
+def load_crosswalk(path: Path = CROSSWALK) -> pd.DataFrame:
+    return pd.read_csv(path, encoding="utf-8")
+
+
+def assign_amazon_fee_category(df: pd.DataFrame, crosswalk: pd.DataFrame) -> pd.DataFrame:
+    """Official Amazon referral-fee category per listing.
+
+    1. A dataset category with a dedicated official row (category_map override) uses it,
+       unless the listing's fee category came from a title rule (mixed buckets).
+    2. Otherwise the draft fee category is translated via config/fee_category_crosswalk.csv.
+    """
+    out = df.copy()
+    cw = crosswalk.set_index("fee_category_draft")
+    missing = set(out["fee_category"].dropna()) - set(cw.index)
+    if missing:
+        raise ValueError(f"fee categories missing from fee_category_crosswalk.csv: {sorted(missing)}")
+    via_cw = out["fee_category"].map(cw["amazon_fee_category"])
+    conf_cw = out["fee_category"].map(cw["confidence"])
+    override = out.get("amazon_fee_category_override", pd.Series("", index=out.index)).fillna("")
+    use_override = (override != "") & (out["fee_category_source"] == "category_map")
+    out["amazon_fee_category"] = np.where(use_override, override, via_cw)
+    out["amazon_fee_confidence"] = np.where(use_override, "high (dedicated official row)", conf_cw)
+    return out
 
 
 def mapping_coverage(df: pd.DataFrame) -> list[dict]:
@@ -355,6 +383,19 @@ def report(raw: pd.DataFrame, clean_df: pd.DataFrame, log: list[dict],
             "### Title-rule hits in mixed buckets (cleaned rows)",
             md_table(rule_hits_table(clean_df, buckets)),
         ]
+    if "amazon_fee_category" in clean_df:
+        conf = clean_df["amazon_fee_confidence"].value_counts()
+        lines += [
+            "",
+            "### Official Amazon fee category coverage (cleaned rows)",
+            "Draft fee category -> official referral-fee row via `config/fee_category_crosswalk.csv`, or a "
+            "dedicated official row via `amazon_fee_category_override` in `config/category_map.csv`.",
+            "",
+            md_table([{"confidence": k, "rows": f"{v:,}", "share_of_rows": f"{v / len(clean_df):.1%}"}
+                      for k, v in conf.items()]),
+            "",
+            f"Distinct official fee categories used: {clean_df['amazon_fee_category'].nunique()}",
+        ]
     return "\n".join(lines)
 
 
@@ -383,6 +424,7 @@ def main(argv: list[str] | None = None) -> None:
     hits = apply_title_rules(titles, rules)
     clean_df = assign_fee_category(clean_df, hits, rules["buckets"])
     print(f"Title rules: {hits['title_rule'].notna().sum():,} of {len(hits):,} mixed-bucket listings matched")
+    clean_df = assign_amazon_fee_category(clean_df, load_crosswalk())
 
     clean_df.to_parquet(CLEAN_PARQUET, index=False)
     print(f"Wrote {len(clean_df):,} rows -> {CLEAN_PARQUET.relative_to(ROOT)}")

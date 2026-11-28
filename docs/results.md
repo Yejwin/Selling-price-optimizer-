@@ -90,4 +90,70 @@ Category level: `config/category_map.csv`. Mixed buckets: per-listing title rule
 | Men's Grooming (storefront) | 773 | 4% | (bucket default) 740, grooming_appliance 21, apparel_other 9, apparel_accessory 2, fashion_jewellery 1 |
 | Mobiles & Accessories | 5,098 | 31% | (bucket default) 3,502, watch_accessory 682, smartwatch 583, mobile_phone 331 |
 | Women's Fashion | 6,575 | 91% | apparel_other 3,055, apparel_tshirt 1,128, apparel_ethnic 743, watch 680, (bucket default) 573, fashion_jewellery 160, footwear 61, watch_accessory 44, handbag 39, apparel_accessory 36, silver 14, gold 11, gemstone 10, jewellery_storage 9, smartwatch 7, wallet 5 |
+
+### Official Amazon fee category coverage (cleaned rows)
+Draft fee category -> official referral-fee row via `config/fee_category_crosswalk.csv`, or a dedicated official row via `amazon_fee_category_override` in `config/category_map.csv`.
+
+| confidence | rows | share_of_rows |
+|---|---|---|
+| high | 884,646 | 59.4% |
+| medium | 448,618 | 30.1% |
+| high (dedicated official row) | 157,051 | 10.5% |
+
+Distinct official fee categories used: 92
 <!-- END data_prep -->
+
+<!-- BEGIN fees -->
+## Amazon India fees (`python -m src.fees`)
+
+Defaults: channel FC, STEP level standard, region national, no shipping charged to buyer; GST 18% on all fees. Source: official fee page (2026-11-28); image tables transcribed by hand (see `config/fees_amazon_in.yaml`).
+
+Official referral-fee categories parsed: 234
+
+### Shoes, 600 g
+| price | referral % | referral | closing | weight | pick&pack | total incl. GST | fees % of price |
+|---|---|---|---|---|---|---|---|
+| 199 | 0 | 0.00 | 27 | 85 | 17 | 152.22 | 76.5% |
+| 299 | 0 | 0.00 | 27 | 85 | 17 | 152.22 | 50.9% |
+| 300 | 0 | 0.00 | 27 | 85 | 17 | 152.22 | 50.7% |
+| 301 | 0 | 0.00 | 23 | 85 | 17 | 147.50 | 49.0% |
+| 499 | 0 | 0.00 | 23 | 85 | 17 | 147.50 | 29.6% |
+| 500 | 0 | 0.00 | 23 | 85 | 17 | 147.50 | 29.5% |
+| 501 | 0 | 0.00 | 30 | 85 | 17 | 155.76 | 31.1% |
+| 999 | 0 | 0.00 | 30 | 85 | 17 | 155.76 | 15.6% |
+| 1000 | 0 | 0.00 | 30 | 85 | 17 | 155.76 | 15.6% |
+| 1001 | 8 | 80.08 | 55 | 85 | 17 | 279.75 | 27.9% |
+| 1499 | 8 | 119.92 | 55 | 85 | 17 | 326.77 | 21.8% |
+
+### Fashion Jewellery, 100 g
+| price | referral % | referral | closing | weight | pick&pack | total incl. GST | fees % of price |
+|---|---|---|---|---|---|---|---|
+| 199 | 0 | 0.00 | 14 | 65 | 17 | 113.28 | 56.9% |
+| 299 | 0 | 0.00 | 14 | 65 | 17 | 113.28 | 37.9% |
+| 300 | 0 | 0.00 | 14 | 65 | 17 | 113.28 | 37.8% |
+| 301 | 0 | 0.00 | 15 | 65 | 17 | 114.46 | 38.0% |
+| 499 | 0 | 0.00 | 15 | 65 | 17 | 114.46 | 22.9% |
+| 500 | 0 | 0.00 | 15 | 65 | 17 | 114.46 | 22.9% |
+| 501 | 0 | 0.00 | 30 | 65 | 17 | 132.16 | 26.4% |
+| 999 | 0 | 0.00 | 30 | 65 | 17 | 132.16 | 13.2% |
+| 1000 | 0 | 0.00 | 30 | 65 | 17 | 132.16 | 13.2% |
+| 1001 | 22.5 | 225.22 | 55 | 65 | 17 | 427.43 | 42.7% |
+| 1499 | 22.5 | 337.27 | 55 | 65 | 17 | 559.64 | 37.3% |
+
+### Apparel - Men's T-shirts (except Polos, Tank tops and full sleeve tops), 250 g
+| price | referral % | referral | closing | weight | pick&pack | total incl. GST | fees % of price |
+|---|---|---|---|---|---|---|---|
+| 199 | 0 | 0.00 | 21 | 65 | 17 | 121.54 | 61.1% |
+| 299 | 0 | 0.00 | 21 | 65 | 17 | 121.54 | 40.6% |
+| 300 | 0 | 0.00 | 21 | 65 | 17 | 121.54 | 40.5% |
+| 301 | 0 | 0.00 | 19 | 65 | 17 | 119.18 | 39.6% |
+| 499 | 0 | 0.00 | 19 | 65 | 17 | 119.18 | 23.9% |
+| 500 | 0 | 0.00 | 19 | 65 | 17 | 119.18 | 23.8% |
+| 501 | 0 | 0.00 | 30 | 65 | 17 | 132.16 | 26.4% |
+| 999 | 0 | 0.00 | 30 | 65 | 17 | 132.16 | 13.2% |
+| 1000 | 0 | 0.00 | 30 | 65 | 17 | 132.16 | 13.2% |
+| 1001 | 23 | 230.23 | 55 | 65 | 17 | 433.33 | 43.3% |
+| 1499 | 23 | 344.77 | 55 | 65 | 17 | 568.49 | 37.9% |
+
+Fees jump at Rs 300 / 500 / 1,000: the referral rate applies to the whole price once a threshold is crossed, and the closing fee changes band.
+<!-- END fees -->

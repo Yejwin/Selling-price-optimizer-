@@ -11,6 +11,8 @@ statsmodels>=0.14
 
 # Config, plots, notebooks
 pyyaml>=6
+beautifulsoup4>=4.12   # parse the saved official fee page (src/fee_page_parser.py)
+lxml>=5
 matplotlib>=3.8
 jupyter
 
