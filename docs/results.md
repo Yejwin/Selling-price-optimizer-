@@ -157,3 +157,71 @@ Official referral-fee categories parsed: 234
 
 Fees jump at Rs 300 / 500 / 1,000: the referral rate applies to the whole price once a threshold is crossed, and the closing fee changes band.
 <!-- END fees -->
+
+<!-- BEGIN demand -->
+## Demand model: hurdle sales proxy (`python -m src.evaluate`)
+
+Training data: 1,415,813 listings in categories with sales captured (the 17 categories with zero sold listings are excluded). Target: `sold` = 50+ bought last month (5.7% of listings). Random split stratified by category: train 1,132,650 / test 283,163. **All relationships are associations in one cross-sectional snapshot, not causal price effects.**
+
+### Stage 1: P(50+ sold), random split (test set)
+| model | ROC-AUC | PR-AUC | log loss | within-category AUC | top-decile lift |
+|---|---|---|---|---|---|
+| baseline: category base rate | 0.881 | 0.387 | 0.1531 | 0.500 | 5.7x |
+| baseline: price-only logistic | 0.562 | 0.069 | 0.2171 | 0.617 | 1.4x |
+| logistic, full | 0.946 | 0.542 | 0.1195 | 0.898 | 7.3x |
+| LightGBM, full | 0.956 | 0.604 | 0.1087 | 0.913 | 7.7x |
+| logistic, no reviews/stars | 0.886 | 0.403 | 0.1515 | 0.620 | 5.9x |
+| LightGBM, no reviews/stars | 0.900 | 0.433 | 0.1455 | 0.702 | 6.0x |
+| LightGBM, no discount features | 0.956 | 0.601 | 0.1094 | 0.911 | 7.7x |
+
+Within-category AUC = size-weighted mean of per-category AUC: how well a model ranks listings *within* a category, which is what price optimisation relies on. The category base rate scores 0.5 on it by construction.
+
+### Stage 2: log(tier) among sold listings, random split
+| model | MAE log(tier) |
+|---|---|
+| baseline: category mean log(tier) | 0.854 |
+| logistic, full | 0.753 |
+| LightGBM, full | 0.679 |
+| logistic, no reviews/stars | 0.849 |
+| LightGBM, no reviews/stars | 0.830 |
+| LightGBM, no discount features | 0.684 |
+
+### Combined sales proxy S = P(sold) x E[tier | sold]
+| model | Spearman(S, boughtInLastMonth) |
+|---|---|
+| logistic, full | 0.357 |
+| LightGBM, full | 0.366 |
+| logistic, no reviews/stars | 0.308 |
+| LightGBM, no reviews/stars | 0.318 |
+| LightGBM, no discount features | 0.365 |
+
+### Transfer to unseen categories (5-fold hold-out by category; parent group replaces category)
+| model | ROC-AUC (mean ± sd) | PR-AUC | within-category AUC |
+|---|---|---|---|
+| baseline: parent-group base rate | 0.730 ± 0.053 | 0.126 ± 0.043 | 0.500 ± 0.000 |
+| logistic, full (parent group) | 0.916 ± 0.015 | 0.390 ± 0.081 | 0.902 ± 0.011 |
+| LightGBM, full (parent group) | 0.922 ± 0.015 | 0.428 ± 0.093 | 0.906 ± 0.009 |
+| LightGBM, no reviews/stars (parent group) | 0.747 ± 0.031 | 0.143 ± 0.023 | 0.612 ± 0.011 |
+
+### Price-positioning sensitivity of the fitted models (association, not elasticity)
+Average change in log S (and log P(sold)) per change in log price, at observed prices (+-5% finite difference, 20k test listings; list price held fixed so discount depth moves with price).
+
+| model | median dlogS/dlogP | S-weighted mean dlogS/dlogP | median dlogP(sold)/dlogP |
+|---|---|---|---|
+| logistic, full | -0.58 | -0.46 | -0.41 |
+| LightGBM, full | -0.47 | -0.54 | -0.37 |
+| LightGBM, no reviews/stars | -0.69 | -0.85 | -0.51 |
+
+### Partial dependence: mean P(50+ sold) when every listing is re-priced to m x its group median
+| price / group median | LightGBM, full | LightGBM, no reviews/stars | logistic, full |
+|---|---|---|---|
+| 0.30 | 0.081 | 0.085 | 0.079 |
+| 0.44 | 0.072 | 0.077 | 0.073 |
+| 0.65 | 0.065 | 0.064 | 0.067 |
+| 0.95 | 0.060 | 0.062 | 0.061 |
+| 1.39 | 0.054 | 0.055 | 0.053 |
+| 2.04 | 0.051 | 0.050 | 0.047 |
+| 3.00 | 0.046 | 0.048 | 0.041 |
+
+Figures: `docs/figures/calibration.png`, `docs/figures/pd_price.png`, `docs/figures/pd_discount.png`.
+<!-- END demand -->

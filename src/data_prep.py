@@ -250,6 +250,28 @@ def assign_fee_category(df: pd.DataFrame, rule_hits: pd.DataFrame, buckets: list
     return out.drop(columns=["title_rule_fee_category"])
 
 
+MIN_PRICE_GROUP_SIZE = 30   # smaller product-type groups fall back to the whole bucket's median
+
+
+def apply_price_groups(df: pd.DataFrame, min_size: int = MIN_PRICE_GROUP_SIZE) -> pd.DataFrame:
+    """Relative price against a like-for-like median.
+
+    In mixed buckets (e.g. "Amazon Fashion" holds Rs 300 watches and Rs 5,000 sarees) the bucket
+    median is not a meaningful reference, so listings matched by a title rule are compared within
+    bucket + product type ("<bucket> | watch"), provided that group has >= min_size listings.
+    Everything else keeps its dataset category as the price group.
+    """
+    out = df.copy()
+    sub = out["categoryName"].astype(str) + " | " + out["title_rule"].fillna("")
+    group = np.where(out["title_rule"].notna(), sub, out["categoryName"].astype(str))
+    sizes = pd.Series(group).map(pd.Series(group).value_counts()).to_numpy()
+    out["price_group"] = np.where(sizes >= min_size, group, out["categoryName"].astype(str))
+    out["category_median_price"] = out.groupby("price_group")["price"].transform("median")
+    out["rel_price"] = out["price"] / out["category_median_price"]
+    out["log_rel_price"] = np.log(out["rel_price"])
+    return out
+
+
 def load_crosswalk(path: Path = CROSSWALK) -> pd.DataFrame:
     return pd.read_csv(path, encoding="utf-8")
 
@@ -425,6 +447,7 @@ def main(argv: list[str] | None = None) -> None:
     clean_df = assign_fee_category(clean_df, hits, rules["buckets"])
     print(f"Title rules: {hits['title_rule'].notna().sum():,} of {len(hits):,} mixed-bucket listings matched")
     clean_df = assign_amazon_fee_category(clean_df, load_crosswalk())
+    clean_df = apply_price_groups(clean_df)
 
     clean_df.to_parquet(CLEAN_PARQUET, index=False)
     print(f"Wrote {len(clean_df):,} rows -> {CLEAN_PARQUET.relative_to(ROOT)}")

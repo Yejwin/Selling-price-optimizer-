@@ -238,6 +238,22 @@ def test_crosswalk_and_overrides_use_real_official_names():
     assert drafts <= set(cw["fee_category_draft"])
 
 
+def test_price_groups_split_mixed_buckets_only_when_large_enough():
+    # Bucket M: 3 watches at 100 (rule 'watch') + 3 sarees at 1000 (rule 'apparel_ethnic') + 1 unmatched at 500
+    df = pd.DataFrame({
+        "asin": list("abcdefg"),
+        "categoryName": ["M"] * 7,
+        "title_rule": ["watch"] * 3 + ["apparel_ethnic"] * 3 + [None],
+        "price": [100, 100, 100, 1000, 1000, 1000, 500],
+    })
+    out = dp.apply_price_groups(df, min_size=3)
+    assert out.loc[0, "price_group"] == "M | watch"
+    assert out.loc[0, "rel_price"] == pytest.approx(1.0)        # 100 vs watch median 100, not bucket median 500
+    assert out.loc[6, "price_group"] == "M"                      # unmatched -> bucket
+    small = dp.apply_price_groups(df, min_size=4)               # groups of 3 too small -> fall back
+    assert set(small["price_group"]) == {"M"}
+
+
 def test_attach_category_map_keeps_row_count():
     df = dp.add_features(make([("a", "C", 100, 0, 0), ("b", "Unknown", 100, 0, 0)]))
     cmap = pd.DataFrame({"dataset_category": ["C"], "english_name": ["See"], "parent_group": ["P"],
