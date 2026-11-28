@@ -19,6 +19,9 @@ defaults:                      # modelling choices, not facts (documented in REA
   step_level: standard         # premium_advanced | standard | basic. New sellers start at Standard (page text on payments)
   region: national             # FC/standard sizes: regional | national. National = higher fee = conservative
   shipping_charged_to_customer: 0   # closing fee is based on item price INCLUDING shipping charges; 0 = free delivery
+  # Brief's formula adds 18% GST on top of every fee (conservative). A GST-registered seller can
+  # usually claim this GST back as input tax credit; set false to model that case.
+  include_gst_on_fees: true
 
 # ---------------------------------------------------------------- closing fee ----
 # Bands are on "item price including shipping charges". Edges per the images: 0-300, 301-500,

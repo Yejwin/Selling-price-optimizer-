@@ -143,6 +143,14 @@ def test_self_ship_profit_includes_own_courier_cost():
                                     self_ship_cost=60) == pytest.approx(159.32)
 
 
+def test_gst_switch():
+    # default (brief): 132 x 1.18 = 155.76 ; input-tax-credit case: 132, profit 999 - 500 - 132 = 367
+    assert fees.fee_breakdown(999, "Shoes", 600, "FC", P)["total_fees"] == pytest.approx(155.76)
+    b = fees.fee_breakdown(999, "Shoes", 600, "FC", P, include_gst=False)
+    assert (b["gst"], b["total_fees"]) == (0.0, pytest.approx(132))
+    assert fees.net_profit_per_unit(999, 500, "Shoes", 600, "FC", P, include_gst=False) == pytest.approx(367)
+
+
 def test_storage_fee_fc():
     # 0.1 cubic foot for 2 months -> 0.2 x 50 = 10 ; added to fees before GST
     b = fees.fee_breakdown(999, "Shoes", 600, "FC", P, storage_cubic_feet_months=0.2)

@@ -231,8 +231,14 @@ def fee_breakdown(price: float, fee_category: str, weight_g: float, channel: str
                   profile: FeeProfile | None = None, *, step_level: str | None = None,
                   region: str | None = None, dims_cm: tuple[float, float, float] | None = None,
                   heavy_bulky: bool | None = None, shipping_charged: float | None = None,
-                  storage_cubic_feet_months: float = 0.0) -> dict:
-    """All fee components for one unit, before and after GST."""
+                  storage_cubic_feet_months: float = 0.0,
+                  include_gst: bool | None = None) -> dict:
+    """All fee components for one unit, before and after GST.
+
+    include_gst: add GST on fees (default from config `defaults.include_gst_on_fees`, true =
+    brief's conservative formula). False models a GST-registered seller who claims the GST on
+    Amazon's fees back as input tax credit; `gst` is then reported as 0.
+    """
     profile = profile or load_profile()
     channel = channel or profile.defaults["channel"]
     hb = is_heavy_bulky(weight_g, dims_cm) if heavy_bulky is None else heavy_bulky
@@ -244,7 +250,9 @@ def fee_breakdown(price: float, fee_category: str, weight_g: float, channel: str
         "storage": storage_fee(storage_cubic_feet_months, channel, profile),
     }
     fees_ex_gst = sum(parts.values())
-    gst = fees_ex_gst * profile.gst_pct / 100.0
+    if include_gst is None:
+        include_gst = bool(profile.defaults.get("include_gst_on_fees", True))
+    gst = fees_ex_gst * profile.gst_pct / 100.0 if include_gst else 0.0
     return {**parts, "fees_ex_gst": fees_ex_gst, "gst": gst, "total_fees": fees_ex_gst + gst,
             "referral_pct": referral_pct(price, fee_category, profile)}
 
