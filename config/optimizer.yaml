@@ -1,0 +1,47 @@
+# Price optimizer settings (Day 4). Modelling choices and ASSUMPTIONS - not facts.
+# confidence tags: assumed = owner's modelling choice, no external source.
+
+grid:
+  band_low: 0.6            # search prices from 0.6x ...      (PROJECT_BRIEF 4.4)
+  band_high: 1.6           # ... to 1.6x the category (price-group) median
+  max_points: 400          # step = Rs 1 when the band is small, coarser for expensive categories
+  threshold_prices: [300, 500, 1000]   # fee thresholds: Rs 1 below/at/above are always on the grid
+
+constraints:
+  min_unit_profit: 0.01    # price must cover cost + fees (+GST): p > cost + fees
+  min_margin_pct: 0        # optional extra: unit profit / price >= this (0 = off)
+
+near_optimal_pct: 95       # report the price range whose expected profit is >= 95% of the best
+
+uncertainty:
+  # Price-response tilt: scale the slope of log S vs log price by these factors
+  # (0.7 = 30% weaker price response, 1.3 = 30% stronger). confidence: assumed
+  slope_factors: [0.7, 1.0, 1.3]
+  # Model uncertainty: recommendations are also computed with these fitted models.
+  models: ["LightGBM, full", "LightGBM, no reviews/stars", "logistic, full"]
+
+primary_model: "LightGBM, full"
+
+# The data-estimated price response is weak (cross-sectional confounding pulls it toward 0;
+# for new listings the fitted slope d log S / d log p is about -0.05 to -0.2 inside the band).
+# With a response weaker than -1, profit always rises with price, so the data-only optimum sits
+# at the band cap. We therefore ALSO report scenarios with an assumed constant price response:
+#   S(p) = S_model(median) x (p / median) ^ elasticity
+# The model supplies the sales LEVEL; the scenario supplies the price RESPONSE.
+response_scenarios:        # confidence: assumed (no experiment-based estimate available)
+  elasticities: [-1.5, -2.5, -4.0]
+band_edge_tolerance_pct: 1   # data-only optimum within 1% of a band edge is flagged "at band edge"
+
+new_listing_defaults:      # a brand-new listing: no reviews, no rating, no list price shown
+  reviews: 0
+  stars: 0
+  list_price: 0
+
+policy_comparison:
+  # The dataset has NO cost or weight per listing. For the model-estimated policy comparison:
+  n_listings: 3000                     # random test listings (sales-captured categories, fee category mapped)
+  cost_ratio_of_current_price: 0.5     # unit cost = 50% of the listing's current price. confidence: assumed
+  cost_ratio_sensitivity: [0.35, 0.5, 0.65]
+  weight_g: 500                        # every item ships at the first weight slab. confidence: assumed
+  cost_plus_markup: 0.20               # baseline policy (a): price = cost x 1.20
+  seed: 42

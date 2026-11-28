@@ -226,6 +226,247 @@ def plot_discount(pdd: pd.DataFrame, path: Path) -> None:
 PLOT_MODELS = ["logistic, full", "LightGBM, full", "LightGBM, no reviews/stars"]
 
 
+# =========================================================== Day 4: policies ====
+def _regimes(cfg: dict) -> list[tuple[str, float | None]]:
+    return [("data-only (model response)", None)] + [
+        (f"assumed response {e:g}", e) for e in cfg["response_scenarios"]["elasticities"]]
+
+
+def policy_comparison(models: dict, test: pd.DataFrame, cfg: dict, profile) -> dict:
+    """Model-estimated comparison of pricing policies on real test listings, as a ROBUSTNESS MATRIX.
+
+    Choosing a price with a model and scoring it with the same model is circular (the optimizer
+    wins by construction). So each recommended price is chosen under one price-response regime and
+    scored under EVERY regime: data-only (primary model), data-only (alternative model) and the
+    assumed responses. A recommendation is trustworthy only if it holds up across columns.
+
+    Policies: current price | price-group median | cost-plus 20% | recommended (one per regime).
+    Assumptions (dataset has no cost/weight): cost = ratio x current price; weight from config.
+    Sample: listings whose current price lies inside the search band AND that have at least one
+    price covering cost + fees (others are counted and reported). Under the assumed responses the
+    sales effect is capped at the band edges (no extrapolation of a power law).
+    """
+    from src import fees as fz
+    from src import optimizer as op
+
+    pc = cfg["policy_comparison"]
+    g = cfg["grid"]
+    pool = test.sample(pc["n_listings"], random_state=pc["seed"]).reset_index(drop=True)
+    med_all = pool["category_median_price"].to_numpy()
+    in_band = (pool["price"] >= g["band_low"] * med_all) & (pool["price"] <= g["band_high"] * med_all)
+    models_used = {"data-only": models[cfg["primary_model"]],
+                   "data-only, alt model": models["LightGBM, no reviews/stars"]}
+    elasticities = cfg["response_scenarios"]["elasticities"]
+    regimes = ["data-only", "data-only, alt model"] + [f"assumed {e:g}" for e in elasticities]
+    choose_regimes = ["data-only"] + [f"assumed {e:g}" for e in elasticities]
+
+    out = {"pool": len(pool), "out_of_band": int((~in_band).sum()), "by_cost": {}}
+    for ratio in pc["cost_ratio_sensitivity"]:
+        sample = pool[in_band].reset_index(drop=True)
+        cost = ratio * sample["price"].to_numpy()
+        med = sample["category_median_price"].to_numpy()
+        lo, hi = g["band_low"] * med, g["band_high"] * med
+
+        # grids, unit profit on grids
+        grids = [op.price_grid(m, cfg) for m in med]
+        idx = np.repeat(np.arange(len(sample)), [len(x) for x in grids])
+        gp = np.concatenate(grids)
+        unit_g = np.concatenate([
+            x - cost[i] - fz.total_fees_array(x, sample.at[i, "amazon_fee_category"], pc["weight_g"], None, profile)
+            for i, x in enumerate(grids)])
+        has_feasible = pd.Series(unit_g > 0).groupby(idx).any().to_numpy()
+        keep = has_feasible
+        n_infeasible = int((~keep).sum())
+        sample, cost, med, lo, hi = (sample[keep].reset_index(drop=True), cost[keep], med[keep], lo[keep], hi[keep])
+        grids = [x for x, k in zip(grids, keep) if k]
+        idx = np.repeat(np.arange(len(sample)), [len(x) for x in grids])
+        gp = np.concatenate(grids)
+        unit_g = np.concatenate([
+            x - cost[i] - fz.total_fees_array(x, sample.at[i, "amazon_fee_category"], pc["weight_g"], None, profile)
+            for i, x in enumerate(grids)])
+
+        feats = sample.drop(columns=["price"]).iloc[idx].reset_index(drop=True)
+        cf = dm.at_price(feats, gp)
+        S_grid = {k: m.sales_proxy(cf) for k, m in models_used.items()}
+        S_med = models_used["data-only"].sales_proxy(dm.at_price(sample, med))
+
+        def score_S(prices: np.ndarray, regime: str) -> np.ndarray:
+            if regime in models_used:
+                return models_used[regime].sales_proxy(dm.at_price(sample, prices))
+            e = float(regime.split()[-1])
+            return S_med * np.power(np.clip(prices, lo, hi) / med, e)
+
+        def unit_at(prices: np.ndarray) -> np.ndarray:
+            return np.array([p - cost[i] - fz.total_fees_array([p], sample.at[i, "amazon_fee_category"],
+                                                                pc["weight_g"], None, profile)[0]
+                             for i, p in enumerate(prices)])
+
+        def grid_S(regime: str) -> np.ndarray:
+            if regime in S_grid:
+                return S_grid[regime]
+            e = float(regime.split()[-1])
+            return S_med[idx] * np.power(gp / med[idx], e)
+
+        policies = {"current price": sample["price"].to_numpy(), "price-group median": med,
+                    "cost-plus 20%": cost * (1 + pc["cost_plus_markup"])}
+        for r in choose_regimes:
+            val = np.where(unit_g > 0, grid_S(r) * unit_g, -np.inf)
+            best = pd.Series(val).groupby(idx).idxmax().to_numpy()
+            policies[f"recommended ({r})"] = gp[best]
+
+        units = {k: unit_at(p) for k, p in policies.items()}
+        profit = {(k, r): score_S(p, r) * units[k] for k, p in policies.items() for r in regimes}
+        base = {r: profit[("current price", r)] for r in regimes}
+
+        matrix, wins = [], []
+        for k, p in policies.items():
+            row = {"policy": k, "median price / current": f"{np.median(p / sample['price'].to_numpy()):.2f}",
+                   "unit loss": f"{(units[k] <= 0).mean():.0%}"}
+            wrow = {"policy": k}
+            for r in regimes:
+                row[r] = f"{100 * profit[(k, r)].sum() / base[r].sum():.0f}"
+                wrow[r] = f"{(profit[(k, r)] > base[r] + 1e-9).mean():.0%}"
+            matrix.append(row)
+            wins.append(wrow)
+        thr = g["threshold_prices"]
+        near_thr = {k: float(np.any([(p <= t) & (p >= t - 20) for t in thr], axis=0).mean())
+                    for k, p in policies.items()}
+        out["by_cost"][ratio] = {"n": len(sample), "infeasible": n_infeasible, "matrix": matrix,
+                                 "wins": wins, "near_threshold": near_thr, "regimes": regimes}
+    return out
+
+
+def threshold_examples(models: dict, cfg: dict, profile):
+    """Profit curves for three illustrative NEW listings whose search band spans a fee threshold."""
+    from src import optimizer as op
+    stats = op.load_category_stats()
+    examples = [("Men's Shoes", 450), ("Kitchen Storage & Containers", 200), ("Skin Care", 120)]
+    out = []
+    for cat, cost in examples:
+        L = op.new_listing(cat, cost, cfg["policy_comparison"]["weight_g"], stats, cfg)
+        out.append((cat, cost, op.recommend(L, models, cfg, profile)))
+    return out
+
+
+def plot_threshold_examples(examples, cfg, path: Path) -> None:
+    fig, axes = plt.subplots(2, len(examples), figsize=(5.2 * len(examples), 7.2), sharex="col")
+    cols = [C["blue"], C["orange"], C["aqua"]]
+    show = [None, -2.5, -4.0]
+    for j, (cat, cost, r) in enumerate(examples):
+        top, bot = axes[0, j], axes[1, j]
+        cur = r["curve"]
+        top.plot(cur["price"], cur["unit_profit"], color=C["text"], lw=1.6)
+        fee_cat = r["fee_category"] if len(r["fee_category"]) <= 34 else r["fee_category"].split(",")[0] + ", ..."
+        _style(top, f"{cat}\nnew listing, cost Rs {cost}, fee row: {fee_cat}",
+               "", "unit profit after fees + GST (Rs)")
+        for e, col in zip(show, cols):
+            if e is None:
+                c, name, rec = cur, "data-only", r["recommended_price"]
+            else:
+                s = next(s for s in r["scenarios"] if s["elasticity"] == e)
+                c, name, rec = s["curve"], f"assumed response {e:g}", s["recommended_price"]
+            ep = c["expected_profit"].where(c["feasible"])
+            idx = 100 * ep / ep.max()
+            bot.plot(c["price"], idx, color=col, lw=2, label=name)
+            bot.plot([rec], [100], marker="o", ms=8, color=col, markeredgecolor="white", markeredgewidth=2)
+        _style(bot, "", "price (Rs)", "expected profit proxy (best = 100)")
+        bot.set_ylim(0, 108)
+        for ax in (top, bot):
+            for t in cfg["grid"]["threshold_prices"]:
+                if cur["price"].min() <= t <= cur["price"].max():
+                    ax.axvline(t, color=C["ref"], lw=1, ls="--")
+                    if ax is top:
+                        ax.annotate(f"Rs {t}", (t, ax.get_ylim()[1]), xytext=(3, -12),
+                                    textcoords="offset points", color=C["muted"], fontsize=8)
+            ax.axvline(r["category_median_price"], color=C["grid"], lw=6, alpha=0.6, zorder=0)
+    handles, labels = axes[1, 0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False, labelcolor=C["text"],
+               fontsize=9, bbox_to_anchor=(0.5, -0.02))
+    fig.suptitle("Profit curves around fee thresholds (dashed). Dots = recommended price. Wide grey line = "
+                 "category median. Model-estimated, not observed.", color=C["muted"], fontsize=9, x=0.01, ha="left")
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    fig.savefig(path, dpi=150, bbox_inches="tight")
+    plt.close(fig)
+
+
+def run_policy() -> None:
+    from src import fees as fz
+    from src import optimizer as op
+
+    t0 = time.time()
+    cfg, profile = op.load_config(), fz.load_profile()
+    clean = pd.read_parquet(CLEAN_PARQUET)
+    op.build_category_stats(clean).to_parquet(op.CATEGORY_STATS)
+    del clean
+    models = joblib.load(MODEL_DIR / "hurdle_models.joblib")["models"]
+    _, test = stratified_split(load_model_data())
+    pc = policy_comparison(models, test, cfg, profile)
+    print(f"[{time.time()-t0:.0f}s] policy comparison done")
+    ex = threshold_examples(models, cfg, profile)
+    plot_threshold_examples(ex, cfg, FIG_DIR / "threshold_profit_curves.png")
+    print(f"[{time.time()-t0:.0f}s] threshold examples done")
+
+    pcfg = cfg["policy_comparison"]
+    md = [
+        "## Pricing policies and optimizer (`python -m src.evaluate --policy`)",
+        "",
+        "**Model-estimated, not observed.** Profit = sales proxy x (price - cost - Amazon fees incl. GST). "
+        "The dataset has no cost or weight, so for real listings: cost = "
+        f"{pcfg['cost_ratio_of_current_price']:.0%} of the listing's current price and weight = "
+        f"{pcfg['weight_g']} g (**assumptions**; cost sensitivity below). Search band "
+        f"{cfg['grid']['band_low']}x-{cfg['grid']['band_high']}x the price-group median.",
+        "",
+        "**Price response.** `data-only` uses the fitted model's own price response, which is weak "
+        "(cross-sectional confounding pulls it toward zero). With a response weaker than -1, profit rises "
+        "with price, so data-only optima sit near the band cap. `assumed -1.5 / -2.5 / -4` keep the model's "
+        "sales level at the median but impose a constant response d log S / d log p (**assumed**, not "
+        "estimated; capped at the band edges).",
+        "",
+        "**How to read the matrix.** Rows = how the price was chosen; columns = which price response it "
+        "is scored under. Values = total expected profit proxy, current prices = 100. A recommendation "
+        "chosen and scored under the same regime wins by construction; the off-diagonal columns show "
+        "whether it survives if that regime is wrong.",
+    ]
+    main = cfg["policy_comparison"]["cost_ratio_of_current_price"]
+    r0 = pc["by_cost"][main]
+    md += ["",
+           f"Pool: {pc['pool']:,} random test listings; {pc['out_of_band']:,} excluded because the current "
+           f"price is outside the search band; {r0['infeasible']:,} excluded because no price in the band "
+           f"covers cost + fees at cost = {main:.0%} of current price. Compared: **{r0['n']:,} listings**.",
+           "",
+           f"### Expected profit proxy (current = 100), cost = {main:.0%} of current price",
+           md_table(r0["matrix"], ["policy", "median price / current", "unit loss", *r0["regimes"]]),
+           "",
+           "### Share of listings where the policy beats the current price",
+           md_table(r0["wins"], ["policy", *r0["regimes"]]),
+           "",
+           "### Share of prices at a fee threshold or up to Rs 20 below it",
+           md_table([{"policy": k, "share": f"{v:.0%}"} for k, v in r0["near_threshold"].items()]),
+           "",
+           "### Sensitivity to the assumed unit cost (expected profit proxy, current = 100)"]
+    sens_rows = []
+    for ratio, rr in pc["by_cost"].items():
+        for row in rr["matrix"]:
+            if row["policy"].startswith("recommended"):
+                sens_rows.append({"cost = x current": ratio, "listings": rr["n"], **row})
+    md += [md_table(sens_rows, ["cost = x current", "listings", "policy", *r0["regimes"]]),
+           "",
+           "### Threshold examples (new listings, 0 reviews, 500 g, FC)"]
+    ex_rows = []
+    for cat, cost, r in ex:
+        ex_rows.append({"category": cat, "fee category": r["fee_category"], "cost": cost,
+                        "median": f"{r['category_median_price']:.0f}",
+                        "data-only": f"{r['recommended_price']:.0f}" + (" (band cap)" if r["at_band_edge"] else ""),
+                        **{f"response {s['elasticity']:g}": f"{s['recommended_price']:.0f} "
+                           f"(near-optimal {s['near_optimal_range'][0]:.0f}-{s['near_optimal_range'][1]:.0f})"
+                           for s in r["scenarios"]}})
+    md += [md_table(ex_rows), "",
+           "Figure: `docs/figures/threshold_profit_curves.png`. Near-optimal = prices with >= "
+           f"{cfg['near_optimal_pct']}% of the best expected profit proxy."]
+    write_section("policy", "\n".join(md))
+    print(f"[{time.time()-t0:.0f}s] Updated docs/results.md (section: policy)")
+
+
 def plots_and_sensitivity(models: dict, test: pd.DataFrame):
     """Figures + sensitivity on a fixed 20k test sample. Returns (partial-dependence frame, sensitivity rows)."""
     FIG_DIR.mkdir(parents=True, exist_ok=True)
@@ -366,5 +607,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--sample", type=int, default=None, help="subsample rows for a quick run")
     ap.add_argument("--plots-only", action="store_true", help="redraw figures from saved models")
+    ap.add_argument("--policy", action="store_true", help="Day 4: optimizer policy comparison + threshold plots")
     a = ap.parse_args()
-    plots_only() if a.plots_only else run(a.sample)
+    if a.policy:
+        run_policy()
+    elif a.plots_only:
+        plots_only()
+    else:
+        run(a.sample)

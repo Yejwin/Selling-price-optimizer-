@@ -225,3 +225,73 @@ Average change in log S (and log P(sold)) per change in log price, at observed p
 
 Figures: `docs/figures/calibration.png`, `docs/figures/pd_price.png`, `docs/figures/pd_discount.png`.
 <!-- END demand -->
+
+<!-- BEGIN policy -->
+## Pricing policies and optimizer (`python -m src.evaluate --policy`)
+
+**Model-estimated, not observed.** Profit = sales proxy x (price - cost - Amazon fees incl. GST). The dataset has no cost or weight, so for real listings: cost = 50% of the listing's current price and weight = 500 g (**assumptions**; cost sensitivity below). Search band 0.6x-1.6x the price-group median.
+
+**Price response.** `data-only` uses the fitted model's own price response, which is weak (cross-sectional confounding pulls it toward zero). With a response weaker than -1, profit rises with price, so data-only optima sit near the band cap. `assumed -1.5 / -2.5 / -4` keep the model's sales level at the median but impose a constant response d log S / d log p (**assumed**, not estimated; capped at the band edges).
+
+**How to read the matrix.** Rows = how the price was chosen; columns = which price response it is scored under. Values = total expected profit proxy, current prices = 100. A recommendation chosen and scored under the same regime wins by construction; the off-diagonal columns show whether it survives if that regime is wrong.
+
+Pool: 3,000 random test listings; 1,551 excluded because the current price is outside the search band; 0 excluded because no price in the band covers cost + fees at cost = 50% of current price. Compared: **1,449 listings**.
+
+### Expected profit proxy (current = 100), cost = 50% of current price
+| policy | median price / current | unit loss | data-only | data-only, alt model | assumed -1.5 | assumed -2.5 | assumed -4 |
+|---|---|---|---|---|---|---|---|
+| current price | 1.00 | 5% | 100 | 100 | 100 | 100 | 100 |
+| price-group median | 1.03 | 7% | 41 | 79 | 51 | 54 | 51 |
+| cost-plus 20% | 0.60 | 95% | -67 | -48 | -116 | -178 | -304 |
+| recommended (data-only) | 1.50 | 0% | 210 | 218 | 143 | 107 | 61 |
+| recommended (assumed -1.5) | 1.53 | 0% | 189 | 222 | 149 | 105 | 54 |
+| recommended (assumed -2.5) | 1.19 | 0% | 146 | 125 | 134 | 121 | 101 |
+| recommended (assumed -4) | 0.97 | 0% | 96 | 67 | 104 | 109 | 121 |
+
+### Share of listings where the policy beats the current price
+| policy | data-only | data-only, alt model | assumed -1.5 | assumed -2.5 | assumed -4 |
+|---|---|---|---|---|---|
+| current price | 0% | 0% | 0% | 0% | 0% |
+| price-group median | 49% | 40% | 51% | 47% | 32% |
+| cost-plus 20% | 0% | 0% | 0% | 0% | 0% |
+| recommended (data-only) | 100% | 94% | 93% | 65% | 17% |
+| recommended (assumed -1.5) | 97% | 93% | 100% | 66% | 15% |
+| recommended (assumed -2.5) | 91% | 86% | 97% | 100% | 27% |
+| recommended (assumed -4) | 48% | 56% | 46% | 48% | 99% |
+
+### Share of prices at a fee threshold or up to Rs 20 below it
+| policy | share |
+|---|---|
+| current price | 17% |
+| price-group median | 19% |
+| cost-plus 20% | 10% |
+| recommended (data-only) | 14% |
+| recommended (assumed -1.5) | 36% |
+| recommended (assumed -2.5) | 33% |
+| recommended (assumed -4) | 19% |
+
+### Sensitivity to the assumed unit cost (expected profit proxy, current = 100)
+| cost = x current | listings | policy | data-only | data-only, alt model | assumed -1.5 | assumed -2.5 | assumed -4 |
+|---|---|---|---|---|---|---|---|
+| 0.35 | 1449 | recommended (data-only) | 168 | 179 | 113 | 84 | 47 |
+| 0.35 | 1449 | recommended (assumed -1.5) | 143 | 162 | 117 | 88 | 53 |
+| 0.35 | 1449 | recommended (assumed -2.5) | 96 | 70 | 103 | 108 | 120 |
+| 0.35 | 1449 | recommended (assumed -4) | 59 | 46 | 76 | 98 | 137 |
+| 0.5 | 1449 | recommended (data-only) | 210 | 218 | 143 | 107 | 61 |
+| 0.5 | 1449 | recommended (assumed -1.5) | 189 | 222 | 149 | 105 | 54 |
+| 0.5 | 1449 | recommended (assumed -2.5) | 146 | 125 | 134 | 121 | 101 |
+| 0.5 | 1449 | recommended (assumed -4) | 96 | 67 | 104 | 109 | 121 |
+| 0.65 | 1447 | recommended (data-only) | 385 | 398 | 279 | 225 | 149 |
+| 0.65 | 1447 | recommended (assumed -1.5) | 362 | 386 | 295 | 220 | 127 |
+| 0.65 | 1447 | recommended (assumed -2.5) | 299 | 291 | 267 | 239 | 190 |
+| 0.65 | 1447 | recommended (assumed -4) | 204 | 159 | 210 | 216 | 224 |
+
+### Threshold examples (new listings, 0 reviews, 500 g, FC)
+| category | fee category | cost | median | data-only | response -1.5 | response -2.5 | response -4 |
+|---|---|---|---|---|---|---|---|
+| Men's Shoes | Shoes | 450 | 1049 | 1678 (band cap) | 1000 (near-optimal 951-1678) | 969 (near-optimal 837-1000) | 777 (near-optimal 717-858) |
+| Kitchen Storage & Containers | Containers, Boxes, Bottles, and Kitchen Storage | 200 | 494 | 789 (band cap) | 790 (near-optimal 679-790) | 500 (near-optimal 459-627) | 431 (near-optimal 399-477) |
+| Skin Care | Beauty - Other Products | 120 | 314 | 500 (band cap) | 500 (near-optimal 453-500) | 399 (near-optimal 344-479) | 319 (near-optimal 301-353) |
+
+Figure: `docs/figures/threshold_profit_curves.png`. Near-optimal = prices with >= 95% of the best expected profit proxy.
+<!-- END policy -->

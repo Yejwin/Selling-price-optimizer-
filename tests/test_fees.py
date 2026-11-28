@@ -158,6 +158,23 @@ def test_storage_fee_fc():
     assert b["total_fees"] == pytest.approx((132 + 10) * 1.18)
 
 
+# ------------------------------------------------------- vectorised version ----
+@pytest.mark.parametrize("category, channel, weight_g, gst", [
+    ("Shoes", "FC", 600, True),
+    ("Fashion Jewellery", "FC", 100, True),
+    ("Books", "easy_ship", 700, True),
+    ("Mattresses", "self_ship", 3000, False),
+    ("Refrigerators", "FC", 30000, True),            # heavy & bulky, Rs 75 closing above 1000
+    ("Tablets (including Graphic Tablets)", "FC", 450, True),
+])
+def test_total_fees_array_matches_scalar(category, channel, weight_g, gst):
+    import numpy as np
+    prices = np.r_[np.arange(1, 1600, 1.0), [299.5, 300.25, 500.5, 1000.5, 12000, 20001, 60000]]
+    vec = fees.total_fees_array(prices, category, weight_g, channel, P, include_gst=gst)
+    scalar = [fees.fee_breakdown(p, category, weight_g, channel, P, include_gst=gst)["total_fees"] for p in prices]
+    assert vec == pytest.approx(scalar)
+
+
 # --------------------------------------------------------------- validation ----
 def test_rejects_bad_inputs():
     with pytest.raises(ValueError):

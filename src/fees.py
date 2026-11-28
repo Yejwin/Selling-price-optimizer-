@@ -20,6 +20,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -267,6 +268,53 @@ def net_profit_per_unit(price: float, cost: float, fee_category: str, weight_g: 
     """
     b = fee_breakdown(price, fee_category, weight_g, channel, profile, **kwargs)
     return price - cost - b["total_fees"] - self_ship_cost
+
+
+def total_fees_array(prices, fee_category: str, weight_g: float, channel: str | None = None,
+                     profile: FeeProfile | None = None, *, step_level: str | None = None,
+                     region: str | None = None, dims_cm=None, heavy_bulky: bool | None = None,
+                     shipping_charged: float | None = None, include_gst: bool | None = None) -> np.ndarray:
+    """Vectorised total fees (incl. GST if enabled) for many prices of ONE product.
+
+    Same rules as fee_breakdown (tested to match it exactly); used by the optimizer's price grid.
+    """
+    profile = profile or load_profile()
+    channel = channel or profile.defaults["channel"]
+    _check_channel(channel)
+    p = np.asarray(prices, dtype=float)
+    if (p <= 0).any():
+        raise ValueError("prices must be positive")
+    row = _referral_row(fee_category, profile)
+
+    # referral: whole price x rate of the band containing the price (upper edges inclusive)
+    edges = np.array([b["up_to"] for b in row["bands"][:-1]], dtype=float)
+    pcts = np.array([b["pct"] for b in row["bands"]], dtype=float)
+    referral = p * pcts[np.searchsorted(edges, p, side="left")] / 100.0
+
+    # closing: bands on price incl. shipping
+    ship = profile.defaults["shipping_charged_to_customer"] if shipping_charged is None else shipping_charged
+    pc = p + ship
+    cfg = profile.closing[channel]
+    if channel == "FC":
+        gr = cfg["groups"]
+        high = cfg["above_1000_select"] if row["closing_above_1000_select"] else cfg["above_1000_standard"]
+        closing = np.select([pc <= 300, pc <= 500, pc <= 1000],
+                            [gr[row["closing_group_0_300"]], gr[row["closing_group_301_500"]], cfg["band_501_1000"]],
+                            default=high).astype(float)
+    else:
+        bands = cfg["all_categories"]
+        e = np.array([b["up_to"] for b in bands[:-1]], dtype=float)
+        f = np.array([b["fee"] for b in bands], dtype=float)
+        closing = f[np.searchsorted(e, pc, side="left")]
+
+    # weight-based fees do not depend on price
+    hb = is_heavy_bulky(weight_g, dims_cm) if heavy_bulky is None else heavy_bulky
+    fixed = (weight_handling_fee(weight_g, channel, profile, step_level, region, dims_cm, hb)
+             + pick_and_pack_fee(weight_g, channel, profile, hb))
+    ex_gst = referral + closing + fixed
+    if include_gst is None:
+        include_gst = bool(profile.defaults.get("include_gst_on_fees", True))
+    return ex_gst * (1 + profile.gst_pct / 100.0) if include_gst else ex_gst
 
 
 # ---------------------------------------------------------------- report ----
