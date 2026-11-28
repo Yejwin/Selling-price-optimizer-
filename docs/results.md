@@ -69,12 +69,25 @@ Per-category share sold rises smoothly from 0.01% with no natural break. Effect 
 | 0.50% | 104 | 944,397 | 79,901 of 80,813 |
 | 1.00% | 94 | 862,990 | 79,231 of 80,813 |
 
-### Category mapping coverage (cleaned rows, `config/category_map.csv`)
-Fee-category mapping is a draft until verified against the official fee page (Day 2).
+### Fee-category mapping coverage (cleaned rows)
+Category level: `config/category_map.csv`. Mixed buckets: per-listing title rules in `config/fee_category_rules.yaml`. Fee-category names are drafts until verified against the official fee page (Day 2).
 
-| confidence | categories | rows | share_of_rows |
+| fee category assigned by / confidence | categories | rows | share_of_rows |
 |---|---|---|---|
-| high | 133 | 1125103 | 75.5% |
-| medium | 36 | 293786 | 19.7% |
-| low | 10 | 71426 | 4.8% |
+| category_map / high | 133 | 1,125,103 | 75.5% |
+| category_map / medium | 38 | 298,389 | 20.0% |
+| medium (title keyword rule) | 8 | 49,488 | 3.3% |
+| bucket_default / medium | 8 | 17,335 | 1.2% |
+
+### Title-rule hits in mixed buckets (cleaned rows)
+| bucket | listings | matched by a rule | breakdown |
+|---|---|---|---|
+| Accessories (jewellery-related) | 18,462 | 74% | gemstone 6,196, (bucket default) 4,712, jewellery_storage 4,636, fashion_jewellery 1,221, silver 1,030, gold 605, watch 53, watch_accessory 9 |
+| Amazon Fashion (storefront) | 20,090 | 80% | footwear 5,081, (bucket default) 4,076, apparel_other 3,135, watch 2,840, apparel_ethnic 1,299, fashion_jewellery 962, wallet 819, apparel_accessory 479, silver 402, gemstone 235, watch_accessory 226, apparel_tshirt 189, gold 164, handbag 125, smartwatch 44, jewellery_storage 14 |
+| Jewellery | 10,934 | 72% | fashion_jewellery 4,498, (bucket default) 3,103, silver 1,479, watch_accessory 860, gemstone 282, gold 265, jewellery_storage 254, watch 177, smartwatch 16 |
+| Men's Clothing | 1,964 | 93% | apparel_tshirt 1,274, apparel_other 432, (bucket default) 143, apparel_ethnic 100, fashion_jewellery 14, footwear 1 |
+| Men's Fashion | 2,927 | 83% | wallet 688, apparel_other 535, (bucket default) 486, watch 449, footwear 311, fashion_jewellery 131, apparel_tshirt 103, apparel_accessory 58, apparel_ethnic 48, gemstone 46, silver 26, watch_accessory 22, smartwatch 16, handbag 5, jewellery_storage 2, gold 1 |
+| Men's Grooming (storefront) | 773 | 4% | (bucket default) 740, grooming_appliance 21, apparel_other 9, apparel_accessory 2, fashion_jewellery 1 |
+| Mobiles & Accessories | 5,098 | 31% | (bucket default) 3,502, watch_accessory 682, smartwatch 583, mobile_phone 331 |
+| Women's Fashion | 6,575 | 91% | apparel_other 3,055, apparel_tshirt 1,128, apparel_ethnic 743, watch 680, (bucket default) 573, fashion_jewellery 160, footwear 61, watch_accessory 44, handbag 39, apparel_accessory 36, silver 14, gold 11, gemstone 10, jewellery_storage 9, smartwatch 7, wallet 5 |
 <!-- END data_prep -->

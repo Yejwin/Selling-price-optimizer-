@@ -1,0 +1,155 @@
+# Per-listing fee-category rules for MIXED dataset categories.
+#
+# Why: some dataset categories are storefront or catch-all buckets ("Amazon Fashion",
+# "Accessories", "Mobiles & Accessories") that mix products with different Amazon fee
+# categories (e.g. gold coins vs jewellery organisers, phones vs phone cases). The
+# category-level mapping in category_map.csv would be wrong for many rows, so for
+# these buckets we assign a fee category per listing from keywords in its title.
+#
+# How it works (src/data_prep.py: match_title_rule):
+# - Only listings whose category's english_name is listed under `buckets` are touched.
+# - Rules are tried IN ORDER; the first rule whose `pattern` matches the title wins,
+#   unless the title also matches the rule's `exclude` pattern.
+# - `only_in`: rule applies only in these buckets. `not_in`: rule never applies in these.
+#   (Generic words misfire in some buckets: "ring stand" in phone accessories is not a
+#   ring; "silver cap" on rudraksha beads is not a cap.)
+# - Listings that match no rule keep the bucket's default from category_map.csv.
+# - Patterns are case-insensitive regular expressions; titles mix Hindi and English.
+#   \b is unreliable after Hindi vowel signs, so Hindi word endings use
+#   (?![ऀ-ॿ]) = "not followed by another Devanagari character".
+#
+# Confidence: keyword rules are approximate (medium). Fee-category names are DRAFTS
+# until verified against the official Amazon fee page (Day 2).
+# Built by inspecting sampled titles from each bucket on 2026-11-28; spot-checked
+# after each revision. Tests: tests/test_data_prep.py::test_title_rules.
+
+buckets:   # english_name values from config/category_map.csv
+  - Accessories (jewellery-related)
+  - Amazon Fashion (storefront)
+  - Jewellery
+  - Mobiles & Accessories
+  - Men's Fashion
+  - Men's Clothing
+  - Women's Fashion
+  - Men's Grooming (storefront)
+  - Amazon Karigar (handicrafts storefront)
+  - Gamezone (storefront)
+
+# Reused bucket lists (YAML anchors)
+_lists:
+  jewellery_buckets: &jewellery_buckets [Accessories (jewellery-related), Jewellery]
+  no_fashion_rules: &no_fashion_rules [Accessories (jewellery-related), Jewellery, Mobiles & Accessories]
+  phone_bucket: &phone_bucket [Mobiles & Accessories]
+
+rules:
+  # --- jewellery storage first: organiser titles often also mention watches/necklaces
+  - name: jewellery_storage
+    pattern: '((jewel|ज्वेलरी|गहने|आभूषण)[^|]{0,40}(organi[sz]er|ऑर्गनाइज़र|आयोजक|box|बॉक्स|storage|स्टोरेज|भंडारण|display|डिस्प्ले|case|केस|tray|ट्रे|शोकेस))|((organi[sz]er|ऑर्गनाइज़र|आयोजक|display|डिस्प्ले|tray|ट्रे|शोकेस)[^|]{0,40}(jewel|ज्वेलरी|आभूषण|necklace|नेकलेस|झुमका))'
+    not_in: *phone_bucket
+    fee_category: Home - Storage & Organisation
+
+  # --- watches. Accessories first. Titles of real watches often END with their band
+  # type ("..., पट्टा" = strap), so a strap word alone is NOT enough.
+  - name: watch_accessory
+    pattern: '((watch|वॉच)\s?(strap|स्ट्रैप|band|बैंड|बेल्ट|charger|चार्जर|box|बॉक्स|case|केस|organi[sz]er|ऑर्गनाइज़र|स्टोरेज))|(\d+\s?(mm|मिमी)[^|]{0,30}(strap|स्ट्रैप|पट्टा|band|बैंड|loop|लूप))|((strap|स्ट्रैप|band|बैंड|charger|चार्जर)[^|]{0,60}(compatible|कम्पैटिबल|के साथ इस्तेमाल|के लिए डिज़ाइन))|((case|केस|cover|कवर|protector|प्रोटेक्टर|screen guard|स्क्रीन गार्ड|tempered|टेम्पर्ड)[^|]{0,80}(watch|वॉच))|((watch|वॉच)[^|]{0,60}(case|केस|cover|कवर|protector|प्रोटेक्टर|screen guard|स्क्रीन गार्ड|tempered|टेम्पर्ड))'
+    fee_category: Watch Accessories
+  - name: smartwatch
+    pattern: '(smart ?watch|स्मार्ट ?वॉच|galaxy watch|गैलेक्सी वॉच|ब्लूटूथ कॉलिंग|bluetooth calling|fitness band|फिटनेस बैंड)'
+    exclude: '(strap|स्ट्रैप|charger|चार्जर|case|केस|cover|कवर|protector|प्रोटेक्टर|guard|गार्ड|compatible|के साथ इस्तेमाल)'
+    fee_category: Wearables
+  - name: watch
+    pattern: '(\bwatch\b|वॉच|घड़ी|घडी)'
+    not_in: *phone_bucket
+    fee_category: Watches
+
+  # --- mobile phones vs accessories (only in the phone bucket)
+  - name: mobile_phone
+    only_in: *phone_bucket
+    pattern: '(कीपैड|keypad|feature phone|डुअल सिम|dual sim|smartphone|स्मार्टफ़ोन|स्मार्टफोन|\d+\s?GB\s?RAM)'
+    exclude: '(cover|case|कवर|केस|protector|प्रोटेक्टर|guard|गार्ड|tempered|ग्लास|holder|होल्डर|stand|स्टैंड|charger|चार्जर|cable|केबल|skin|स्किन|compatible|के साथ इस्तेमाल|के लिए बैक|connector|कनेक्टर|adapter|एडाप्टर|microSD|memory card|मेमोरी कार्ड|SD card|tripod|ट्राइपॉड|selfie|सेल्फी|earphone|ईयरफ़ोन|headphone|हेडफ़ोन|earbuds|ईयरबड्स)'
+    fee_category: Mobile Phones
+
+  # --- computers (gaming storefront)
+  - name: laptop
+    only_in: [Gamezone (storefront)]
+    pattern: '(laptop|लैपटॉप|ROG (Strix|Flow|Zephyrus) G?\d|\d+(\.\d+)?"\s?\()'
+    fee_category: Laptops
+  - name: desktop
+    only_in: [Gamezone (storefront)]
+    pattern: '(desktop|डेस्कटॉप)'
+    fee_category: Desktops
+  - name: computer_component
+    only_in: [Gamezone (storefront)]
+    pattern: '(motherboard|मदरबोर्ड|graphics card|ग्राफिक्स कार्ड|GeForce|RTX|Radeon|processor|प्रोसेसर)'
+    fee_category: Computer Components
+
+  # --- footwear (before gemstones: a shoe model called "Ruby" must not match)
+  - name: footwear
+    pattern: '(\bshoes?\b|शू(?![ऀ-ॿ])|शूज़|जूते|जूता|\bsneakers?\b|स्नीकर|\bsandals?\b|सैंडल|\bslippers?\b|स्लिपर|चप्पल|flip.?flop|फ्लिप फ्लॉप|\bloafers?\b|लोफर|\bboots?\b|बूट(?![ऀ-ॿ]))'
+    exclude: '(shoe (rack|cleaner|polish|bag|charm)|शू (रैक|पॉलिश|क्लीनर|चार्म)|जूता रैक)'
+    not_in: *no_fashion_rules
+    fee_category: Shoes
+
+  # --- fine jewellery (purity / gemstone markers), before fashion jewellery
+  - name: gold
+    pattern: '(\b(24|22|18|14)\s?(k|kt|karat|carat|कैरेट)\b|\b(999|995|916|750)\b[^|]{0,30}(gold|गोल्ड)|(gold|गोल्ड)[^|]{0,15}(coin|कॉइन|सिक्का)|solid gold|सोने का सिक्का)'
+    exclude: '(plated|प्लेटेड|plating|gold.?tone|गोल्ड टोन|imitation|इमिटेशन)'
+    not_in: *phone_bucket
+    fee_category: Fine Jewellery - Gold
+  - name: silver
+    pattern: '(\b925\b|92\.5|sterling|स्टर्लिंग|शुद्ध (रजत|चांदी)|pure silver|\b(999|990)\b[^|]{0,30}(silver|सिल्वर|चांदी|रजत))'
+    exclude: '(german silver|जर्मन सिल्वर|plated|प्लेटेड)'
+    not_in: *phone_bucket
+    fee_category: Fine Jewellery - Silver
+  - name: gemstone
+    pattern: '(\bcarat|कैरेट|\bratti\b|रत्ती|gemstone|जेमस्टोन|moissanite|मोइसनाइट|\bruby\b|रूबी|sapphire|नीलम|पुखराज|emerald|पन्ना|\bopal\b|ओपल)'
+    exclude: '(कोई रत्न नहीं|no gemstone|नो जेमस्टोन|american diamond|अमेरिकन डायमंड|\bAD\b)'
+    not_in: *phone_bucket
+    fee_category: Fine Jewellery - Gemstones
+
+  # --- fashion (non-precious) jewellery, after the fine-jewellery rules
+  - name: fashion_jewellery
+    pattern: '(\bplated\b|प्लेटेड|\bearrings?\b|इयररिंग|झुमक|\bnecklaces?\b|नेकलेस|\bpendants?\b|पेंडेंट|लॉकेट|\blockets?\b|\bbracelets?\b|ब्रेसलेट|\brings?\b|अंगूठी|\banklets?\b|पायल|एंकलेट|बाली(?![ऀ-ॿ])|हुप्स|mangalsutra|मंगलसूत्र|कंगन|\bbangles?\b|चूड़ी|nose pin|नोज़ पिन|jewell?ery set|ज्वेलरी सेट)'
+    not_in: *phone_bucket
+    fee_category: Fashion Jewellery
+
+  # --- wallets and bags
+  - name: wallet
+    pattern: '(wallet|वॉलेट|बटुआ|card holder|कार्ड होल्डर|passport|पासपोर्ट|डॉक्यूमेंट होल्डर)'
+    not_in: *no_fashion_rules
+    fee_category: Wallets
+  - name: handbag
+    pattern: '(handbag|हैंडबैग|clutch|क्लच|sling bag|स्लिंग बैग|\btote\b)'
+    not_in: *no_fashion_rules
+    fee_category: Handbags
+
+  # --- apparel (never in jewellery or phone buckets: "silver cap", "hair tie", "desk-top")
+  - name: apparel_ethnic
+    pattern: '(kurta|कुर्ता|कुर्ते|kurti|कुर्ती|saree|\bsari\b|साड़ी|dupatta|दुपट्टा|lehenga|लहंगा|sherwani|शेरवानी|blouse piece|ब्लाउज पीस)'
+    not_in: *no_fashion_rules
+    fee_category: Apparel - Ethnic Wear
+  - name: apparel_tshirt
+    pattern: '(t-shirt|t shirt|tshirt|टी-शर्ट|टी शर्ट|टीशर्ट|\bpolos?\b|पोलो)'
+    not_in: *no_fashion_rules
+    fee_category: Apparel - T-shirts & Polos
+  - name: apparel_other
+    pattern: '(shirt|शर्ट|trouser|ट्राउज़र|\bpants?\b|पैंट|jeans|जीन्स|जींस|hoodie|हुडी|हूडि|sweatshirt|स्वेटशर्ट|legging|लेगिंग|\btops?\b|(?<![ऀ-ॿ])टॉप(?![ऀ-ॿ])|शीर्ष|\bdress(es)?\b|ड्रेस|blouse|ब्लाउज|jacket|जैकेट|\bshorts\b|शॉर्ट्स|\bcaps?\b|(?<![ऀ-ॿ])कैप(?![ऀ-ॿ]))'
+    not_in: *no_fashion_rules
+    fee_category: Apparel - Other
+  - name: apparel_accessory
+    pattern: '(\bties?\b|(?<!हेयर )टाई(?![ऀ-ॿ])|\bcufflinks?\b|कफ़लिंक|कफलिंक|\bbelts?\b|बेल्ट|\bscarf|स्कार्फ|\bstoles?\b|स्टोल|\bsocks\b|मोज़े|मोजे|face mask|फेस मास्क|\bgloves\b|ग्लव्स|दस्ताने|\bsuspenders?\b|सस्पेंडर)'
+    not_in: *no_fashion_rules
+    fee_category: Apparel - Accessories
+
+  # --- grooming appliances vs products
+  - name: grooming_appliance
+    only_in: [Men's Grooming (storefront)]
+    pattern: '(trimmer|ट्रिमर|electric shaver|इलेक्ट्रिक शेवर|shaver|शेवर)'
+    exclude: '(blade|ब्लेड|brush|ब्रश)'
+    fee_category: Personal Care Appliances
+
+  # --- handicraft storefront: furniture
+  - name: furniture
+    only_in: [Amazon Karigar (handicrafts storefront)]
+    pattern: '(sofa|सोफा|chair|कुर्सी|\btable\b|टेबल|मेज)'
+    fee_category: Furniture

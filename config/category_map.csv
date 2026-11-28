@@ -6,10 +6,10 @@
 "सूटकेस, चेक इन और स्ट्रॉली",25085,"Suitcases, Check-in & Trolleys",Bags & Luggage,Luggage - Suitcases & Trolleys,high,no,draft - verify against official Amazon fee page (Day 2),
 Fashion Jewellery,24860,Fashion Jewellery,Jewellery,Fashion Jewellery,high,no,draft - verify against official Amazon fee page (Day 2),
 महिलाओं के जूते,23855,Women's Shoes,Footwear,Shoes,high,no,draft - verify against official Amazon fee page (Day 2),
-Amazon फैशन,21463,Amazon Fashion (storefront),Apparel,Apparel - Other,low,yes,draft - verify against official Amazon fee page (Day 2),storefront bucket with mixed products; REVIEW
+Amazon फैशन,21463,Amazon Fashion (storefront),Apparel,Apparel - Other,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: watches, shoes, apparel, jewellery, wallets. mixed bucket: per-listing fee category from title rules (config/fee_category_rules.yaml); this is the default for unmatched listings"
 हैंडबैग और पर्स,20678,Handbags & Purses,Bags & Luggage,Handbags,high,no,draft - verify against official Amazon fee page (Day 2),
 मेकअप,19956,Makeup,Beauty,Beauty - Makeup,high,no,draft - verify against official Amazon fee page (Day 2),
-एक्सेसरीज़,19183,Accessories,Apparel,Apparel - Accessories,low,yes,draft - verify against official Amazon fee page (Day 2),unclear which accessories (fashion? electronics?); REVIEW
+एक्सेसरीज़,19183,Accessories (jewellery-related),Jewellery,Fashion Jewellery,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: gemstones, gold/silver coins, jewellery organisers, rudraksha. mixed bucket: per-listing fee category from title rules (config/fee_category_rules.yaml); this is the default for unmatched listings"
 पुरुषों के टी-शर्ट्स और पोलोज़,19140,Men's T-shirts & Polos,Apparel,Apparel - T-shirts & Polos,high,no,draft - verify against official Amazon fee page (Day 2),
 खुशबू,19099,Fragrance,Beauty,Beauty - Fragrance,high,no,draft - verify against official Amazon fee page (Day 2),
 Kids Shoes,19018,Kids' Shoes,Footwear,Shoes,high,no,draft - verify against official Amazon fee page (Day 2),
@@ -41,7 +41,7 @@ Precious Jewellery,18497,Precious Jewellery,Jewellery,Fine Jewellery,medium,no,d
 कंप्यूटर और सहायक उपकरण,11516,Computers & Accessories,Computers,Computer Accessories,medium,no,draft - verify against official Amazon fee page (Day 2),broad parent; may include laptops
 त्वचा की देखभाल,11222,Skin Care,Beauty,Beauty - Skincare,high,no,draft - verify against official Amazon fee page (Day 2),
 पुरुषों के कुर्ता सेट,11209,Men's Kurta Sets,Apparel,Apparel - Ethnic Wear,high,no,draft - verify against official Amazon fee page (Day 2),
-आभूषण,11037,Jewellery,Jewellery,Fashion Jewellery,low,yes,draft - verify against official Amazon fee page (Day 2),broad; fine vs fashion jewellery not known; REVIEW
+आभूषण,11037,Jewellery,Jewellery,Fashion Jewellery,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: mostly fashion jewellery, some silver/gold, smartwatch straps. mixed bucket: per-listing fee category from title rules (config/fee_category_rules.yaml); this is the default for unmatched listings"
 डॉग्ज़,10783,Dogs (pet supplies),Pet Supplies,Pet Products,high,no,draft - verify against official Amazon fee page (Day 2),
 संगीत वाद्ययंत्र,10642,Musical Instruments,Musical Instruments,Musical Instruments,high,no,draft - verify against official Amazon fee page (Day 2),
 गृह सज्जा,10374,Home Decor,Home & Kitchen,Home - Decor,high,no,draft - verify against official Amazon fee page (Day 2),
@@ -109,7 +109,7 @@ MP3 प्‍लेयर आर्मबैंड,9536,MP3 Player Armbands,Elec
 लैपटॉप,7023,Laptops,Computers,Laptops,high,no,draft - verify against official Amazon fee page (Day 2),
 व्यक्तिगत देखभाल,6819,Personal Care,Health & Personal Care,Health & Personal Care - Other,medium,no,draft - verify against official Amazon fee page (Day 2),broad
 क्राफ़्ट मटेरियल्स,6785,Craft Materials,Office & Industrial,Arts & Crafts,high,no,draft - verify against official Amazon fee page (Day 2),
-महिलाओं के फैशन,6647,Women's Fashion,Apparel,Apparel - Other,low,yes,draft - verify against official Amazon fee page (Day 2),broad storefront bucket; REVIEW
+महिलाओं के फैशन,6647,Women's Fashion,Apparel,Apparel - Women's Western Wear,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: mostly western tops/shirts/leggings, some watches and kurtis. mixed bucket: per-listing fee category from title rules (config/fee_category_rules.yaml); this is the default for unmatched listings"
 इनडोर लाइटिंग,6576,Indoor Lighting,Home & Kitchen,Home - Lighting,high,no,draft - verify against official Amazon fee page (Day 2),
 लक्ज़री ब्यूटी,6397,Luxury Beauty,Beauty,Luxury Beauty,high,no,draft - verify against official Amazon fee page (Day 2),
 किचन और होम अप्लाएंसेस,6396,Kitchen & Home Appliances,Appliances,Small Appliances,medium,no,draft - verify against official Amazon fee page (Day 2),
@@ -122,7 +122,7 @@ MP3 प्‍लेयर आर्मबैंड,9536,MP3 Player Armbands,Elec
 यौन स्वास्थ और कामुकता,5548,Sexual Wellness,Health & Personal Care,Health - Sexual Wellness,high,no,draft - verify against official Amazon fee page (Day 2),
 साइकलिंग,5522,Cycling,Sports & Fitness,Sports - Bicycles,medium,no,draft - verify against official Amazon fee page (Day 2),bicycles and accessories may have different fee rows
 पुरुषों के कुर्ते,5472,Men's Kurtas,Apparel,Apparel - Ethnic Wear,high,no,draft - verify against official Amazon fee page (Day 2),
-मोबाइल और एक्सेसरी,5167,Mobiles & Accessories,Mobile,Mobile Accessories,low,yes,draft - verify against official Amazon fee page (Day 2),mixes phones (flat referral rate) and accessories; REVIEW
+मोबाइल और एक्सेसरी,5167,Mobiles & Accessories,Mobile,Mobile Accessories,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: mostly cases/guards/power banks/chargers, plus phones and smartwatches. mixed bucket: per-listing fee category from title rules (config/fee_category_rules.yaml); this is the default for unmatched listings"
 टेलिस्कोप एक्सेसरी,5166,Telescope Accessories,Camera & Photo,Camera Accessories,medium,no,draft - verify against official Amazon fee page (Day 2),
 पुरुषों के मफ़लर और स्कार्फ़,5012,Men's Mufflers & Scarves,Apparel,Apparel - Accessories,high,no,draft - verify against official Amazon fee page (Day 2),
 महिलाओं के गहने और आभूषण,4985,Women's Jewellery,Jewellery,Fashion Jewellery,medium,no,draft - verify against official Amazon fee page (Day 2),fine vs fashion jewellery not known
@@ -135,7 +135,7 @@ Kids' Fashion,4931,Kids' Fashion,Apparel,Apparel - Kids,medium,no,draft - verify
 परिवार का पोषण,4028,Family Nutrition,Health & Personal Care,Health - Nutrition,medium,no,draft - verify against official Amazon fee page (Day 2),
 प्रिंटर,3906,Printers,Computers,Printers,high,no,draft - verify against official Amazon fee page (Day 2),
 आयुर्वेद उत्पाद,3412,Ayurveda Products,Health & Personal Care,Health - Ayurveda,high,no,draft - verify against official Amazon fee page (Day 2),
-सभी कैटेगरी,3243,All Categories,Other,Other Products,low,yes,draft - verify against official Amazon fee page (Day 2),junk bucket ('all categories'); REVIEW
+सभी कैटेगरी,3243,All Categories (mostly garden products),Home & Kitchen,Lawn & Garden,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: plants, solar garden lights, garden tools, hoses, planters"
 डेस्कटॉप,3168,Desktops,Computers,Desktops,high,no,draft - verify against official Amazon fee page (Day 2),
 पुरुषों के स्पोर्ट्स शॉर्ट्स,3151,Men's Sports Shorts,Apparel,Apparel - Sportswear,high,no,draft - verify against official Amazon fee page (Day 2),
 कार और मोटरबाइक,3122,Car & Motorbike,Automotive,Automotive - Other,medium,no,draft - verify against official Amazon fee page (Day 2),broad parent category
@@ -143,7 +143,7 @@ Kids' Fashion,4931,Kids' Fashion,Apparel,Apparel - Kids,medium,no,draft - verify
 पुरुषों के ट्रैक पैंट,3036,Men's Track Pants,Apparel,Apparel - Sportswear,high,no,draft - verify against official Amazon fee page (Day 2),
 एक्सरसाइज़ और फ़िटनेस एरोबिक ट्रेनिंग मशीन,3018,Aerobic Training Machines,Sports & Fitness,Sports - Fitness Equipment,high,no,draft - verify against official Amazon fee page (Day 2),
 रेफ्रिजरेटर,3017,Refrigerators,Appliances,Large Appliances,high,no,draft - verify against official Amazon fee page (Day 2),
-पुरुषों का फैशन,3000,Men's Fashion,Apparel,Apparel - Other,low,yes,draft - verify against official Amazon fee page (Day 2),broad storefront bucket; REVIEW
+पुरुषों का फैशन,3000,Men's Fashion,Apparel,Apparel - Other,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: watches, wallets, trousers, hoodies, caps. mixed bucket: per-listing fee category from title rules (config/fee_category_rules.yaml); this is the default for unmatched listings"
 डाइनिंग टेबल,2953,Dining Tables,Furniture,Furniture,high,no,draft - verify against official Amazon fee page (Day 2),
 पुरुषों के नेहरू जैकेट,2869,Men's Nehru Jackets,Apparel,Apparel - Ethnic Wear,high,no,draft - verify against official Amazon fee page (Day 2),
 पुरुषों के फ़ॉर्मल शर्ट्स,2786,Men's Formal Shirts,Apparel,Apparel - Shirts,high,no,draft - verify against official Amazon fee page (Day 2),
@@ -157,14 +157,14 @@ Statement Jewellery,2172,Statement Jewellery,Jewellery,Fashion Jewellery,high,no
 पुरुषों के थर्मल अंडरवियर,2096,Men's Thermal Underwear,Apparel,Apparel - Innerwear,high,no,draft - verify against official Amazon fee page (Day 2),
 महिलाओं के कुर्ते और कुर्तियां,2037,Women's Kurtas & Kurtis,Apparel,Apparel - Ethnic Wear,high,no,draft - verify against official Amazon fee page (Day 2),
 "कैमकॉर्डर, कैमरा और दूरबीन के लिए पट्टियां",2028,"Straps for Camcorders, Cameras & Binoculars",Camera & Photo,Camera Accessories,high,no,draft - verify against official Amazon fee page (Day 2),
-पुरुषों के कपड़े,1971,Men's Clothing,Apparel,Apparel - Other,low,yes,draft - verify against official Amazon fee page (Day 2),broad bucket; REVIEW
+पुरुषों के कपड़े,1971,Men's Clothing,Apparel,Apparel - T-shirts & Polos,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: almost all T-shirts, a few kurtas. mixed bucket: per-listing fee category from title rules (config/fee_category_rules.yaml); this is the default for unmatched listings"
 बेबी के गहने और आभूषण,1970,Baby Jewellery,Jewellery,Fashion Jewellery,medium,no,draft - verify against official Amazon fee page (Day 2),fine vs fashion jewellery not known
 कैम्पिंग और हाइकिंग के लिए हेडलैम्प,1902,Camping & Hiking Headlamps,Sports & Fitness,Sports - Other,high,no,draft - verify against official Amazon fee page (Day 2),
 पुरषों के ग्लोव्स,1806,Men's Gloves,Apparel,Apparel - Accessories,high,no,draft - verify against official Amazon fee page (Day 2),
 पुरुषों के स्पोर्ट्स शर्ट्स एंड टीज़,1721,Men's Sports Shirts & Tees,Apparel,Apparel - Sportswear,high,no,draft - verify against official Amazon fee page (Day 2),
 मोबाइल एक्सेसरी,1505,Mobile Accessories,Mobile,Mobile Accessories,medium,no,draft - verify against official Amazon fee page (Day 2),
 किराना और स्वादिष्ट फूड्स,1493,Grocery & Gourmet Foods,Grocery,Grocery - Other,medium,no,draft - verify against official Amazon fee page (Day 2),broad parent category
-हेल्थ एवं पर्सनल केयर,1445,Health & Personal Care,Health & Personal Care,Health & Personal Care - Other,low,yes,draft - verify against official Amazon fee page (Day 2),broad parent category; REVIEW
+हेल्थ एवं पर्सनल केयर,1445,Health & Personal Care (mostly homeopathy),Health & Personal Care,Health - OTC Medicine,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: mostly homeopathic medicines/tinctures, some oral care"
 टैबलेट,1388,Tablets,Computers,Tablets,high,no,draft - verify against official Amazon fee page (Day 2),
 Mixer grinders in Kitchen & home appliances,1360,Mixer Grinders,Appliances,Small Appliances,high,no,draft - verify against official Amazon fee page (Day 2),
 पुरुषों के देसी स्टोल,1216,Men's Ethnic Stoles,Apparel,Apparel - Ethnic Wear,high,no,draft - verify against official Amazon fee page (Day 2),
@@ -175,7 +175,7 @@ Men's Sportswear Store,1150,Men's Sportswear (storefront),Apparel,Apparel - Spor
 शू एक्सेसरीज़ और केअर प्रोडक्ट्,908,Shoe Accessories & Care,Footwear,Shoe Accessories,high,no,draft - verify against official Amazon fee page (Day 2),
 गार्डन और आउटडोर,813,Garden & Outdoors,Home & Kitchen,Lawn & Garden,medium,no,draft - verify against official Amazon fee page (Day 2),
 पुरुषों की धोती,800,Men's Dhotis,Apparel,Apparel - Ethnic Wear,high,no,draft - verify against official Amazon fee page (Day 2),
-Men's Grooming store,780,Men's Grooming (storefront),Beauty,Personal Care Appliances,low,yes,draft - verify against official Amazon fee page (Day 2),storefront; trimmers vs grooming products differ; REVIEW
+Men's Grooming store,780,Men's Grooming (storefront),Beauty,Beauty - Men's Grooming,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: manual razors, shaving brushes, beard oil, face wash, body spray. mixed bucket: per-listing fee category from title rules (config/fee_category_rules.yaml); this is the default for unmatched listings"
 आयरन्स,713,Irons,Appliances,Small Appliances,high,no,draft - verify against official Amazon fee page (Day 2),
 फ़ाइन आर्ट,675,Fine Art,Home & Kitchen,Home - Decor,medium,no,draft - verify against official Amazon fee page (Day 2),
 महिलाओं के हैंडबैग,461,Women's Handbags,Bags & Luggage,Handbags,high,no,draft - verify against official Amazon fee page (Day 2),
@@ -183,11 +183,11 @@ Men's Grooming store,780,Men's Grooming (storefront),Beauty,Personal Care Applia
 स्टॉप वॉचेज़,408,Stopwatches,Sports & Fitness,Sports - Other,medium,no,draft - verify against official Amazon fee page (Day 2),
 स्पोर्ट्स कलेक्‍टिबल,402,Sports Collectibles,Sports & Fitness,Collectibles,medium,no,draft - verify against official Amazon fee page (Day 2),
 मिक्सर ग्राइंडर्स,394,Mixer Grinders,Appliances,Small Appliances,high,no,draft - verify against official Amazon fee page (Day 2),
-Renewed Home & Kitchen,322,Renewed Home & Kitchen,Other,Renewed Products,low,yes,draft - verify against official Amazon fee page (Day 2),refurbished items; fee rules may differ; REVIEW
+Renewed Home & Kitchen,322,Renewed Home & Kitchen,Appliances,Small Appliances,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: refurbished mixers, toasters, coolers; Amazon may apply separate fees to renewed items"
 Skin care,285,Skin Care,Beauty,Beauty - Skincare,high,no,draft - verify against official Amazon fee page (Day 2),
-Amazon Karigar,271,Amazon Karigar (handicrafts storefront),Other,Handicrafts,low,yes,draft - verify against official Amazon fee page (Day 2),storefront; REVIEW
+Amazon Karigar,271,Amazon Karigar (handicrafts storefront),Home & Kitchen,Home - Decor,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: handloom sarees, garden furniture, handbags, wooden toys. mixed bucket: per-listing fee category from title rules (config/fee_category_rules.yaml); this is the default for unmatched listings"
 SnS_Baby_Bath&SkinCare,234,Subscribe & Save: Baby Bath & Skin Care,Baby,Baby Products,medium,no,draft - verify against official Amazon fee page (Day 2),Subscribe & Save storefront
-Amazon Renewed,229,Amazon Renewed,Other,Renewed Products,low,yes,draft - verify against official Amazon fee page (Day 2),refurbished items; REVIEW
+Amazon Renewed,229,Amazon Renewed,Electronics,Electronics Accessories,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: refurbished mice, headsets, earbuds, phones; Amazon may apply separate fees to renewed items"
 SnS_Baby_Diapers&Wipes,220,Subscribe & Save: Baby Diapers & Wipes,Baby,Baby Products,medium,no,draft - verify against official Amazon fee page (Day 2),Subscribe & Save storefront
 डीप फैट फ़्रायर्स,215,Deep Fat Fryers,Appliances,Small Appliances,high,no,draft - verify against official Amazon fee page (Day 2),
 एयर कंडीशनर,190,Air Conditioners,Appliances,Large Appliances,high,no,draft - verify against official Amazon fee page (Day 2),
@@ -195,8 +195,8 @@ Consoles,151,Gaming Consoles,Electronics,Video Game Consoles,high,no,draft - ver
 SnS_Breakfast&Spreads,150,Subscribe & Save: Breakfast & Spreads,Grocery,Grocery - Other,medium,no,draft - verify against official Amazon fee page (Day 2),Subscribe & Save storefront
 रनिंग GPS यूनिट,125,Running GPS Units,Electronics,Wearables,medium,no,draft - verify against official Amazon fee page (Day 2),
 डिजिटल SLR कैमरे,123,Digital SLR Cameras,Camera & Photo,Cameras,high,no,draft - verify against official Amazon fee page (Day 2),
-Gamezone,122,Gamezone (storefront),Electronics,Video Games,low,yes,draft - verify against official Amazon fee page (Day 2),storefront; REVIEW
-सौंदर्य,115,Beauty,Beauty,Beauty - Other,low,yes,draft - verify against official Amazon fee page (Day 2),broad parent category; REVIEW
+Gamezone,122,Gamezone (storefront),Computers,Computer Accessories,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: gaming laptops, desktops, motherboards, graphics cards, keyboards. mixed bucket: per-listing fee category from title rules (config/fee_category_rules.yaml); this is the default for unmatched listings"
+सौंदर्य,115,Beauty (devices),Beauty,Personal Care Appliances,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: facial steamers, LED therapy masks, skin scrubbers, microblading needles"
 Pain relief,114,Pain Relief,Health & Personal Care,Health - OTC Medicine,medium,no,draft - verify against official Amazon fee page (Day 2),
 पुरुषों के स्पोर्ट्स कोट और ब्लेज़र्स,103,Men's Sports Coats & Blazers,Apparel,Apparel - Suits,high,no,draft - verify against official Amazon fee page (Day 2),
 Baby - Pharmacy,103,Baby Pharmacy,Baby,Baby Products,medium,no,draft - verify against official Amazon fee page (Day 2),
@@ -209,7 +209,7 @@ Diabetes care,62,Diabetes Care,Health & Personal Care,Health - Medical Devices,m
 SnS_Tea_Coffee,45,Subscribe & Save: Tea & Coffee,Grocery,Grocery - Beverages,medium,no,draft - verify against official Amazon fee page (Day 2),Subscribe & Save storefront
 SnS_Pet_food,44,Subscribe & Save: Pet Food,Pet Supplies,Pet Food,medium,no,draft - verify against official Amazon fee page (Day 2),Subscribe & Save storefront
 Sports nutrition - Pharmacy,34,Sports Nutrition (Pharmacy),Health & Personal Care,Health - Sports Nutrition,medium,no,draft - verify against official Amazon fee page (Day 2),
-International Yoga Day Festival,32,International Yoga Day (promo page),Other,Other Products,low,yes,draft - verify against official Amazon fee page (Day 2),promotional bucket; REVIEW
+International Yoga Day Festival,32,International Yoga Day (promo page),Sports & Fitness,Sports - Fitness Accessories,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: yoga mats, blocks, gym floor mats"
 Vitamins & Supplements - Pharmacy,23,Vitamins & Supplements (Pharmacy),Health & Personal Care,Health - Nutrition,medium,no,draft - verify against official Amazon fee page (Day 2),
 SnS_Cleaning,22,Subscribe & Save: Cleaning,Home & Kitchen,Household Cleaning,medium,no,draft - verify against official Amazon fee page (Day 2),Subscribe & Save storefront
-Everyday essentials,19,Everyday Essentials (storefront),Other,Other Products,low,yes,draft - verify against official Amazon fee page (Day 2),storefront bucket; REVIEW
+Everyday essentials,19,Everyday Essentials (storefront),Baby,Baby Products,medium,no,draft - verify against official Amazon fee page (Day 2),"titles: baby care, diapers, shampoo, sanitary pads"

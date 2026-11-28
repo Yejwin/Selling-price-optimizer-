@@ -9,6 +9,9 @@ Pipeline (run with `python -m src.data_prep`):
 3. add_features        - relative price, discount depth, review/rating features,
                           price bands, and the hurdle-model targets.
 4. attach_category_map - join English names / draft fee categories.
+5. assign_fee_category - for MIXED buckets (storefronts like "Amazon Fashion"), pick a
+                          fee category per listing from title keywords
+                          (config/fee_category_rules.yaml); otherwise use the map.
 
 Important data facts (see PROJECT_BRIEF 2.1):
 - One snapshot, no time dimension.
@@ -20,11 +23,13 @@ Important data facts (see PROJECT_BRIEF 2.1):
 from __future__ import annotations
 
 import argparse
+import re
 from pathlib import Path
 
 import duckdb
 import numpy as np
 import pandas as pd
+import yaml
 
 from src.results import md_table, write_section
 
@@ -33,6 +38,8 @@ RAW_CSV = ROOT / "data" / "raw" / "amazon" / "amz_in_total_products_data_process
 RAW_PARQUET = ROOT / "data" / "processed" / "listings_raw.parquet"
 CLEAN_PARQUET = ROOT / "data" / "processed" / "listings_clean.parquet"
 CATEGORY_MAP = ROOT / "config" / "category_map.csv"
+TITLE_RULES = ROOT / "config" / "fee_category_rules.yaml"
+RULE_TITLES_PARQUET = ROOT / "data" / "processed" / "rule_bucket_titles.parquet"
 
 # Columns kept from the CSV. title / imgUrl / productURL are dropped: they are
 # large, and we do not use text or images in this prototype.
@@ -169,15 +176,101 @@ def attach_category_map(df: pd.DataFrame, cmap: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+# ----------------------------------------------- 5. per-listing title rules ----
+def load_title_rules(path: Path = TITLE_RULES) -> dict:
+    """Load and compile the title rules. Patterns are case-insensitive regexes."""
+    with open(path, encoding="utf-8") as f:
+        cfg = yaml.safe_load(f)
+    for r in cfg["rules"]:
+        r["_rx"] = re.compile(r["pattern"], re.IGNORECASE)
+        r["_ex"] = re.compile(r["exclude"], re.IGNORECASE) if r.get("exclude") else None
+    return cfg
+
+
+def match_title_rule(title: str, bucket: str, rules: list[dict]) -> dict | None:
+    """Return the first rule that matches `title` (respecting only_in / not_in / exclude), else None."""
+    if not isinstance(title, str):
+        return None
+    for r in rules:
+        if r.get("only_in") and bucket not in r["only_in"]:
+            continue
+        if r.get("not_in") and bucket in r["not_in"]:
+            continue
+        if r["_rx"].search(title) and not (r["_ex"] is not None and r["_ex"].search(title)):
+            return r
+    return None
+
+
+def apply_title_rules(titles: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """titles: columns asin, title, english_name. Returns asin, title_rule, title_rule_fee_category."""
+    hits = [match_title_rule(t, b, cfg["rules"]) for t, b in zip(titles["title"], titles["english_name"])]
+    return pd.DataFrame({
+        "asin": titles["asin"].to_numpy(),
+        "title_rule": [h["name"] if h else None for h in hits],
+        "title_rule_fee_category": [h["fee_category"] if h else None for h in hits],
+    })
+
+
+def extract_rule_titles(cmap: pd.DataFrame, cfg: dict, csv_path: Path = RAW_CSV,
+                        out_path: Path = RULE_TITLES_PARQUET) -> pd.DataFrame:
+    """Read titles from the raw CSV, but only for listings in rule buckets (keeps it small)."""
+    unknown = set(cfg["buckets"]) - set(cmap["english_name"])
+    if unknown:
+        raise ValueError(f"fee_category_rules.yaml names buckets missing from category_map.csv: {unknown}")
+    buckets = cmap.loc[cmap["english_name"].isin(cfg["buckets"]), ["dataset_category", "english_name"]]
+    con = duckdb.connect()
+    con.execute("SET enable_progress_bar = false")
+    con.register("buckets", buckets)
+    src = str(csv_path).replace("'", "''")
+    titles = con.execute(
+        f"SELECT t.asin, t.title, b.english_name FROM read_csv('{src}', header=true) t "
+        "JOIN buckets b ON t.categoryName = b.dataset_category"
+    ).df()
+    titles.to_parquet(out_path, index=False)
+    return titles
+
+
+def assign_fee_category(df: pd.DataFrame, rule_hits: pd.DataFrame, buckets: list[str]) -> pd.DataFrame:
+    """Final per-listing fee category: title rule if one matched, else the category-map value.
+
+    fee_category_source records where each value came from:
+      title_rule     - matched a keyword rule (mixed bucket)
+      bucket_default - in a mixed bucket but no rule matched -> bucket's default from the map
+      category_map   - ordinary category, mapped at category level
+    """
+    out = df.merge(rule_hits, on="asin", how="left", validate="one_to_one")
+    out["fee_category"] = out["title_rule_fee_category"].fillna(out["fee_category_draft"])
+    out["fee_category_source"] = np.select(
+        [out["title_rule"].notna(), out["english_name"].isin(buckets)],
+        ["title_rule", "bucket_default"], default="category_map",
+    )
+    return out.drop(columns=["title_rule_fee_category"])
+
+
 def mapping_coverage(df: pd.DataFrame) -> list[dict]:
-    """Share of cleaned rows by mapping confidence (unmapped shown as 'unmapped')."""
+    """Share of cleaned rows by how their fee category was assigned, and with what confidence."""
+    src = df["fee_category_source"] if "fee_category_source" in df else pd.Series("category_map", index=df.index)
     conf = df["map_confidence"].fillna("unmapped")
-    counts = conf.value_counts()
-    cats = df.groupby(conf)["categoryName"].nunique()
+    key = np.where(src == "title_rule", "medium (title keyword rule)", src + " / " + conf)
+    g = df.groupby(key).agg(categories=("categoryName", "nunique"), rows=("asin", "size"))
+    g = g.sort_values("rows", ascending=False)
     return [
-        {"confidence": k, "categories": int(cats[k]), "rows": int(v), "share_of_rows": f"{v / len(df):.1%}"}
-        for k, v in counts.items()
+        {"fee category assigned by / confidence": k, "categories": int(r.categories),
+         "rows": f"{int(r.rows):,}", "share_of_rows": f"{r.rows / len(df):.1%}"}
+        for k, r in g.iterrows()
     ]
+
+
+def rule_hits_table(df: pd.DataFrame, buckets: list[str]) -> list[dict]:
+    """Per mixed bucket (cleaned rows): how many listings each rule claimed."""
+    sub = df[df["english_name"].isin(buckets)]
+    rows = []
+    for bucket, g in sub.groupby("english_name"):
+        counts = g["title_rule"].fillna("(bucket default)").value_counts()
+        top = ", ".join(f"{k} {v:,}" for k, v in counts.items())
+        rows.append({"bucket": bucket, "listings": f"{len(g):,}",
+                     "matched by a rule": f"{g['title_rule'].notna().mean():.0%}", "breakdown": top})
+    return rows
 
 
 # ---------------------------------------------------------------- report ----
@@ -196,7 +289,8 @@ def low_sales_table(clean_df: pd.DataFrame, cat_stats: pd.DataFrame) -> list[dic
     return rows
 
 
-def report(raw: pd.DataFrame, clean_df: pd.DataFrame, log: list[dict]) -> str:
+def report(raw: pd.DataFrame, clean_df: pd.DataFrame, log: list[dict],
+           buckets: list[str] | None = None) -> str:
     n = len(raw)
     raw_sold = (raw["boughtInLastMonth"].fillna(0) > 0).mean()
     cat_stats = clean_df.groupby("categoryName").agg(
@@ -248,11 +342,19 @@ def report(raw: pd.DataFrame, clean_df: pd.DataFrame, log: list[dict]) -> str:
         "",
         md_table(low_sales_table(clean_df, cat_stats)),
         "",
-        "### Category mapping coverage (cleaned rows, `config/category_map.csv`)",
-        "Fee-category mapping is a draft until verified against the official fee page (Day 2).",
+        "### Fee-category mapping coverage (cleaned rows)",
+        "Category level: `config/category_map.csv`. Mixed buckets: per-listing title rules in "
+        "`config/fee_category_rules.yaml`. Fee-category names are drafts until verified against the "
+        "official fee page (Day 2).",
         "",
         md_table(mapping_coverage(clean_df)),
     ]
+    if buckets:
+        lines += [
+            "",
+            "### Title-rule hits in mixed buckets (cleaned rows)",
+            md_table(rule_hits_table(clean_df, buckets)),
+        ]
     return "\n".join(lines)
 
 
@@ -270,15 +372,22 @@ def main(argv: list[str] | None = None) -> None:
 
     clean_df, log = clean(raw)
     clean_df = add_features(clean_df)
-    clean_df = attach_category_map(clean_df, load_category_map())
+    cmap = load_category_map()
+    clean_df = attach_category_map(clean_df, cmap)
     unmapped = clean_df.loc[clean_df["english_name"].isna(), "categoryName"].unique()
     if len(unmapped):
         print(f"WARNING: {len(unmapped)} categories missing from category_map.csv")
 
+    rules = load_title_rules()
+    titles = extract_rule_titles(cmap, rules, args.csv)
+    hits = apply_title_rules(titles, rules)
+    clean_df = assign_fee_category(clean_df, hits, rules["buckets"])
+    print(f"Title rules: {hits['title_rule'].notna().sum():,} of {len(hits):,} mixed-bucket listings matched")
+
     clean_df.to_parquet(CLEAN_PARQUET, index=False)
     print(f"Wrote {len(clean_df):,} rows -> {CLEAN_PARQUET.relative_to(ROOT)}")
 
-    write_section("data_prep", report(raw, clean_df, log))
+    write_section("data_prep", report(raw, clean_df, log, rules["buckets"]))
     print("Updated docs/results.md (section: data_prep)")
 
 

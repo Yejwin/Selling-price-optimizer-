@@ -134,6 +134,85 @@ def test_category_map_is_well_formed():
     assert (cmap["needs_review"] == "yes").equals(cmap["confidence"] == "low")
 
 
+def test_no_low_confidence_categories_remain():
+    cmap = dp.load_category_map()
+    assert (cmap["confidence"] != "low").all()
+
+
+# ----------------------------------------------------------- title rules ----
+RULES = dp.load_title_rules()
+
+
+def rule_for(title, bucket="Amazon Fashion (storefront)"):
+    hit = dp.match_title_rule(title, bucket, RULES["rules"])
+    return hit["name"] if hit else None
+
+
+@pytest.mark.parametrize("title, bucket, expected", [
+    # watches: a watch whose title ends with its band type is still a watch
+    ("एनालॉग यूनिसेक्स वॉच (मल्टीकलर डायल गोल्ड रंग का स्ट्रैप), पट्टा", "Amazon Fashion (storefront)", "watch"),
+    ("22MM वॉच लेदर स्ट्रैप ColorFit अल्ट्रा", "Jewellery", "watch_accessory"),
+    ("Noise ट्विस्ट ब्लूटूथ कॉलिंग स्मार्ट वॉच 1.38\"", "Mobiles & Accessories", "smartwatch"),
+    # phones vs accessories
+    ("Redmi Note 12 Pro 5G (गोमेद काला, 12GB RAM, 256GB स्टोरेज)", "Mobiles & Accessories", "mobile_phone"),
+    ("Nokia 150 डुअल सिम प्रीमियम कीपैड फोन | रियर कैमरा", "Mobiles & Accessories", "mobile_phone"),
+    ("SanDisk Extreme 128GB microSDXC, 190MB/s, स्मार्टफोन, एक्शन कैम", "Mobiles & Accessories", None),
+    ("Fashionury Shockproof Clear iQOO Neo 6 5G Back Cover Case", "Mobiles & Accessories", None),
+    # phone rule must not fire outside the mobile bucket
+    ("ASUS गेमिंग डेस्कटॉप (16GB RAM/1TB)", "Gamezone (storefront)", "desktop"),
+    # fine jewellery
+    ("RANKA ज्वेलरी 24k (995) 4GM येलो गोल्ड कॉइन, कोई रत्न नहीं", "Accessories (jewellery-related)", "gold"),
+    ("गोल्ड प्लेटेड भगवान गणेश पेंडेंट लॉकेट", "Amazon Fashion (storefront)", "fashion_jewellery"),
+    ("999 शुद्ध सिल्वर लक्ष्मी गणेश सिक्का 5 ग्राम", "Accessories (jewellery-related)", "silver"),
+    # German silver is an alloy and "plated" means non-precious -> fashion, NOT fine silver
+    ("QPID जर्मन सिल्वर कॉइन 10 ग्राम सिल्वर प्लेटेड", "Accessories (jewellery-related)", "fashion_jewellery"),
+    ("6.25 कैरेट जाम्बिया पन्ना स्टोन लैब प्रमाणित", "Accessories (jewellery-related)", "gemstone"),
+    ("AVIROM पारदर्शी ज्वेलरी स्टोरेज ऑर्गनाइज़र", "Accessories (jewellery-related)", "jewellery_storage"),
+    # footwear before gemstones: a shoe model called "Ruby" is a shoe
+    ("महिला सॉफ्ट्राइड रूबी लक्स WN's वॉकिंग शू", "Amazon Fashion (storefront)", "footwear"),
+    ("पुरुषों के लिए ज़िगज़ैग स्पोर्ट्स शूज़", "Amazon Fashion (storefront)", "footwear"),
+    # apparel
+    ("Cantaloupe ऑरेंज कॉटन सिल्क साड़ी ब्लाउज पीस के साथ", "Amazon Fashion (storefront)", "apparel_ethnic"),
+    ("पुरुषों की स्लिम फिट टी-शर्ट", "Men's Clothing", "apparel_tshirt"),
+    ("नेवी सिल्क टाई पॉकेट स्क्वायर मेटल कफ़लिंक सेट", "Amazon Fashion (storefront)", "apparel_accessory"),
+    # Hindi word ending: "टाईट" (tight) must not count as "टाई" (tie); these are jeans
+    ("महिलाओं के लिए टाईट फिट जींस", "Women's Fashion", "apparel_other"),
+    ("महिलाओं के लिए टाईट फिट", "Women's Fashion", None),
+    # wallets
+    ("असली लेदर डॉक्यूमेंट होल्डर कैरी मल्टीपल पासपोर्ट", "Amazon Fashion (storefront)", "wallet"),
+    # bucket-specific traps found in spot checks (generic words misfire in some buckets)
+    ("KAPA Back Cover for Samsung Galaxy S21 FE, Ring Stand and Card Pocket", "Mobiles & Accessories", None),
+    ("Pikkme Flip Cover Leather Finish | Card Pockets | Wallet Stand", "Mobiles & Accessories", None),
+    ("Tukzer टेबलटॉप डेस्कटॉप टैबलेट मोबाइल स्टैंड होल्डर", "Mobiles & Accessories", None),
+    ("Vemigon रग्ड आर्मर कवर केस Apple वॉच सीरीज़ 8 45mm", "Mobiles & Accessories", "watch_accessory"),
+    ("NEXG 3 मुखी रुद्राक्ष ओरिजिनल सर्टिफाइड शुद्ध सिल्वर कैपिंग के साथ", "Accessories (jewellery-related)", None),
+    ("All Stone 6 मुखी रुद्राक्ष सिल्वर कैप के साथ", "Accessories (jewellery-related)", None),
+    ("Small रबर बैंड हेयर टाई पोनीटेल होल्डर लड़कियों के लिए", "Jewellery", None),
+    ("Moxic आभूषण घड़ी हार के लिए यात्रा आभूषण आयोजक पु चमड़ा", "Accessories (jewellery-related)", "jewellery_storage"),
+    ("Girls Clubs शू चार्म्स सिलिकॉन स्टिकर Crocs के लिए", "Jewellery", None),
+])
+def test_title_rules(title, bucket, expected):
+    assert rule_for(title, bucket) == expected
+
+
+def test_rule_buckets_exist_in_category_map():
+    cmap = dp.load_category_map()
+    assert set(RULES["buckets"]) <= set(cmap["english_name"])
+
+
+def test_assign_fee_category_sources():
+    df = pd.DataFrame({
+        "asin": ["a", "b", "c"],
+        "english_name": ["Mixed", "Mixed", "Plain"],
+        "fee_category_draft": ["Default", "Default", "Shoes"],
+    })
+    hits = pd.DataFrame({"asin": ["a", "b"], "title_rule": ["watch", None],
+                         "title_rule_fee_category": ["Watches", None]})
+    out = dp.assign_fee_category(df, hits, buckets=["Mixed"])
+    assert out["fee_category"].tolist() == ["Watches", "Default", "Shoes"]
+    assert out["fee_category_source"].tolist() == ["title_rule", "bucket_default", "category_map"]
+
+
 def test_attach_category_map_keeps_row_count():
     df = dp.add_features(make([("a", "C", 100, 0, 0), ("b", "Unknown", 100, 0, 0)]))
     cmap = pd.DataFrame({"dataset_category": ["C"], "english_name": ["See"], "parent_group": ["P"],
