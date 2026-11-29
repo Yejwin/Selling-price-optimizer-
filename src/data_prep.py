@@ -26,12 +26,15 @@ import argparse
 import re
 from pathlib import Path
 
-import duckdb
 import numpy as np
 import pandas as pd
 import yaml
 
+from src.constants import LEAKAGE_COLUMNS, PRICE_BAND_EDGES, PRICE_BAND_LABELS  # noqa: F401 (re-exported)
 from src.results import md_table, write_section
+
+# DuckDB is a training-time dependency only: it is imported inside the two functions that read the
+# raw CSV, so runtime code (the app) never needs it installed.
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW_CSV = ROOT / "data" / "raw" / "amazon" / "amz_in_total_products_data_processed.csv"
@@ -62,9 +65,7 @@ MIN_VALID_BUCKET = 50            # smallest real bucket; values in (0, 50) are i
 SALES_CAPTURED_MIN_SOLD = 1
 LOW_SALES_REPORT_THRESHOLDS = [0.0005, 0.001, 0.002, 0.005, 0.01]
 
-# Amazon India fee thresholds (PROJECT_BRIEF 3.1) used as price bands.
-PRICE_BAND_EDGES = [0, 300, 500, 1000, np.inf]
-PRICE_BAND_LABELS = ["0-300", "300-500", "500-1000", "1000+"]
+# Price bands (Amazon fee thresholds) and LEAKAGE_COLUMNS live in src/constants.py.
 
 # Columns a model may use. isBestSeller is deliberately absent (leakage).
 # reviews/stars are partly consequences of sales -> Day 3 runs an ablation without them.
@@ -72,13 +73,14 @@ FEATURE_COLUMNS = [
     "log_rel_price", "discount_depth", "has_list_price",
     "stars", "has_rating", "log_reviews", "price_band", "categoryName",
 ]
-LEAKAGE_COLUMNS = ["isBestSeller"]
 TARGET_COLUMNS = ["sold", "tier", "log_tier"]
 
 
 # ---------------------------------------------------------------- 1. load ----
 def convert_to_parquet(csv_path: Path = RAW_CSV, out_path: Path = RAW_PARQUET) -> Path:
     """Read the raw CSV once with DuckDB and write only KEEP_COLUMNS to Parquet."""
+    import duckdb
+
     out_path.parent.mkdir(parents=True, exist_ok=True)
     cols = ", ".join(f'"{c}"' for c in KEEP_COLUMNS)
     src = str(csv_path).replace("'", "''")
@@ -221,6 +223,8 @@ def extract_rule_titles(cmap: pd.DataFrame, cfg: dict, csv_path: Path = RAW_CSV,
     if unknown:
         raise ValueError(f"fee_category_rules.yaml names buckets missing from category_map.csv: {unknown}")
     buckets = cmap.loc[cmap["english_name"].isin(cfg["buckets"]), ["dataset_category", "english_name"]]
+    import duckdb
+
     con = duckdb.connect()
     con.execute("SET enable_progress_bar = false")
     con.register("buckets", buckets)

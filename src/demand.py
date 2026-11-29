@@ -23,7 +23,7 @@ from sklearn.linear_model import LogisticRegression, Ridge
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from src.data_prep import LEAKAGE_COLUMNS, PRICE_BAND_EDGES, PRICE_BAND_LABELS
+from src.constants import LEAKAGE_COLUMNS, PRICE_BAND_EDGES, PRICE_BAND_LABELS
 
 # ------------------------------------------------------------- feature sets ----
 REVIEW_FEATURES = ["stars", "has_rating", "log_reviews"]
