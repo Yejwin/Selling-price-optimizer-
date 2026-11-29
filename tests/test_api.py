@@ -31,7 +31,7 @@ def test_recommend_ecommerce_happy_path():
     lo, hi = b["search_band"]
     assert lo <= b["data_only"]["recommended_price"] <= hi
     assert len(b["assumed_response_scenarios"]) == 3
-    assert any("not causal" in line for line in b["limitations"])
+    assert any("not proof" in line for line in b["limitations"])
     assert "confidence" in b
     assert {"price", "unit_profit", "expected_profit_data_only"} <= set(b["profit_curve"][0])
     assert len(b["current_vs_recommended"]) == 4
@@ -94,7 +94,7 @@ def test_simulate_quickcommerce_defaults_are_mid():
     assert b["inputs"]["commission_pct"] == 10 and b["inputs"]["sensitivity"] == -2.5
     assert len(b["scenario_grid"]) == 27 and len(b["by_sensitivity"]) == 3
     assert b["recommended"]["price"] is not None
-    assert b["limitations"] and "assumptions" in b["limitations"][0]
+    assert b["limitations"] and "no public sales data" in b["limitations"][0]
 
 
 def test_simulate_overrides_change_the_answer():

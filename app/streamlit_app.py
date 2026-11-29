@@ -19,8 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src import service  # noqa: E402
 
 # dataviz reference palette (light): categorical slots in fixed order, recessive grid, text inks
-SERIES = {"data-only (model response)": "#257de0", "assumed response -1.5": "#f2a600",
-          "assumed response -2.5": "#f47230", "assumed response -4": "#00b894"}
+SERIES_COLORS = ["#257de0", "#f2a600", "#f47230", "#00b894"]   # fixed slot order: blue, yellow, orange, aqua
 TEXT, MUTED, GRID, REF = "#191919", "#666666", "#e6e6e6", "#9c9c9c"
 THRESHOLDS = [300, 500, 1000]
 
@@ -61,7 +60,16 @@ def qc_defaults(platform: str) -> dict:
 REACTION = {"barely": -0.5, "somewhat": -1.5, "moderately": -2.5, "strongly": -4.0, "very strongly": -6.0}
 
 
-@st.cache_data(show_spinner="Running 27 scenarios...")
+PLAIN_FEES = {"storage": "storage fee", "fulfilment": "handling fee", "inwarding": "warehouse entry fee",
+              "marketing/ads": "ads", "penalties": "penalties"}
+
+
+def reaction_name(e: float) -> str:
+    """Plain word for an assumed shopper reaction (d log sales / d log price)."""
+    return min(REACTION, key=lambda k: abs(REACTION[k] - e))
+
+
+@st.cache_data(show_spinner="Working out 27 what-ifs...")
 def simulate(**kw) -> dict:
     return service.simulate_quickcommerce(**kw)
 
@@ -85,43 +93,52 @@ def style(chart: alt.Chart) -> alt.Chart:
 
 # --------------------------------------------------------------------- page ----
 st.title("Seller Pricing Optimizer (India)")
-st.caption("Commission-aware price recommendations for marketplace sellers. **Prototype** built on a public "
-           "Amazon India listings snapshot and Amazon's published fee schedule; quick-commerce figures are "
-           "assumptions. Not a live platform; no real users or sellers.")
+st.caption("Find the price that leaves you the most profit after marketplace fees. A student prototype using "
+           "public Amazon India data and Amazon's published fees - not a live service.")
 
-tab_ecom, tab_qc = st.tabs(["🛒 Amazon India — estimated from data", "⚡ Quick commerce — scenario analysis"])
+tab_ecom, tab_qc = st.tabs(["🛒 Amazon India", "⚡ Quick commerce (Blinkit, Zepto, Instamart)"])
 
 # ============================================================ E-COMMERCE TAB ====
 with tab_ecom:
-    limitations_banner("Estimated from a public Amazon India listings snapshot: model-estimated, not observed.",
-                       service.LIMITATIONS_ECOMMERCE)
+    limitations_banner("These prices are estimates from public Amazon India listings and Amazon's fee list. "
+                       "Use them as a guide, not a guarantee.", service.LIMITATIONS_ECOMMERCE)
     cats = categories()
 
     with st.form("ecom"):
         c1, c2, c3, c4 = st.columns([2.2, 1, 1, 1.2])
-        labels = [f"{r.category}  (median ₹{r.median_price:,.0f})" for r in cats.itertuples()]
+        labels = [f"{r.category}  (typical ₹{r.median_price:,.0f})" for r in cats.itertuples()]
         default = next((i for i, c in enumerate(cats["category"]) if c == "Men's Shoes"), 0)
         pick = c1.selectbox("Category", range(len(cats)), index=default, format_func=lambda i: labels[i])
-        cost = c2.number_input("Unit cost (₹)", min_value=0.0, value=450.0, step=10.0)
-        weight = c3.number_input("Shipping weight (g)", min_value=1.0, value=500.0, step=50.0)
-        channel = c4.selectbox("Fulfilment channel", ["FC", "easy_ship", "self_ship"],
-                               format_func={"FC": "Fulfilled by Amazon (FC)", "easy_ship": "Easy Ship",
-                                            "self_ship": "Self Ship"}.get)
-        with st.expander("Optional: existing listing, fee settings"):
+        cost = c2.number_input("Your cost per unit (₹)", min_value=0.0, value=450.0, step=10.0,
+                               help="What one unit costs you to make or buy.")
+        weight = c3.number_input("Weight with packaging (g)", min_value=1.0, value=500.0, step=50.0,
+                                 help="Amazon's shipping fee depends on weight.")
+        channel = c4.selectbox("Who ships it?", ["FC", "easy_ship", "self_ship"],
+                               format_func={"FC": "Amazon stores & ships it", "easy_ship": "Amazon picks up from you",
+                                            "self_ship": "You ship it yourself"}.get,
+                               help="Amazon's names: Fulfilment by Amazon (FC), Easy Ship, Self Ship.")
+        with st.expander("More options (optional)"):
             a1, a2, a3, a4 = st.columns(4)
-            current = a1.number_input("Current price (₹, 0 = none)", min_value=0.0, value=0.0, step=10.0)
-            reviews = a2.number_input("Reviews (0 = new listing)", min_value=0, value=0, step=1)
+            current = a1.number_input("Your current price (₹, 0 = none)", min_value=0.0, value=0.0, step=10.0,
+                                      help="Add it to compare with the suggested price.")
+            reviews = a2.number_input("Number of reviews (0 = new)", min_value=0, value=0, step=1)
             stars = a3.number_input("Star rating (0 = none)", min_value=0.0, max_value=5.0, value=0.0, step=0.1)
-            list_price = a4.number_input("List price / MRP shown (₹, 0 = none)", min_value=0.0, value=0.0)
+            list_price = a4.number_input("MRP shown on the listing (₹, 0 = none)", min_value=0.0, value=0.0)
             b1, b2, b3, b4 = st.columns(4)
-            step_level = b1.selectbox("STEP level", ["standard", "premium_advanced", "basic"])
-            region = b2.selectbox("Shipping region (FC)", ["national", "regional"])
-            include_gst = b3.toggle("Add 18% GST on fees", value=True,
-                                    help="Off = GST-registered seller claiming input tax credit")
-            courier = b4.number_input("Own courier cost (Self Ship, ₹)", min_value=0.0, value=0.0)
-            fee_opts = ["(category default)"] + fee_categories()
-            fee_pick = st.selectbox("Amazon fee category (override)", fee_opts)
-        go = st.form_submit_button("Recommend price", type="primary")
+            step_level = b1.selectbox("Your Amazon seller level", ["standard", "premium_advanced", "basic"],
+                                      format_func={"standard": "Standard (new sellers)",
+                                                   "premium_advanced": "Premium / Advanced", "basic": "Basic"}.get,
+                                      help="Amazon calls this STEP level. Better levels pay slightly lower fees.")
+            region = b2.selectbox("Where buyers usually are", ["national", "regional"],
+                                  format_func={"national": "Anywhere in India", "regional": "Same region as you"}.get,
+                                  help="Shipping further costs more.")
+            include_gst = b3.toggle("Include 18% GST on Amazon's fees", value=True,
+                                    help="Turn off if you are GST-registered and claim this GST back.")
+            courier = b4.number_input("Your courier cost per parcel (₹)", min_value=0.0, value=0.0,
+                                      help="Only used when you ship it yourself.")
+            fee_opts = ["(set automatically)"] + fee_categories()
+            fee_pick = st.selectbox("Amazon fee type (change only if you know yours)", fee_opts)
+        go = st.form_submit_button("Find best price", type="primary")
 
     if go or "ecom_done" in st.session_state:
         st.session_state["ecom_done"] = True
@@ -136,35 +153,40 @@ with tab_ecom:
             st.error(f"Could not compute: {e}")
             st.stop()
 
-        st.markdown(f"**Fee category:** {r['inputs']['fee_category']} · **Category median:** "
-                    f"{rs(r['category_median_price'])} · **Search band:** {rs(r['search_band'][0])} – "
+        st.markdown(f"**Amazon fee type:** {r['inputs']['fee_category']} · **Typical price in this category:** "
+                    f"{rs(r['category_median_price'])} · **Prices checked:** {rs(r['search_band'][0])} – "
                     f"{rs(r['search_band'][1])}")
         if not r["feasible"]:
-            st.error(r["message"])
+            st.error("No price in the range we checked covers your cost and Amazon's fees. "
+                     "Try a lower cost or a different way of shipping.")
             st.stop()
 
         d = r["data_only"]
         scen = r["assumed_response_scenarios"]
+        st.markdown("**The best price depends on how much higher prices put shoppers off.** Nobody knows this "
+                    "exactly, so here is the best price for a few cases:")
         cols = st.columns(1 + len(scen))
-        cols[0].metric("Data-only (model response)", rs(d["recommended_price"]),
-                       help="Uses the fitted model's own price response.")
-        cols[0].caption(("⚠️ at the band cap — the data's price response is too weak to bound the price. "
-                         if d["at_band_edge"] else "") + f"Unit profit {rs(d['unit_profit'])}. "
-                        "*Confidence: estimated from data.*")
+        cols[0].metric("Based on Amazon data", rs(d["recommended_price"]),
+                       help="Uses only what the Amazon listings data shows.")
+        cols[0].caption(("⚠️ The data shows shoppers barely react to price, so this is simply the highest price "
+                         "we checked. Treat it with caution. " if d["at_band_edge"] else "")
+                        + f"Profit {rs(d['unit_profit'])} per unit.")
         for col, s in zip(cols[1:], scen):
-            col.metric(f"Assumed response {s['elasticity']:g}", rs(s["recommended_price"]))
+            col.metric(f"If shoppers react {reaction_name(s['elasticity'])}", rs(s["recommended_price"]),
+                       help="Our guess at how shoppers respond to price - not measured.")
             t = s["nearest_fee_threshold"]
-            near = f" · {abs(t['distance']):.0f} below ₹{t['threshold']:,}" if -50 <= t["distance"] <= 0 else ""
-            col.caption(f"Unit profit {rs(s['unit_profit'])} · near-optimal {rs(s['near_optimal_range'][0])}–"
-                        f"{rs(s['near_optimal_range'][1])}{near}. *Confidence: assumed response.*")
+            jump = (f" Just under the ₹{t['threshold']:,} fee jump." if -50 <= t["distance"] <= 0 else "")
+            col.caption(f"Profit {rs(s['unit_profit'])} per unit. Prices from {rs(s['near_optimal_range'][0])} "
+                        f"to {rs(s['near_optimal_range'][1])} do almost as well.{jump}")
 
         # ---- profit curves
         curve = pd.DataFrame(r["profit_curve"])
         long = []
-        for col_name, label in [("expected_profit_data_only", "data-only (model response)")] + [
-                (f"expected_profit_assumed_{s['elasticity']:g}", f"assumed response {s['elasticity']:g}") for s in scen]:
+        for col_name, label in [("expected_profit_data_only", "Based on Amazon data")] + [
+                (f"expected_profit_assumed_{s['elasticity']:g}", f"Shoppers react {reaction_name(s['elasticity'])}")
+                for s in scen]:
             v = curve[col_name].where(curve["feasible"])
-            long.append(pd.DataFrame({"price": curve["price"], "index": 100 * v / v.max(), "regime": label,
+            long.append(pd.DataFrame({"price": curve["price"], "index": 100 * v / v.max(), "case": label,
                                       "unit_profit": curve["unit_profit"]}))
         long = pd.concat(long).dropna()
         lo, hi = curve["price"].min(), curve["price"].max()
@@ -173,28 +195,31 @@ with tab_ecom:
         rule_layer = alt.Chart(rules).mark_rule(color=REF, strokeDash=[4, 4]).encode(x="price:Q") if len(rules) else None
 
         unit = alt.Chart(curve).mark_line(color=TEXT, strokeWidth=2).encode(
-            x=x, y=alt.Y("unit_profit:Q", title="unit profit after fees (₹)"),
-            tooltip=[alt.Tooltip("price:Q", format=",.0f"), alt.Tooltip("unit_profit:Q", format=",.1f"),
-                     alt.Tooltip("fees:Q", format=",.1f", title="total fees")]).properties(
-            height=210, title="Unit profit — drops at fee thresholds (dashed)")
+            x=x, y=alt.Y("unit_profit:Q", title="profit per unit (₹)"),
+            tooltip=[alt.Tooltip("price:Q", format=",.0f"), alt.Tooltip("unit_profit:Q", format=",.1f", title="profit"),
+                     alt.Tooltip("fees:Q", format=",.1f", title="Amazon fees")]).properties(
+            height=210, title="Your profit per unit at each price (it drops where Amazon's fees jump: dashed lines)")
+        series = {"Based on Amazon data": SERIES_COLORS[0]} | {
+            f"Shoppers react {reaction_name(s['elasticity'])}": SERIES_COLORS[i + 1] for i, s in enumerate(scen)}
         lines = alt.Chart(long).mark_line(strokeWidth=2).encode(
-            x=x, y=alt.Y("index:Q", title="expected profit proxy (best = 100)", scale=alt.Scale(domain=[0, 105])),
-            color=alt.Color("regime:N", title=None, scale=alt.Scale(domain=list(SERIES), range=list(SERIES.values()))),
-            tooltip=["regime:N", alt.Tooltip("price:Q", format=",.0f"), alt.Tooltip("index:Q", format=".0f")]
-        ).properties(height=280, title="Expected profit proxy by price-response assumption")
+            x=x, y=alt.Y("index:Q", title="score (best price = 100)", scale=alt.Scale(domain=[0, 105])),
+            color=alt.Color("case:N", title=None, scale=alt.Scale(domain=list(series), range=list(series.values()))),
+            tooltip=["case:N", alt.Tooltip("price:Q", format=",.0f"), alt.Tooltip("index:Q", format=".0f", title="score")]
+        ).properties(height=280, title="How good each price is, for each case (the peak is the best price)")
         top = unit + rule_layer if rule_layer is not None else unit
         bot = lines + rule_layer if rule_layer is not None else lines
         st.altair_chart(style(alt.vconcat(top, bot).resolve_scale(color="independent")), width="stretch")
-        st.caption("Model-estimated, not observed. Curves are for comparing prices of this product only.")
+        st.caption("The score combines profit per unit with how likely the product is to sell. Use it to compare "
+                   "prices for this product - it is not a sales forecast.")
 
         # ---- your profit + fee breakdown at a chosen recommended price
-        opts = {f"data-only: {rs(d['recommended_price'])}": (d["recommended_price"], d["unit_profit"],
-                                                             d["fee_breakdown"])} | {
-            f"assumed response {s['elasticity']:g}: {rs(s['recommended_price'])}":
+        opts = {f"Based on Amazon data: {rs(d['recommended_price'])}": (d["recommended_price"], d["unit_profit"],
+                                                                        d["fee_breakdown"])} | {
+            f"If shoppers react {reaction_name(s['elasticity'])}: {rs(s['recommended_price'])}":
                 (s["recommended_price"], s["unit_profit"], s["fee_breakdown"]) for s in scen}
         which = st.selectbox("Show profit and fees at", list(opts),
                              index=min(2, len(opts) - 1),
-                             help="Pick which recommended price to break down.")
+                             help="Pick which suggested price to break down.")
         price_sel, unit_sel, fb = opts[which]
         courier_sel = courier if channel == "self_ship" else 0.0
 
@@ -206,41 +231,46 @@ with tab_ecom:
             p2.metric("Margin", f"{100 * unit_sel / price_sel:.0f}%")
             rows = [("Customer pays", price_sel), ("Amazon fees (incl. GST)", -fb["total_fees"])]
             if courier_sel:
-                rows.append(("Your courier (Self Ship)", -courier_sel))
+                rows.append(("Your courier", -courier_sel))
             rows += [("Your cost", -cost), ("Your profit", unit_sel)]
             st.dataframe(pd.DataFrame(rows, columns=["", "₹ per unit"]), hide_index=True, width="stretch",
                          column_config={"₹ per unit": st.column_config.NumberColumn(format="₹%.1f")})
-            st.caption("Profit after Amazon's fees and your cost, for one unit sold at this price.")
+            st.caption("What you keep from one sale at this price. Margin = profit as a share of the price.")
         with f2:
-            st.subheader("Amazon fee breakdown")
+            st.subheader("What Amazon charges")
             st.dataframe(pd.DataFrame({
-                "component": ["referral", "closing", "weight handling", "pick & pack", "storage", "GST on fees",
-                              "total fees"],
+                "fee": ["Referral fee (Amazon's % of the price)", "Closing fee (fixed per sale)",
+                        "Shipping fee (by weight)", "Picking & packing", "Storage", "GST on fees", "Total"],
                 "₹": [fb["referral"], fb["closing"], fb["weight_handling"], fb["pick_and_pack"], fb["storage"],
                       fb["gst"], fb["total_fees"]]}), hide_index=True, width="stretch",
                 column_config={"₹": st.column_config.NumberColumn(format="₹%.1f")})
-            st.caption(f"Referral rate at this price: {fb['referral_pct']:g}% of the whole price. "
-                       "*Confidence: official fee schedule (2026-11-28).*")
+            st.caption(f"At this price Amazon's referral fee is {fb['referral_pct']:g}% of the whole price. "
+                       "From Amazon's official fee page (November 2026).")
 
         if r.get("current_vs_recommended"):
-            st.subheader("Current vs recommended")
+            st.subheader("Your current price vs the suggested price")
             cmp = pd.DataFrame(r["current_vs_recommended"])
-            cmp["change in profit proxy"] = (cmp["recommended_expected_profit_proxy"]
-                                             / cmp["current_expected_profit_proxy"] - 1).map(
+            cmp["case"] = cmp["regime"].map(lambda g: "Based on Amazon data" if g == "data-only"
+                                            else f"Shoppers react {reaction_name(float(g.split()[-1]))}")
+            cmp["change in score"] = (cmp["recommended_expected_profit_proxy"]
+                                      / cmp["current_expected_profit_proxy"] - 1).map(
                 lambda v: f"{v:+.0%}" if pd.notna(v) and abs(v) < 100 else "n/a")
-            st.dataframe(cmp[["regime", "current_price", "recommended_price", "current_unit_profit",
-                              "change in profit proxy"]], hide_index=True, width="stretch")
-            st.caption("Each row scores both prices under the same assumption. Model-estimated, not observed.")
+            st.dataframe(cmp[["case", "current_price", "recommended_price", "current_unit_profit", "change in score"]]
+                         .rename(columns={"current_price": "your price", "recommended_price": "suggested price",
+                                          "current_unit_profit": "your profit per unit now"}),
+                         hide_index=True, width="stretch")
+            st.caption("Both prices are compared under the same case. Estimates, not real sales results.")
         else:
-            st.subheader("Runner-up prices (data-only)")
+            st.subheader("Other good prices")
             st.write(", ".join(rs(p) for p in d["runner_up_prices"]) or "–")
-            st.caption(f"Uncertainty range across models and ±30% response tilt: {rs(d['uncertainty_range'][0])}"
-                       f" – {rs(d['uncertainty_range'][1])}. Add a current price above to compare.")
+            st.caption(f"Double-checking with other methods puts the best price "
+                       f"between {rs(d['uncertainty_range'][0])} and {rs(d['uncertainty_range'][1])}. "
+                       "Add your current price under 'More options' to compare.")
 
 # ======================================================== QUICK-COMMERCE TAB ====
 with tab_qc:
-    limitations_banner("Scenario analysis: built on assumptions and third-party fee estimates, not on sales data.",
-                       service.LIMITATIONS_QC)
+    limitations_banner("These are what-if numbers based on reported fees and our own guesses, not real sales data. "
+                       "Use them to compare options.", service.LIMITATIONS_QC)
 
     # Product, category and platform sit outside the form so the defaults below update immediately.
     r1, r2, r3 = st.columns([1.4, 2, 1])
@@ -254,7 +284,7 @@ with tab_qc:
                          help="Fills in a typical price from the Amazon India data. Edit it if you know better.")
     platform = r3.selectbox("Platform", ["blinkit", "zepto", "instamart"], format_func=str.title)
     st.toggle("Show all categories", key="qc_show_all",
-              help="Off = categories quick-commerce stores usually stock (our assumption).")
+              help="Off = only categories that quick-commerce apps usually sell (our guess).")
     qcat = qcats[qpick]
     pdef = qc_defaults(platform)
     ref_default = float(round(qcat["reference_price"]))
@@ -264,27 +294,29 @@ with tab_qc:
         f1, f2 = st.columns(2)
         ref = f1.number_input("Typical market price (₹)", min_value=1.0, value=ref_default, step=5.0,
                               key=f"qref_{qcat['category']}",
-                              help="Default: median Amazon India price for this category (often multi-packs, "
-                                   "so a single pack on quick commerce may be cheaper).")
+                              help="Filled in from typical Amazon India prices for this category. Those are "
+                                   "often multi-packs, so change it to your real price if you know it.")
         qcost = f2.number_input("Your cost per unit (₹)", min_value=0.0, value=cost_default, step=5.0,
                                 key=f"qcost_{qcat['category']}",
-                                help=f"Default: {qc_cost_ratio():.0%} of the typical price (an assumption).")
-        with st.expander(f"Adjust assumptions (defaults for {platform.title()})"):
+                                help=f"Filled in as {qc_cost_ratio():.0%} of the typical price - a guess. "
+                                     "Use your real cost.")
+        with st.expander(f"Change the guesses (defaults for {platform.title()})"):
             a1, a2 = st.columns(2)
             c = pdef["commission"]
             comm = a1.slider("Platform commission %", 0.0, 30.0, float(c["mid"]), 0.5, key=f"comm_{platform}",
-                             help=f"Third-party estimates for {platform.title()}: {c['low']:g}–{c['high']:g}%.")
+                             help=f"The app's cut of each sale. Reported range for {platform.title()}: "
+                                  f"{c['low']:g}–{c['high']:g}%.")
             disc = a2.slider("Discount you fund %", 0.0, 40.0, float(pdef["discount"]["mid"]), 0.5,
-                             help="Share of the price you give away as a discount (assumption).")
+                             help="Discount you pay for yourself, as a % of the price.")
             b1, b2 = st.columns(2)
             choice = b1.select_slider("How strongly shoppers react to price", options=list(REACTION),
                                       value="moderately",
-                                      help="Unknown for quick commerce. 'barely' is what the Amazon data suggests "
-                                           "(likely an underestimate); the others are assumptions.")
+                                      help="How many shoppers a higher price puts off. Nobody knows this for sure. "
+                                           "'Barely' is what the Amazon data suggests; the rest are guesses.")
             sens = REACTION[choice]
             if pdef["has_storage_fee"]:
                 days = b2.slider("Days stock waits in the dark store", 0, 90, int(pdef["days"]["mid"]),
-                                 help="Zepto charges storage per day (third-party estimate).")
+                                 help="Zepto reportedly charges storage for each day stock waits.")
             else:
                 days = int(pdef["days"]["mid"])
                 b2.caption(f"No storage fee figure for {platform.title()}, so days in store don't change the result.")
@@ -301,12 +333,12 @@ with tab_qc:
         rec = q["recommended"]
         if not rec["unit_economics"]:
             st.error("No price between 0.6× and 1.6× the typical price covers your cost and the platform's fees. "
-                     "Try a lower cost or a different platform.")
+                     "Try a lower cost or another app.")
             st.stop()
         ue = rec["unit_economics"]
         m1, m2, m3 = st.columns(3)
         m1.metric("Best price", rs(rec["price"]))
-        m1.caption("⚠️ At the top of the search range: under these assumptions a higher price keeps paying off."
+        m1.caption("⚠️ This is the highest price we checked: with these guesses, a higher price keeps paying off."
                    if rec["at_band_cap"] else f"{rec['price'] / ref - 1:+.0%} vs the typical price.")
         m2.metric("Profit per unit", rs(ue["unit_profit"], 1))
         m2.caption("After commission, fees and GST.")
@@ -323,41 +355,43 @@ with tab_qc:
                                ue["unit_profit"]]}), hide_index=True, width="stretch",
                 column_config={"₹ per unit": st.column_config.NumberColumn(format="₹%.1f")})
             if q["not_modelled"]:
-                st.caption(f"Not included (no figures found for {platform.title()}): {', '.join(q['not_modelled'])}.")
+                left_out = [PLAIN_FEES.get(x, x) for x in q["not_modelled"]]
+                st.caption(f"Left out (no figures found for {platform.title()}): {', '.join(left_out)}. "
+                           "Your real profit may be lower.")
         with right:
             st.subheader("How sure is this price?")
             by = {b["sensitivity_level"]: b for b in q["by_sensitivity"]}
-            labels = {"low": "If shoppers barely react to price", "mid": "With your assumption",
+            labels = {"low": "If shoppers barely react to price", "mid": f"With your guess ({choice})",
                       "high": "If shoppers react strongly"}
             for lvl in ("low", "mid", "high"):
                 b = by[lvl]
                 price = "no profitable price" if b["best_price"] is None else rs(b["best_price"])
-                cap = " (top of range)" if b["at_band_cap"] else ""
+                cap = " (highest price we checked)" if b["at_band_cap"] else ""
                 st.markdown(f"- {labels[lvl]}: **{price}**{cap}")
             wm = pd.DataFrame(q["what_matters"]).dropna(subset=["regret_pct"])
             if len(wm):
                 worst = wm.groupby("dimension")["regret_pct"].max()
                 names = {"sensitivity": "how strongly shoppers react to price", "commission": "the commission rate",
-                         "discount": "the discount you fund", "days": "days in the dark store"}
+                         "discount": "your discount", "days": "days in the dark store"}
                 top = worst.idxmax()
                 others = [names[d] for d in worst.index if d != top]
-                st.markdown(f"**Biggest unknown: {names[top]}.** Getting it wrong could cost up to "
-                            f"{worst[top]:.0f}% of the achievable profit. " +
+                st.markdown(f"**What matters most: {names[top]}.** Guessing it wrong could cost you up to "
+                            f"{worst[top]:.0f}% of the profit you could make. " +
                             (f"Getting {' or '.join(others)} wrong costs at most {worst.drop(top).max():.0f}%."
                              if others else ""))
 
-        with st.expander("Advanced: all 27 scenarios"):
+        with st.expander("More detail: the best price in 27 what-if cases"):
             g = pd.DataFrame(q["scenario_grid"])
             g["cell"] = g.apply(lambda x: "none" if pd.isna(x["best_price"]) else
                                 f"₹{x['best_price']:,.0f}{'*' if x['at_band_cap'] else ''} "
-                                f"({x['regret_pct']:.0f}% lost)", axis=1)
+                                f"(you'd miss {x['regret_pct']:.0f}%)", axis=1)
             piv = g.pivot_table(index=["commission_pct", "discount_pct"], columns="sensitivity_value",
                                 values="cell", aggfunc="first")
-            piv.columns = [f"reaction {c:g}" for c in piv.columns]
-            piv.index = [f"commission {c:g}%, discount {d:g}%" for c, d in piv.index]
+            piv.columns = [f"shoppers react {reaction_name(c)}" for c in piv.columns]
+            piv.index = [f"commission {c:g}%, your discount {d:g}%" for c, d in piv.index]
             st.dataframe(piv, width="stretch")
-            st.caption("Each cell: the best price if that scenario were true (* = top of range), and the share "
-                       "of profit you'd lose by keeping the price recommended above.")
-        st.caption(f"Assumptions used: commission {comm:g}%, discount {disc:g}%, shoppers react {choice} "
-                   f"({sens:g})" + (f", {days} days in store" if pdef["has_storage_fee"] else "") +
-                   ". Scenario analysis, not a forecast.")
+            st.caption("Each box: the best price if that case were true (* = highest price we checked), and how "
+                       "much profit you'd miss by keeping the price suggested above.")
+        st.caption(f"Using: commission {comm:g}%, your discount {disc:g}%, shoppers react {choice}" +
+                   (f", {days} days in store" if pdef["has_storage_fee"] else "") +
+                   ". A what-if estimate, not a forecast.")

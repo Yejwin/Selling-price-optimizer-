@@ -23,22 +23,25 @@ from src import simulator_qc as qc
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACTS = ROOT / "artifacts"
 
+# Written for sellers, in plain words (the technical version is in README / docs/results.md).
 LIMITATIONS_ECOMMERCE = [
-    "Sales proxy is estimated from a single cross-sectional Amazon India listings snapshot (about early 2024): "
-    "price relationships are associations, not causal effects, and not an elasticity.",
-    "The data-only price response is weak (confounding pulls it toward zero), so data-only optima often sit at "
-    "the 1.6x-median cap; the assumed-response scenarios (-1.5 / -2.5 / -4) are assumptions, not estimates.",
-    "Expected profit is a model-estimated PROXY for comparing prices of one product, not a forecast of rupees "
-    "earned. No live price experiments; no real users or sellers.",
-    "Fees follow Amazon India's published fee page (accessed 2026-11-28; image tables transcribed by hand). "
-    "The category-to-fee mapping is approximate. Fee schedules change - verify before use.",
+    "The suggestions come from a one-time snapshot of Amazon India listings (early 2024). They show patterns "
+    "in that data, not proof that changing your price will change your sales.",
+    "In this data, higher prices barely seem to put shoppers off - mostly because pricier products are often "
+    "better products. So we also show the best price if shoppers react a little, moderately or strongly to "
+    "price. Those three cases are our guesses, not measured facts.",
+    "The 'score' used to compare prices is only for comparing prices of the same product. It is not a forecast "
+    "of how much money you will make. This is a student project, not a live service with real sellers.",
+    "Fees come from Amazon's official fee page (November 2026). We matched product categories to Amazon's fee "
+    "types as best we could, and Amazon changes fees, so check them before relying on the numbers.",
 ]
 LIMITATIONS_QC = [
-    "Scenario analysis under stated assumptions only: there is no public quick-commerce data and no official "
-    "rate card. Commissions and per-unit fees are third-party estimates; mid values are assumptions.",
-    "Demand response is an assumed constant sensitivity; the low value (-0.5) comes from the Amazon model, "
-    "mid/high are widened assumptions. No accuracy metrics exist for this segment.",
-    "Fee items with no figure found are not modelled (see config/fees_quickcommerce_assumptions.yaml).",
+    "There is no public sales data or official fee list for Blinkit, Zepto or Instamart. The commission and "
+    "fees come from reports on other websites, and the default values are our own picks.",
+    "Nobody knows exactly how much shoppers on these apps react to price, so you choose it. 'Barely' is what "
+    "the Amazon data suggests; the other options are guesses.",
+    "Costs we could not find figures for (such as ads or penalties) are left out, so your real profit may be "
+    "lower.",
 ]
 
 

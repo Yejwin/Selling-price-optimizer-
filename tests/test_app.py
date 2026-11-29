@@ -22,8 +22,8 @@ def test_ecommerce_form_computes():
     at.button[0].click().run()
     assert not at.exception
     labels = [m.label for m in at.metric]
-    assert "Data-only (model response)" in labels
-    assert any(l.startswith("Assumed response") for l in labels)
+    assert "Based on Amazon data" in labels
+    assert any(l.startswith("If shoppers react") for l in labels)
 
 
 def test_quickcommerce_form_computes():
@@ -47,7 +47,7 @@ def test_quickcommerce_category_sets_reference_price_and_cost():
     assert not at.exception
     assert any("Masala chips 150 g" in m.value for m in at.markdown)
     assert any(m.label == "Best price" for m in at.metric)
-    assert any("Biggest unknown" in m.value for m in at.markdown)
+    assert any("What matters most" in m.value for m in at.markdown)
 
 
 def test_platform_changes_default_commission():
@@ -71,12 +71,12 @@ def test_ecommerce_your_profit_adds_up():
 
 def test_ecommerce_self_ship_shows_courier_row():
     at = _app()
-    sb = next(s for s in at.selectbox if s.label == "Fulfilment channel")
-    ni = next(n for n in at.number_input if n.label.startswith("Own courier"))
+    sb = next(s for s in at.selectbox if s.label == "Who ships it?")
+    ni = next(n for n in at.number_input if n.label.startswith("Your courier cost"))
     sb.select("self_ship")              # form widgets apply on submit, so set both, then submit once
     ni.set_value(60.0)
     at.button[0].click().run()
     df = at.tabs[0].dataframe[0].value
     vals = dict(zip(df.iloc[:, 0], df.iloc[:, 1]))
-    assert vals["Your courier (Self Ship)"] == -60.0
+    assert vals["Your courier"] == -60.0
     assert not at.exception
