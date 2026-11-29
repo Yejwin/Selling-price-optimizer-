@@ -6,6 +6,11 @@ from streamlit.testing.v1 import AppTest
 APP = str(Path(__file__).resolve().parents[1] / "app" / "streamlit_app.py")
 
 
+def profit_table(tab):
+    """The 'Your profit' table, found by its column name (not by position on the page)."""
+    return next(d.value for d in tab.dataframe if "₹ per unit" in d.value.columns)
+
+
 def _app():
     return AppTest.from_file(APP, default_timeout=180).run()
 
@@ -65,7 +70,7 @@ def test_ecommerce_your_profit_adds_up():
     at.button[0].click().run()
     t = at.tabs[0]
     assert "Your profit" in [s.value for s in t.subheader]
-    df = t.dataframe[0].value                       # Your profit table
+    df = profit_table(t)
     vals = dict(zip(df.iloc[:, 0], df.iloc[:, 1]))
     parts = sum(v for k, v in vals.items() if k != "Your profit")
     assert parts == __import__("pytest").approx(vals["Your profit"], abs=0.01)
@@ -78,7 +83,7 @@ def test_ecommerce_self_ship_shows_courier_row():
     sb.select("self_ship")              # form widgets apply on submit, so set both, then submit once
     ni.set_value(60.0)
     at.button[0].click().run()
-    df = at.tabs[0].dataframe[0].value
+    df = profit_table(at.tabs[0])
     vals = dict(zip(df.iloc[:, 0], df.iloc[:, 1]))
     assert vals["Your courier"] == -60.0
     assert not at.exception
@@ -95,7 +100,20 @@ def test_quickcommerce_matches_amazon_layout_and_profit_adds_up():
         assert "Your profit" in [h.value for h in t.subheader]
         assert any(m.label == "Based on Amazon data" for m in t.metric)
         assert any(s.label == "Show profit and fees at" for s in t.selectbox)
-    df = qc.dataframe[0].value
+    df = profit_table(qc)
     vals = dict(zip(df.iloc[:, 0], df.iloc[:, 1]))
     parts = sum(v for k, v in vals.items() if k != "Your profit")
     assert parts == __import__("pytest").approx(vals["Your profit"], abs=0.01)
+
+
+def test_shopper_reaction_note_on_both_tabs():
+    at = _app()
+    at.button[0].click().run()
+    at.button[1].click().run()
+    for t in at.tabs:
+        labels = [e.label for e in t.expander]
+        assert "What does 'shoppers react' mean?" in labels
+    # example: 100 sales a week, price up 10% -> 100 x 1.1^reaction
+    note = next(e for e in at.tabs[0].expander if e.label.startswith("What does 'shoppers react'"))
+    col = note.dataframe[0].value.iloc[:, 1].tolist()
+    assert col == ["about 95", "about 87", "about 79", "about 68"]

@@ -64,6 +64,28 @@ PLAIN_FEES = {"storage": "storage fee", "fulfilment": "handling fee", "inwarding
               "marketing/ads": "ads", "penalties": "penalties"}
 
 
+def explain_shopper_reaction() -> None:
+    """Plain-language note on what 'shoppers react' means, shown on both tabs. The example numbers are
+    computed from the same reaction values the price cards use, so they always match."""
+    with st.expander("What does 'shoppers react' mean?"):
+        st.markdown("It answers one question: **if you raise your price, how many fewer people buy?**\n\n"
+                    "Example: your product sells **100 a week**. You raise the price by **10%**. Sales become:")
+        cases = [("Barely (what the Amazon data suggests)", REACTION["barely"]),
+                 ("Somewhat", REACTION["somewhat"]), ("Moderately", REACTION["moderately"]),
+                 ("Strongly", REACTION["strongly"])]
+        st.dataframe(pd.DataFrame({
+            "If shoppers react...": [c for c, _ in cases],
+            "Sales per week after a 10% price rise": [f"about {100 * 1.1 ** e:.0f}" for _, e in cases]}),
+            hide_index=True, width="stretch")
+        st.markdown("**Why it changes the best price:** a higher price gives you more profit on each sale but "
+                    "fewer sales. If shoppers barely react, raising the price keeps paying off. If they react "
+                    "strongly, a lower price wins.\n\n"
+                    "**Why we don't know the real answer:** in the Amazon data, pricier products are often better "
+                    "products, so they sell anyway - which makes shoppers look less price-sensitive than they "
+                    "probably are. The only way to know for sure is to test: sell at two prices for a while and "
+                    "compare.")
+
+
 def reaction_name(e: float) -> str:
     """Plain word for an assumed shopper reaction (d log sales / d log price)."""
     return min(REACTION, key=lambda k: abs(REACTION[k] - e))
@@ -165,6 +187,7 @@ with tab_ecom:
         scen = r["assumed_response_scenarios"]
         st.markdown("**The best price depends on how much higher prices put shoppers off.** Nobody knows this "
                     "exactly, so here is the best price for a few cases:")
+        explain_shopper_reaction()
         cols = st.columns(1 + len(scen))
         cols[0].metric("Based on Amazon data", rs(d["recommended_price"]),
                        help="Uses only what the Amazon listings data shows.")
@@ -337,6 +360,7 @@ with tab_qc:
 
         st.markdown("**The best price depends on how much higher prices put shoppers off.** Nobody knows this "
                     "exactly, so here is the best price for a few cases:")
+        explain_shopper_reaction()
         cols = st.columns(len(cases))
         for col, c in zip(cols, cases):
             col.metric(case_name(c), rs(c["recommended_price"]),
