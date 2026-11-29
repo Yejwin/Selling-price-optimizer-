@@ -11,7 +11,7 @@
 # Fee items for which no figure was found are NOT modelled (listed under not_modelled), never invented.
 
 source: "Third-party claims as summarised in PROJECT_BRIEF.md section 3.2 (owner's research)"
-source_urls: TODO
+source_urls: TODO  # websites behind PROJECT_BRIEF.md section 3.2 figures (not recorded)
 date_accessed: "2026-11-27"
 
 platforms:

@@ -109,14 +109,14 @@ flowchart LR
 
 ## Limitations
 
-- **One snapshot, no time dimension** (listings from about early 2024): relationships are associations, **not
+- **One snapshot, no time dimension** (listings collected around 2023-24): relationships are associations, **not
   causal** price effects and **not an elasticity**. Confirming a price effect would need a price experiment
   (A/B or switchback test).
 - **The sales signal is coarse and censored:** buckets of 50+, and 0 means "under 50 or unknown". 17 categories
   had no sales captured at all and were excluded.
 - **Confounding:** price, brand, quality, search ranking and reviews move together; reviews are partly a result
   of sales.
-- **Snapshot date (about early 2024) differs from the fee date (November 2026).**
+- **Snapshot date (around 2023-24) differs from the fee date (November 2026).**
 - **The category-to-fee mapping is approximate:** 59.4% of listings are mapped at high confidence and 10.5% to a
   dedicated official fee row; the rest are medium confidence (see `docs/results.md`).
 - **Profit is model-estimated, not observed.** The dataset has no cost or weight, so the policy comparison assumes
@@ -159,8 +159,9 @@ curl -X POST localhost:8000/simulate/quickcommerce -H "Content-Type: application
 
 ## Reproduce the results from raw data
 
-Place `amz_in_total_products_data_processed.csv` (a public Amazon India listings dataset; source link: TODO) in
-`data/raw/amazon/`, then run in order (on Windows add `-X utf8`):
+Download `amz_in_total_products_data_processed.csv` from the Kaggle dataset
+[Amazon India Products 2023 (1.5M products)](https://www.kaggle.com/datasets/asaniczka/amazon-india-products-2023-1-5m-products)
+and place it in `data/raw/amazon/`, then run in order (on Windows add `-X utf8`):
 
 ```bash
 python -m src.data_prep            # CSV -> Parquet, cleaning, features, category + fee mapping

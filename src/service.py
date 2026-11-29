@@ -25,7 +25,8 @@ ARTIFACTS = ROOT / "artifacts"
 
 # Written for sellers, in plain words (the technical version is in README / docs/results.md).
 LIMITATIONS_ECOMMERCE = [
-    "The suggestions come from a one-time snapshot of Amazon India listings (early 2024). They show patterns "
+    "The suggestions come from a one-time snapshot of Amazon India listings (collected around 2023-24). They "
+    "show patterns "
     "in that data, not proof that changing your price will change your sales.",
     "In this data, higher prices barely seem to put shoppers off - mostly because pricier products are often "
     "better products. So we also show the best price if shoppers react a little, moderately or strongly to "
