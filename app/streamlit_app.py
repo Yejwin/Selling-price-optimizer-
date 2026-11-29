@@ -187,14 +187,32 @@ with tab_ecom:
         st.altair_chart(style(alt.vconcat(top, bot).resolve_scale(color="independent")), width="stretch")
         st.caption("Model-estimated, not observed. Curves are for comparing prices of this product only.")
 
-        # ---- fee breakdown + comparison
+        # ---- your profit + fee breakdown at a chosen recommended price
+        opts = {f"data-only: {rs(d['recommended_price'])}": (d["recommended_price"], d["unit_profit"],
+                                                             d["fee_breakdown"])} | {
+            f"assumed response {s['elasticity']:g}: {rs(s['recommended_price'])}":
+                (s["recommended_price"], s["unit_profit"], s["fee_breakdown"]) for s in scen}
+        which = st.selectbox("Show profit and fees at", list(opts),
+                             index=min(2, len(opts) - 1),
+                             help="Pick which recommended price to break down.")
+        price_sel, unit_sel, fb = opts[which]
+        courier_sel = courier if channel == "self_ship" else 0.0
+
         f1, f2 = st.columns(2)
         with f1:
-            st.subheader("Fee breakdown")
-            opts = {f"data-only ({rs(d['recommended_price'])})": d["fee_breakdown"]} | {
-                f"assumed {s['elasticity']:g} ({rs(s['recommended_price'])})": s["fee_breakdown"] for s in scen}
-            which = st.selectbox("At price", list(opts))
-            fb = opts[which]
+            st.subheader("Your profit")
+            p1, p2 = st.columns(2)
+            p1.metric("Profit per unit", rs(unit_sel, 1))
+            p2.metric("Margin", f"{100 * unit_sel / price_sel:.0f}%")
+            rows = [("Customer pays", price_sel), ("Amazon fees (incl. GST)", -fb["total_fees"])]
+            if courier_sel:
+                rows.append(("Your courier (Self Ship)", -courier_sel))
+            rows += [("Your cost", -cost), ("Your profit", unit_sel)]
+            st.dataframe(pd.DataFrame(rows, columns=["", "₹ per unit"]), hide_index=True, width="stretch",
+                         column_config={"₹ per unit": st.column_config.NumberColumn(format="₹%.1f")})
+            st.caption("Profit after Amazon's fees and your cost, for one unit sold at this price.")
+        with f2:
+            st.subheader("Amazon fee breakdown")
             st.dataframe(pd.DataFrame({
                 "component": ["referral", "closing", "weight handling", "pick & pack", "storage", "GST on fees",
                               "total fees"],
@@ -203,21 +221,21 @@ with tab_ecom:
                 column_config={"₹": st.column_config.NumberColumn(format="₹%.1f")})
             st.caption(f"Referral rate at this price: {fb['referral_pct']:g}% of the whole price. "
                        "*Confidence: official fee schedule (2026-11-28).*")
-        with f2:
-            if r.get("current_vs_recommended"):
-                st.subheader("Current vs recommended")
-                cmp = pd.DataFrame(r["current_vs_recommended"])
-                cmp["change in profit proxy"] = (cmp["recommended_expected_profit_proxy"]
-                                                 / cmp["current_expected_profit_proxy"] - 1).map(
-                    lambda v: f"{v:+.0%}" if pd.notna(v) and abs(v) < 100 else "n/a")
-                st.dataframe(cmp[["regime", "current_price", "recommended_price", "current_unit_profit",
-                                  "change in profit proxy"]], hide_index=True, width="stretch")
-                st.caption("Each row scores both prices under the same assumption. Model-estimated, not observed.")
-            else:
-                st.subheader("Runner-up prices (data-only)")
-                st.write(", ".join(rs(p) for p in d["runner_up_prices"]) or "–")
-                st.caption(f"Uncertainty range across models and ±30% response tilt: {rs(d['uncertainty_range'][0])}"
-                           f" – {rs(d['uncertainty_range'][1])}. Add a current price above to compare.")
+
+        if r.get("current_vs_recommended"):
+            st.subheader("Current vs recommended")
+            cmp = pd.DataFrame(r["current_vs_recommended"])
+            cmp["change in profit proxy"] = (cmp["recommended_expected_profit_proxy"]
+                                             / cmp["current_expected_profit_proxy"] - 1).map(
+                lambda v: f"{v:+.0%}" if pd.notna(v) and abs(v) < 100 else "n/a")
+            st.dataframe(cmp[["regime", "current_price", "recommended_price", "current_unit_profit",
+                              "change in profit proxy"]], hide_index=True, width="stretch")
+            st.caption("Each row scores both prices under the same assumption. Model-estimated, not observed.")
+        else:
+            st.subheader("Runner-up prices (data-only)")
+            st.write(", ".join(rs(p) for p in d["runner_up_prices"]) or "–")
+            st.caption(f"Uncertainty range across models and ±30% response tilt: {rs(d['uncertainty_range'][0])}"
+                       f" – {rs(d['uncertainty_range'][1])}. Add a current price above to compare.")
 
 # ======================================================== QUICK-COMMERCE TAB ====
 with tab_qc:

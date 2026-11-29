@@ -56,3 +56,27 @@ def test_platform_changes_default_commission():
     sb.select("zepto").run()
     comm = next(s for s in at.slider if s.label == "Platform commission %")
     assert comm.value == 11.0                                          # Zepto mid (assumed)
+
+
+def test_ecommerce_your_profit_adds_up():
+    at = _app()
+    at.button[0].click().run()
+    t = at.tabs[0]
+    assert "Your profit" in [s.value for s in t.subheader]
+    df = t.dataframe[0].value                       # Your profit table
+    vals = dict(zip(df.iloc[:, 0], df.iloc[:, 1]))
+    parts = sum(v for k, v in vals.items() if k != "Your profit")
+    assert parts == __import__("pytest").approx(vals["Your profit"], abs=0.01)
+
+
+def test_ecommerce_self_ship_shows_courier_row():
+    at = _app()
+    sb = next(s for s in at.selectbox if s.label == "Fulfilment channel")
+    ni = next(n for n in at.number_input if n.label.startswith("Own courier"))
+    sb.select("self_ship")              # form widgets apply on submit, so set both, then submit once
+    ni.set_value(60.0)
+    at.button[0].click().run()
+    df = at.tabs[0].dataframe[0].value
+    vals = dict(zip(df.iloc[:, 0], df.iloc[:, 1]))
+    assert vals["Your courier (Self Ship)"] == -60.0
+    assert not at.exception
