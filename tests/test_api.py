@@ -145,3 +145,11 @@ def test_quickcommerce_category_list():
 ])
 def test_simulate_validation_422(payload):
     assert client.post("/simulate/quickcommerce", json=payload).status_code == 422
+
+
+def test_simulate_product_name_and_what_matters():
+    b = client.post("/simulate/quickcommerce", json={"platform": "blinkit", "category": "Snack Foods",
+                                                     "product_name": "Masala chips 150 g"}).json()
+    assert b["inputs"]["product_name"] == "Masala chips 150 g"
+    dims = {r["dimension"] for r in b["what_matters"]}
+    assert dims == {"commission", "discount", "sensitivity"}          # no storage figure for Blinkit

@@ -205,8 +205,17 @@ def recommend_ecommerce(category: str, cost: float, weight_g: float, channel: st
 
 
 # ---------------------------------------------------------- quick commerce ----
+def qc_platform_defaults(platform: str) -> dict:
+    """Mid (default) and low/high values of each assumption for a platform, for UI defaults."""
+    cfg = qc.load_assumptions()
+    v = qc.scenario_values(cfg, platform)
+    return _clean({k: {"low": v[k]["low"], "mid": v[k]["mid"], "high": v[k]["high"]} for k in v} |
+                  {"has_storage_fee": "storage_per_unit_per_day" in cfg["platforms"][platform],
+                   "not_modelled": cfg["platforms"][platform].get("not_modelled", [])})
+
+
 def simulate_quickcommerce(platform: str, cost: float | None = None, reference_price: float | None = None, *,
-                           category: str | None = None,
+                           category: str | None = None, product_name: str | None = None,
                            commission_pct: float | None = None, discount_pct: float | None = None,
                            days_in_store: float | None = None, sensitivity: float | None = None) -> dict:
     """Best price under the chosen assumptions (defaults = mid), by sensitivity level, and the full
@@ -250,11 +259,13 @@ def simulate_quickcommerce(platform: str, cost: float | None = None, reference_p
                         "unit_profit": o["unit_profit"], "at_band_cap": o["at_band_cap"]})
 
     grid = qc.sensitivity_grid(reference_price, cost, platform, cfg)
+    oat = qc.one_at_a_time(reference_price, cost, platform, cfg)   # vary one unknown, others at your values
     return _clean({
         "segment": "quick_commerce",
         "confidence": "scenario analysis: third_party_estimate + assumed (not validated)",
         "platform": platform,
-        "inputs": {**product, **chosen},
+        "inputs": {"product_name": product_name or None, **product, **chosen},
+        "what_matters": oat,
         "not_modelled": cfg["platforms"][platform].get("not_modelled", []),
         "recommended": {"price": best["price"], "expected_profit_proxy": best["expected_profit"],
                         "at_band_cap": best["at_band_cap"], "unit_economics": econ},

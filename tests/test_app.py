@@ -30,17 +30,29 @@ def test_quickcommerce_form_computes():
     at = _app()
     at.button[1].click().run()
     assert not at.exception
-    assert any(m.label.startswith("Best price") for m in at.metric)
+    assert any(m.label == "Best price" for m in at.metric)
 
 
 def test_quickcommerce_category_sets_reference_price_and_cost():
     at = _app()
-    sb = next(s for s in at.selectbox if s.label == "Product category")
+    sb = next(s for s in at.selectbox if s.label == "Category" and any("Snack" in o for o in s.options))
     idx = next(i for i, o in enumerate(sb.options) if o.startswith("Coffee"))
     sb.select(sb.options[idx]).run()
     vals = {n.label: n.value for n in at.number_input}
-    ref = vals["Reference (typical market) price (₹)"]
+    ref = vals["Typical market price (₹)"]
     assert ref > 0
-    assert vals["Unit cost (₹)"] == round(ref * 0.55)          # assumed cost ratio
+    assert vals["Your cost per unit (₹)"] == round(ref * 0.55)          # assumed cost ratio
+    at.text_input[0].input("Masala chips 150 g").run()
     at.button[1].click().run()
     assert not at.exception
+    assert any("Masala chips 150 g" in m.value for m in at.markdown)
+    assert any(m.label == "Best price" for m in at.metric)
+    assert any("Biggest unknown" in m.value for m in at.markdown)
+
+
+def test_platform_changes_default_commission():
+    at = _app()
+    sb = next(s for s in at.selectbox if s.label == "Platform")
+    sb.select("zepto").run()
+    comm = next(s for s in at.slider if s.label == "Platform commission %")
+    assert comm.value == 11.0                                          # Zepto mid (assumed)

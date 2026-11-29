@@ -52,6 +52,15 @@ def qc_cost_ratio() -> float:
     return float(service.qc.load_assumptions()["cost_ratio_of_reference_price"])
 
 
+@st.cache_data(show_spinner=False)
+def qc_defaults(platform: str) -> dict:
+    return service.qc_platform_defaults(platform)
+
+
+# Plain-language scale for the assumed demand sensitivity (d log sales / d log price).
+REACTION = {"barely": -0.5, "somewhat": -1.5, "moderately": -2.5, "strongly": -4.0, "very strongly": -6.0}
+
+
 @st.cache_data(show_spinner="Running 27 scenarios...")
 def simulate(**kw) -> dict:
     return service.simulate_quickcommerce(**kw)
@@ -61,9 +70,9 @@ def rs(x, d=0) -> str:
     return "–" if x is None else f"₹{x:,.{d}f}"
 
 
-def limitations_banner(kind: str, lines: list[str]) -> None:
-    st.warning(f"**{kind}** — " + lines[0])
-    with st.expander("All limitations"):
+def limitations_banner(headline: str, lines: list[str]) -> None:
+    st.warning(headline)
+    with st.expander("What this can and can't tell you"):
         for line in lines:
             st.markdown(f"- {line}")
 
@@ -84,8 +93,8 @@ tab_ecom, tab_qc = st.tabs(["🛒 Amazon India — estimated from data", "⚡ Qu
 
 # ============================================================ E-COMMERCE TAB ====
 with tab_ecom:
-    res0 = service.LIMITATIONS_ECOMMERCE
-    limitations_banner("Model-estimated, not observed", res0)
+    limitations_banner("Estimated from a public Amazon India listings snapshot: model-estimated, not observed.",
+                       service.LIMITATIONS_ECOMMERCE)
     cats = categories()
 
     with st.form("ecom"):
@@ -190,7 +199,8 @@ with tab_ecom:
                 "component": ["referral", "closing", "weight handling", "pick & pack", "storage", "GST on fees",
                               "total fees"],
                 "₹": [fb["referral"], fb["closing"], fb["weight_handling"], fb["pick_and_pack"], fb["storage"],
-                      fb["gst"], fb["total_fees"]]}), hide_index=True, width="stretch")
+                      fb["gst"], fb["total_fees"]]}), hide_index=True, width="stretch",
+                column_config={"₹": st.column_config.NumberColumn(format="₹%.1f")})
             st.caption(f"Referral rate at this price: {fb['referral_pct']:g}% of the whole price. "
                        "*Confidence: official fee schedule (2026-11-28).*")
         with f2:
@@ -211,79 +221,125 @@ with tab_ecom:
 
 # ======================================================== QUICK-COMMERCE TAB ====
 with tab_qc:
-    limitations_banner("Scenario analysis — assumptions, not data", service.LIMITATIONS_QC)
+    limitations_banner("Scenario analysis: built on assumptions and third-party fee estimates, not on sales data.",
+                       service.LIMITATIONS_QC)
 
-    # Category picker sits OUTSIDE the form so the price/cost defaults update as soon as it changes.
-    k1, k2 = st.columns([3, 1])
-    show_all = k2.toggle("Show all categories", value=False,
-                         help="Off = groups dark stores typically stock (Grocery, Personal Care, Beauty, Pet, "
-                              "Home & Kitchen, Mobile, Office). This list is an assumption.")
+    # Product, category and platform sit outside the form so the defaults below update immediately.
+    r1, r2, r3 = st.columns([1.4, 2, 1])
+    pname = r1.text_input("Product name (optional)", placeholder="e.g. Masala chips 150 g",
+                          help="Just a label for your product. The calculation uses the price and cost below.")
+    show_all = st.session_state.get("qc_show_all", False)
     qcats = qc_categories(not show_all)
-    qlabels = [f"{c['category']}  ·  {c['parent_group']}  (median ₹{c['reference_price']:,.0f})" for c in qcats]
     qdefault = next((i for i, c in enumerate(qcats) if c["category"] == "Snack Foods"), 0)
-    qpick = k1.selectbox("Product category", range(len(qcats)), index=qdefault, format_func=lambda i: qlabels[i],
-                         help="Sets the reference price to the category's Amazon-snapshot median. Quick-commerce "
-                              "commission data by category does not exist, so commission stays platform-level.")
+    qpick = r2.selectbox("Category", range(len(qcats)), index=qdefault,
+                         format_func=lambda i: f"{qcats[i]['category']}  (typical ₹{qcats[i]['reference_price']:,.0f})",
+                         help="Fills in a typical price from the Amazon India data. Edit it if you know better.")
+    platform = r3.selectbox("Platform", ["blinkit", "zepto", "instamart"], format_func=str.title)
+    st.toggle("Show all categories", key="qc_show_all",
+              help="Off = categories quick-commerce stores usually stock (our assumption).")
     qcat = qcats[qpick]
+    pdef = qc_defaults(platform)
     ref_default = float(round(qcat["reference_price"]))
     cost_default = float(round(ref_default * qc_cost_ratio()))
 
     with st.form("qc"):
-        q1, q2, q3 = st.columns(3)
-        platform = q1.selectbox("Platform", ["blinkit", "zepto", "instamart"], format_func=str.title)
-        qcost = q2.number_input("Unit cost (₹)", min_value=0.0, value=cost_default, step=5.0,
-                                key=f"qcost_{qcat['category']}",
-                                help=f"Default = assumed {qc_cost_ratio():.0%} of the reference price. Enter your own.")
-        ref = q3.number_input("Reference (typical market) price (₹)", min_value=1.0, value=ref_default, step=5.0,
+        f1, f2 = st.columns(2)
+        ref = f1.number_input("Typical market price (₹)", min_value=1.0, value=ref_default, step=5.0,
                               key=f"qref_{qcat['category']}",
-                              help="Default = Amazon-snapshot median for the category (often multi-packs; "
-                                   "a quick-commerce single pack may be cheaper). Enter your own.")
-        s1, s2, s3, s4 = st.columns(4)
-        comm = s1.slider("Commission %  (third-party range 2–22)", 0.0, 30.0, 10.0, 0.5)
-        disc = s2.slider("Seller-funded discount %  (assumed)", 0.0, 40.0, 5.0, 0.5)
-        days = s3.slider("Days in dark store  (assumed; Zepto storage)", 0, 90, 21)
-        sens = s4.slider("Demand sensitivity  (assumed)", -6.0, -0.2, -2.5, 0.1,
-                         help="d log(sales) / d log(price). -0.5 ≈ what the Amazon data implies (weak, confounded).")
-        qgo = st.form_submit_button("Simulate", type="primary")
+                              help="Default: median Amazon India price for this category (often multi-packs, "
+                                   "so a single pack on quick commerce may be cheaper).")
+        qcost = f2.number_input("Your cost per unit (₹)", min_value=0.0, value=cost_default, step=5.0,
+                                key=f"qcost_{qcat['category']}",
+                                help=f"Default: {qc_cost_ratio():.0%} of the typical price (an assumption).")
+        with st.expander(f"Adjust assumptions (defaults for {platform.title()})"):
+            a1, a2 = st.columns(2)
+            c = pdef["commission"]
+            comm = a1.slider("Platform commission %", 0.0, 30.0, float(c["mid"]), 0.5, key=f"comm_{platform}",
+                             help=f"Third-party estimates for {platform.title()}: {c['low']:g}–{c['high']:g}%.")
+            disc = a2.slider("Discount you fund %", 0.0, 40.0, float(pdef["discount"]["mid"]), 0.5,
+                             help="Share of the price you give away as a discount (assumption).")
+            b1, b2 = st.columns(2)
+            choice = b1.select_slider("How strongly shoppers react to price", options=list(REACTION),
+                                      value="moderately",
+                                      help="Unknown for quick commerce. 'barely' is what the Amazon data suggests "
+                                           "(likely an underestimate); the others are assumptions.")
+            sens = REACTION[choice]
+            if pdef["has_storage_fee"]:
+                days = b2.slider("Days stock waits in the dark store", 0, 90, int(pdef["days"]["mid"]),
+                                 help="Zepto charges storage per day (third-party estimate).")
+            else:
+                days = int(pdef["days"]["mid"])
+                b2.caption(f"No storage fee figure for {platform.title()}, so days in store don't change the result.")
+        qgo = st.form_submit_button("Find best price", type="primary")
 
     if qgo or "qc_done" in st.session_state:
         st.session_state["qc_done"] = True
         q = simulate(platform=platform, cost=qcost, reference_price=ref, category=qcat["category"],
-                     commission_pct=comm, discount_pct=disc, days_in_store=days, sensitivity=sens)
-        st.markdown(f"**{qcat['category']}** on **{platform.title()}** · reference price {rs(ref)} · "
-                    f"cost {rs(qcost)}")
-        rec = q["recommended"]
-        m1, m2, m3 = st.columns(3)
-        m1.metric("Best price (your assumptions)", rs(rec["price"]))
-        if rec["at_band_cap"]:
-            m1.caption("⚠️ at the 1.6× cap — profit keeps rising with price under these assumptions.")
-        if rec["unit_economics"]:
-            ue = rec["unit_economics"]
-            m2.metric("Unit profit", rs(ue["unit_profit"], 1))
-            m3.metric("Margin", f"{100 * ue['unit_profit'] / rec['price']:.0f}% of price")
-            st.dataframe(pd.DataFrame({
-                "item": ["customer pays (after seller discount)", "commission", "per-unit platform fees",
-                         "GST on fees", "your cost", "unit profit"],
-                "₹": [ue["received"], -ue["commission"], -ue["per_unit_fees"], -ue["gst"], -qcost,
-                      ue["unit_profit"]]}), hide_index=True)
-        else:
-            st.error("No price in 0.6×–1.6× of the reference price covers cost and fees under these assumptions.")
-        st.caption("Not modelled for this platform (no figure found): " + ", ".join(q["not_modelled"]) +
-                   ". *Confidence: third-party estimates + assumptions.*")
+                     product_name=pname or None, commission_pct=comm, discount_pct=disc,
+                     days_in_store=days, sensitivity=sens)
+        title = f"**{pname}** ({qcat['category']})" if pname else f"**{qcat['category']}**"
+        st.markdown(f"{title} on **{platform.title()}** · typical price {rs(ref)} · your cost {rs(qcost)}")
 
-        st.subheader("How robust is this price?")
-        rsum = q["regret_summary"]
-        if rsum["median_pct"] is not None:
-            st.markdown(f"If one of 27 alternative scenarios (commission × sensitivity × discount, low/your/high) is "
-                        f"true instead, keeping this price loses a median **{rsum['median_pct']:.0f}%** (worst "
-                        f"**{rsum['worst_pct']:.0f}%**) of the best achievable profit proxy.")
-        g = pd.DataFrame(q["scenario_grid"])
-        g["cell"] = g.apply(lambda x: "none" if pd.isna(x["best_price"]) else
-                            f"₹{x['best_price']:,.0f}{'*' if x['at_band_cap'] else ''} ({x['regret_pct']:.0f}%)", axis=1)
-        piv = g.pivot_table(index=["commission_pct", "discount_pct"], columns="sensitivity_value",
-                            values="cell", aggfunc="first")
-        piv.columns = [f"sensitivity {c:g}" for c in piv.columns]
-        piv.index = [f"commission {c:g}%, discount {d:g}%" for c, d in piv.index]
-        st.dataframe(piv, width="stretch")
-        st.caption("Cell = best price for that scenario (* = band cap) and, in brackets, the profit proxy lost by "
-                   "keeping your price instead. Scenario analysis, not validated.")
+        rec = q["recommended"]
+        if not rec["unit_economics"]:
+            st.error("No price between 0.6× and 1.6× the typical price covers your cost and the platform's fees. "
+                     "Try a lower cost or a different platform.")
+            st.stop()
+        ue = rec["unit_economics"]
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Best price", rs(rec["price"]))
+        m1.caption("⚠️ At the top of the search range: under these assumptions a higher price keeps paying off."
+                   if rec["at_band_cap"] else f"{rec['price'] / ref - 1:+.0%} vs the typical price.")
+        m2.metric("Profit per unit", rs(ue["unit_profit"], 1))
+        m2.caption("After commission, fees and GST.")
+        m3.metric("Margin", f"{100 * ue['unit_profit'] / rec['price']:.0f}%")
+        m3.caption("Profit as a share of the price.")
+
+        left, right = st.columns(2)
+        with left:
+            st.subheader("Where your money goes")
+            st.dataframe(pd.DataFrame({
+                "": ["Customer pays", "Platform commission", "Platform fees", "GST on fees", "Your cost",
+                     "Your profit"],
+                "₹ per unit": [ue["received"], -ue["commission"], -ue["per_unit_fees"], -ue["gst"], -qcost,
+                               ue["unit_profit"]]}), hide_index=True, width="stretch",
+                column_config={"₹ per unit": st.column_config.NumberColumn(format="₹%.1f")})
+            if q["not_modelled"]:
+                st.caption(f"Not included (no figures found for {platform.title()}): {', '.join(q['not_modelled'])}.")
+        with right:
+            st.subheader("How sure is this price?")
+            by = {b["sensitivity_level"]: b for b in q["by_sensitivity"]}
+            labels = {"low": "If shoppers barely react to price", "mid": "With your assumption",
+                      "high": "If shoppers react strongly"}
+            for lvl in ("low", "mid", "high"):
+                b = by[lvl]
+                price = "no profitable price" if b["best_price"] is None else rs(b["best_price"])
+                cap = " (top of range)" if b["at_band_cap"] else ""
+                st.markdown(f"- {labels[lvl]}: **{price}**{cap}")
+            wm = pd.DataFrame(q["what_matters"]).dropna(subset=["regret_pct"])
+            if len(wm):
+                worst = wm.groupby("dimension")["regret_pct"].max()
+                names = {"sensitivity": "how strongly shoppers react to price", "commission": "the commission rate",
+                         "discount": "the discount you fund", "days": "days in the dark store"}
+                top = worst.idxmax()
+                others = [names[d] for d in worst.index if d != top]
+                st.markdown(f"**Biggest unknown: {names[top]}.** Getting it wrong could cost up to "
+                            f"{worst[top]:.0f}% of the achievable profit. " +
+                            (f"Getting {' or '.join(others)} wrong costs at most {worst.drop(top).max():.0f}%."
+                             if others else ""))
+
+        with st.expander("Advanced: all 27 scenarios"):
+            g = pd.DataFrame(q["scenario_grid"])
+            g["cell"] = g.apply(lambda x: "none" if pd.isna(x["best_price"]) else
+                                f"₹{x['best_price']:,.0f}{'*' if x['at_band_cap'] else ''} "
+                                f"({x['regret_pct']:.0f}% lost)", axis=1)
+            piv = g.pivot_table(index=["commission_pct", "discount_pct"], columns="sensitivity_value",
+                                values="cell", aggfunc="first")
+            piv.columns = [f"reaction {c:g}" for c in piv.columns]
+            piv.index = [f"commission {c:g}%, discount {d:g}%" for c, d in piv.index]
+            st.dataframe(piv, width="stretch")
+            st.caption("Each cell: the best price if that scenario were true (* = top of range), and the share "
+                       "of profit you'd lose by keeping the price recommended above.")
+        st.caption(f"Assumptions used: commission {comm:g}%, discount {disc:g}%, shoppers react {choice} "
+                   f"({sens:g})" + (f", {days} days in store" if pdef["has_storage_fee"] else "") +
+                   ". Scenario analysis, not a forecast.")

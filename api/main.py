@@ -47,6 +47,8 @@ class EcommerceRequest(BaseModel):
 
 class QuickCommerceRequest(BaseModel):
     platform: Literal["blinkit", "zepto", "instamart"]
+    product_name: str | None = Field(None, max_length=120, description="Your label for the product (not used in "
+                                     "the calculation)", examples=["Masala chips 150 g"])
     category: str | None = Field(None, description="Product category (see GET /quickcommerce/categories): "
                                  "sets reference price = its Amazon-snapshot median", examples=["Snack Foods"])
     cost: float | None = Field(None, ge=0, description="Unit cost; default = assumed 55% of reference price",
