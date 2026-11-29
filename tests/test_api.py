@@ -104,6 +104,40 @@ def test_simulate_overrides_change_the_answer():
     assert high["recommended"]["price"] > low["recommended"]["price"]
 
 
+def test_simulate_with_category_only_uses_median_and_assumed_cost():
+    b = client.post("/simulate/quickcommerce", json={"platform": "blinkit", "category": "Snack Foods"}).json()
+    snack = next(c for c in client.get("/quickcommerce/categories").json() if c["category"] == "Snack Foods")
+    assert b["inputs"]["reference_price"] == pytest.approx(snack["reference_price"])
+    assert b["inputs"]["cost"] == pytest.approx(0.55 * snack["reference_price"])   # assumed cost ratio
+    assert "Amazon" in b["inputs"]["reference_price_source"] and "assumed" in b["inputs"]["cost_source"]
+
+
+def test_simulate_explicit_price_and_cost_override_category():
+    b = client.post("/simulate/quickcommerce", json={"platform": "blinkit", "category": "Snack Foods",
+                                                     "reference_price": 50, "cost": 30}).json()
+    assert b["inputs"]["reference_price"] == 50 and b["inputs"]["cost"] == 30
+    assert b["inputs"]["category"] == "Snack Foods"
+    assert b["inputs"]["reference_price_source"] == "entered by user"
+
+
+def test_simulate_needs_category_or_price():
+    assert client.post("/simulate/quickcommerce", json={"platform": "blinkit", "cost": 10}).status_code == 422
+
+
+def test_simulate_unknown_category_404():
+    r = client.post("/simulate/quickcommerce", json={"platform": "blinkit", "category": "Spaceships"})
+    assert r.status_code == 404
+
+
+def test_quickcommerce_category_list():
+    typical = client.get("/quickcommerce/categories").json()
+    every = client.get("/quickcommerce/categories", params={"typical_only": False}).json()
+    names = {c["category"] for c in typical}
+    assert "Snack Foods" in names and "Men's Shoes" not in names
+    assert all(c["qc_typical"] for c in typical)
+    assert len(every) == 162 and names <= {c["category"] for c in every}
+
+
 @pytest.mark.parametrize("payload", [
     {"platform": "dunzo", "cost": 1, "reference_price": 100},
     {"platform": "zepto", "cost": 1, "reference_price": 0},

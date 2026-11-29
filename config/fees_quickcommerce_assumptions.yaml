@@ -77,3 +77,13 @@ cost_ratio_of_reference_price: 0.55   # assumed
 products: ["Snack Foods", "Coffee, Tea & Beverages", "Skin Care", "Personal Care"]
 
 price_band: {low: 0.6, high: 1.6}     # search 0.6x-1.6x the reference price (same as Segment 1)
+
+# ------------------------------------------------------- category picker (app) ----
+# Picking a product category sets the reference price to that category's Amazon-snapshot median
+# and the default cost to cost_ratio_of_reference_price x that price (both editable in the app).
+# There is NO category-specific quick-commerce commission data: the category changes the price
+# anchor only; commission ranges stay platform-level.
+category_selection:
+  # assumed: parent groups (config/category_map.csv) typically stocked by quick-commerce dark stores
+  typical_parent_groups: ["Grocery", "Health & Personal Care", "Beauty", "Pet Supplies",
+                          "Home & Kitchen", "Mobile", "Office & Industrial"]

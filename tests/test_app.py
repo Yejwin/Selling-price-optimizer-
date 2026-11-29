@@ -31,3 +31,16 @@ def test_quickcommerce_form_computes():
     at.button[1].click().run()
     assert not at.exception
     assert any(m.label.startswith("Best price") for m in at.metric)
+
+
+def test_quickcommerce_category_sets_reference_price_and_cost():
+    at = _app()
+    sb = next(s for s in at.selectbox if s.label == "Product category")
+    idx = next(i for i, o in enumerate(sb.options) if o.startswith("Coffee"))
+    sb.select(sb.options[idx]).run()
+    vals = {n.label: n.value for n in at.number_input}
+    ref = vals["Reference (typical market) price (₹)"]
+    assert ref > 0
+    assert vals["Unit cost (₹)"] == round(ref * 0.55)          # assumed cost ratio
+    at.button[1].click().run()
+    assert not at.exception

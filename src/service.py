@@ -82,6 +82,42 @@ def list_categories() -> list[dict]:
                    for r in s.itertuples()])
 
 
+def list_qc_categories(typical_only: bool = True) -> list[dict]:
+    """Categories for the quick-commerce tab, flagged if typically stocked by dark stores (assumed list)."""
+    typical = set(qc.load_assumptions()["category_selection"]["typical_parent_groups"])
+    s = load_stats()
+    rows = []
+    for r in s.sort_values(["parent_group", "english_name"]).itertuples():
+        is_typ = r.parent_group in typical
+        if typical_only and not is_typ:
+            continue
+        rows.append({"category": r.english_name, "parent_group": r.parent_group,
+                     "reference_price": r.median_price, "qc_typical": is_typ})
+    return _clean(rows)
+
+
+def resolve_qc_product(category: str | None, reference_price: float | None, cost: float | None) -> dict:
+    """Reference price + cost for the simulator: explicit values win; otherwise the category's
+    Amazon-snapshot median and cost = configured ratio x reference price (assumed)."""
+    cfg = qc.load_assumptions()
+    source = "entered by user"
+    if reference_price is None:
+        if not category:
+            raise ValueError("give either a product category or a reference price")
+        s = load_stats()
+        m = s[(s["english_name"] == category) | (s["categoryName"] == category)]
+        if m.empty:
+            raise KeyError(f"unknown category {category!r}")
+        reference_price = float(m["median_price"].iloc[0])
+        source = "Amazon India snapshot median for the category (often multi-packs)"
+    cost_source = "entered by user"
+    if cost is None:
+        cost = cfg["cost_ratio_of_reference_price"] * reference_price
+        cost_source = f"assumed {cfg['cost_ratio_of_reference_price']:.0%} of reference price"
+    return {"category": category, "reference_price": reference_price, "reference_price_source": source,
+            "cost": cost, "cost_source": cost_source}
+
+
 def list_fee_categories() -> list[str]:
     return sorted(fz.load_profile().referral)
 
@@ -169,14 +205,20 @@ def recommend_ecommerce(category: str, cost: float, weight_g: float, channel: st
 
 
 # ---------------------------------------------------------- quick commerce ----
-def simulate_quickcommerce(platform: str, cost: float, reference_price: float, *,
+def simulate_quickcommerce(platform: str, cost: float | None = None, reference_price: float | None = None, *,
+                           category: str | None = None,
                            commission_pct: float | None = None, discount_pct: float | None = None,
                            days_in_store: float | None = None, sensitivity: float | None = None) -> dict:
     """Best price under the chosen assumptions (defaults = mid), by sensitivity level, and the full
-    27-scenario grid with the regret of pricing for the chosen assumptions."""
+    27-scenario grid with the regret of pricing for the chosen assumptions.
+
+    Give a product `category` (reference price = its Amazon-snapshot median, cost = assumed ratio)
+    and/or explicit `reference_price` / `cost`, which take precedence."""
     base = qc.load_assumptions()
     if platform not in base["platforms"]:
         raise KeyError(f"unknown platform {platform!r}; expected one of {list(base['platforms'])}")
+    product = resolve_qc_product(category, reference_price, cost)
+    reference_price, cost = product["reference_price"], product["cost"]
     cfg = copy.deepcopy(base)
     v = qc.scenario_values(cfg, platform)
     chosen = {
@@ -212,7 +254,7 @@ def simulate_quickcommerce(platform: str, cost: float, reference_price: float, *
         "segment": "quick_commerce",
         "confidence": "scenario analysis: third_party_estimate + assumed (not validated)",
         "platform": platform,
-        "inputs": {"cost": cost, "reference_price": reference_price, **chosen},
+        "inputs": {**product, **chosen},
         "not_modelled": cfg["platforms"][platform].get("not_modelled", []),
         "recommended": {"price": best["price"], "expected_profit_proxy": best["expected_profit"],
                         "at_band_cap": best["at_band_cap"], "unit_economics": econ},

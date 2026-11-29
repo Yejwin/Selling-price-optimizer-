@@ -42,6 +42,16 @@ def recommend(**kw) -> dict:
     return service.recommend_ecommerce(**kw)
 
 
+@st.cache_data(show_spinner=False)
+def qc_categories(typical_only: bool) -> list[dict]:
+    return service.list_qc_categories(typical_only)
+
+
+@st.cache_data(show_spinner=False)
+def qc_cost_ratio() -> float:
+    return float(service.qc.load_assumptions()["cost_ratio_of_reference_price"])
+
+
 @st.cache_data(show_spinner="Running 27 scenarios...")
 def simulate(**kw) -> dict:
     return service.simulate_quickcommerce(**kw)
@@ -202,11 +212,32 @@ with tab_ecom:
 # ======================================================== QUICK-COMMERCE TAB ====
 with tab_qc:
     limitations_banner("Scenario analysis — assumptions, not data", service.LIMITATIONS_QC)
+
+    # Category picker sits OUTSIDE the form so the price/cost defaults update as soon as it changes.
+    k1, k2 = st.columns([3, 1])
+    show_all = k2.toggle("Show all categories", value=False,
+                         help="Off = groups dark stores typically stock (Grocery, Personal Care, Beauty, Pet, "
+                              "Home & Kitchen, Mobile, Office). This list is an assumption.")
+    qcats = qc_categories(not show_all)
+    qlabels = [f"{c['category']}  ·  {c['parent_group']}  (median ₹{c['reference_price']:,.0f})" for c in qcats]
+    qdefault = next((i for i, c in enumerate(qcats) if c["category"] == "Snack Foods"), 0)
+    qpick = k1.selectbox("Product category", range(len(qcats)), index=qdefault, format_func=lambda i: qlabels[i],
+                         help="Sets the reference price to the category's Amazon-snapshot median. Quick-commerce "
+                              "commission data by category does not exist, so commission stays platform-level.")
+    qcat = qcats[qpick]
+    ref_default = float(round(qcat["reference_price"]))
+    cost_default = float(round(ref_default * qc_cost_ratio()))
+
     with st.form("qc"):
         q1, q2, q3 = st.columns(3)
         platform = q1.selectbox("Platform", ["blinkit", "zepto", "instamart"], format_func=str.title)
-        qcost = q2.number_input("Unit cost (₹)", min_value=0.0, value=165.0, step=5.0)
-        ref = q3.number_input("Reference (typical market) price (₹)", min_value=1.0, value=299.0, step=5.0)
+        qcost = q2.number_input("Unit cost (₹)", min_value=0.0, value=cost_default, step=5.0,
+                                key=f"qcost_{qcat['category']}",
+                                help=f"Default = assumed {qc_cost_ratio():.0%} of the reference price. Enter your own.")
+        ref = q3.number_input("Reference (typical market) price (₹)", min_value=1.0, value=ref_default, step=5.0,
+                              key=f"qref_{qcat['category']}",
+                              help="Default = Amazon-snapshot median for the category (often multi-packs; "
+                                   "a quick-commerce single pack may be cheaper). Enter your own.")
         s1, s2, s3, s4 = st.columns(4)
         comm = s1.slider("Commission %  (third-party range 2–22)", 0.0, 30.0, 10.0, 0.5)
         disc = s2.slider("Seller-funded discount %  (assumed)", 0.0, 40.0, 5.0, 0.5)
@@ -217,8 +248,10 @@ with tab_qc:
 
     if qgo or "qc_done" in st.session_state:
         st.session_state["qc_done"] = True
-        q = simulate(platform=platform, cost=qcost, reference_price=ref, commission_pct=comm,
-                     discount_pct=disc, days_in_store=days, sensitivity=sens)
+        q = simulate(platform=platform, cost=qcost, reference_price=ref, category=qcat["category"],
+                     commission_pct=comm, discount_pct=disc, days_in_store=days, sensitivity=sens)
+        st.markdown(f"**{qcat['category']}** on **{platform.title()}** · reference price {rs(ref)} · "
+                    f"cost {rs(qcost)}")
         rec = q["recommended"]
         m1, m2, m3 = st.columns(3)
         m1.metric("Best price (your assumptions)", rs(rec["price"]))
