@@ -1,0 +1,16 @@
+# Runtime dependencies for the app (Docker image / hosting). EXACT versions: the pickled models in
+# artifacts/models.joblib must be loaded with the scikit-learn / LightGBM versions they were saved
+# with (recorded in artifacts/manifest.json). Training/EDA tools (duckdb, jupyter, bs4...) are not needed.
+numpy==2.5.5
+pandas==3.1.1
+pyarrow==26.0.1
+scipy==1.18.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+joblib==1.6.0
+PyYAML==6.0.4
+fastapi==0.165.0
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+streamlit==1.67.0
+altair==6.3.0

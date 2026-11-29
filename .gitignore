@@ -28,3 +28,4 @@ quick commerce 2026/
 zepto/
 *.csv
 !config/*.csv
+!artifacts/*.parquet

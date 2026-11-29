@@ -1,0 +1,27 @@
+{
+  "exported": "2026-11-29",
+  "models": [
+    "LightGBM, full",
+    "LightGBM, no reviews/stars",
+    "logistic, full"
+  ],
+  "versions": {
+    "python_packages": {
+      "scikit-learn": "1.9.1",
+      "lightgbm": "4.7.0",
+      "pandas": "3.1.1",
+      "numpy": "2.5.5"
+    }
+  },
+  "files": {
+    "models.joblib": {
+      "bytes": 4831110,
+      "sha256_16": "fed4408175b53f94"
+    },
+    "category_stats.parquet": {
+      "bytes": 17510,
+      "sha256_16": "cf5f7fd9d4c350d7"
+    }
+  },
+  "note": "Model-estimated sales proxy from a single cross-sectional Amazon India snapshot; not causal."
+}

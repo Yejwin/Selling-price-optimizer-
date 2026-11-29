@@ -1,0 +1,5 @@
+# Shell scripts and Docker files must keep LF line endings (they run on Linux)
+*.sh text eol=lf
+Dockerfile text eol=lf
+.dockerignore text eol=lf
+*.yml text eol=lf

@@ -1,0 +1,16 @@
+# Keep the image small and free of data: only code, config and artifacts/ are needed.
+.venv/
+data/
+models/
+amazon/
+archive/
+quick commerce 2026/
+zepto/
+notebooks/
+docs/
+tests/
+.git/
+.github/
+**/__pycache__/
+.pytest_cache/
+*.zip
