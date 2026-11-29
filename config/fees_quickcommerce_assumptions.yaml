@@ -2,7 +2,7 @@
 #
 # There is no official public rate card: commissions are agreed per brand/category during
 # onboarding. Values below are third-party claims collected by the project owner on 2026-11-27
-# (summarised in PROJECT_BRIEF.md section 3.2). Original source URLs: TODO (not recorded).
+# (summarised in PROJECT_BRIEF.md section 3.2).
 #
 # confidence tags:
 #   third_party_estimate - a figure claimed by a third-party source (not verified)
@@ -11,7 +11,6 @@
 # Fee items for which no figure was found are NOT modelled (listed under not_modelled), never invented.
 
 source: "Third-party claims as summarised in PROJECT_BRIEF.md section 3.2 (owner's research)"
-source_urls: TODO  # websites behind PROJECT_BRIEF.md section 3.2 figures (not recorded)
 date_accessed: "2026-11-27"
 
 platforms:
