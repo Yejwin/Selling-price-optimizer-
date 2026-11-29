@@ -263,12 +263,42 @@ def simulate_quickcommerce(platform: str, cost: float | None = None, reference_p
 
     grid = qc.sensitivity_grid(reference_price, cost, platform, cfg)
     oat = qc.one_at_a_time(reference_price, cost, platform, cfg)   # vary one unknown, others at your values
+
+    # Same "cases" as the Amazon tab: the data-implied reaction + the optimizer's assumed reactions,
+    # each with its best price and a profit curve over the same price grid.
+    prices = qc.price_grid(reference_price, cfg)
+    ue_grid = qc.unit_economics(prices, cost, platform, chosen["commission_pct"], chosen["discount_pct"],
+                                chosen["days_in_store"], cfg)
+    unit = ue_grid["unit_profit"]
+    near_pct = op.load_config()["near_optimal_pct"] / 100
+    case_values = [base["demand_sensitivity"]["low"]] + list(op.load_config()["response_scenarios"]["elasticities"])
+    curve = pd.DataFrame({"price": prices, "unit_profit": unit, "commission": ue_grid["commission"],
+                          "fees": ue_grid["commission"] + ue_grid["per_unit_fees"] + ue_grid["gst"],
+                          "feasible": unit > 0})
+    cases = []
+    for i, e in enumerate(case_values):
+        exp = qc.sales_proxy(prices, reference_price, e) * unit
+        col = f"expected_profit_{e:g}"
+        curve[col] = exp
+        ok = unit > 0
+        if not ok.any():
+            cases.append({"sensitivity": e, "based_on_data": i == 0, "recommended_price": None})
+            continue
+        j = int(np.argmax(np.where(ok, exp, -np.inf)))
+        near = prices[ok & (exp >= exp[j] * near_pct)]
+        econ = {k: float(np.asarray(v)[j]) if np.ndim(v) else float(v) for k, v in ue_grid.items()}
+        cases.append({"sensitivity": e, "based_on_data": i == 0, "recommended_price": float(prices[j]),
+                      "unit_profit": float(unit[j]), "at_band_cap": bool(j == len(prices) - 1),
+                      "near_optimal_range": [float(near.min()), float(near.max())], "unit_economics": econ})
     return _clean({
         "segment": "quick_commerce",
         "confidence": "scenario analysis: third_party_estimate + assumed (not validated)",
         "platform": platform,
         "inputs": {"product_name": product_name or None, **product, **chosen},
         "what_matters": oat,
+        "cases": cases,
+        "search_band": [float(prices[0]), float(prices[-1])],
+        "profit_curve": curve.to_dict("records"),
         "not_modelled": cfg["platforms"][platform].get("not_modelled", []),
         "recommended": {"price": best["price"], "expected_profit_proxy": best["expected_profit"],
                         "at_band_cap": best["at_band_cap"], "unit_economics": econ},

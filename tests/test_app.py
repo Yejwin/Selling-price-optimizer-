@@ -30,7 +30,7 @@ def test_quickcommerce_form_computes():
     at = _app()
     at.button[1].click().run()
     assert not at.exception
-    assert any(m.label == "Best price" for m in at.metric)
+    assert any(m.label == "Based on Amazon data" for m in at.tabs[1].metric)
 
 
 def test_quickcommerce_category_sets_reference_price_and_cost():
@@ -42,19 +42,21 @@ def test_quickcommerce_category_sets_reference_price_and_cost():
     ref = vals["Typical market price (₹)"]
     assert ref > 0
     assert vals["Your cost per unit (₹)"] == round(ref * 0.55)          # assumed cost ratio
-    at.text_input[0].input("Masala chips 150 g").run()
+    at.text_input[0].input("Masala chips 150 g")      # inside the form: applied on submit
     at.button[1].click().run()
     assert not at.exception
     assert any("Masala chips 150 g" in m.value for m in at.markdown)
-    assert any(m.label == "Best price" for m in at.metric)
-    assert any("What matters most" in m.value for m in at.markdown)
+    t = at.tabs[1]
+    labels = [m.label for m in t.metric]
+    assert "Based on Amazon data" in labels and any(l.startswith("If shoppers react") for l in labels)
+    assert {"Your profit", "What matters most"} <= {h.value for h in t.subheader}
 
 
 def test_platform_changes_default_commission():
     at = _app()
-    sb = next(s for s in at.selectbox if s.label == "Platform")
+    sb = next(s for s in at.selectbox if s.label == "Which app?")
     sb.select("zepto").run()
-    comm = next(s for s in at.slider if s.label == "Platform commission %")
+    comm = next(s for s in at.slider if s.label == "App's commission %")
     assert comm.value == 11.0                                          # Zepto mid (assumed)
 
 
@@ -80,3 +82,20 @@ def test_ecommerce_self_ship_shows_courier_row():
     vals = dict(zip(df.iloc[:, 0], df.iloc[:, 1]))
     assert vals["Your courier"] == -60.0
     assert not at.exception
+
+
+def test_quickcommerce_matches_amazon_layout_and_profit_adds_up():
+    at = _app()
+    at.button[0].click().run()
+    at.button[1].click().run()
+    assert not at.exception
+    amazon, qc = at.tabs[0], at.tabs[1]
+    # same building blocks on both tabs
+    for t in (amazon, qc):
+        assert "Your profit" in [h.value for h in t.subheader]
+        assert any(m.label == "Based on Amazon data" for m in t.metric)
+        assert any(s.label == "Show profit and fees at" for s in t.selectbox)
+    df = qc.dataframe[0].value
+    vals = dict(zip(df.iloc[:, 0], df.iloc[:, 1]))
+    parts = sum(v for k, v in vals.items() if k != "Your profit")
+    assert parts == __import__("pytest").approx(vals["Your profit"], abs=0.01)
