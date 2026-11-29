@@ -1,0 +1,79 @@
+# Quick-commerce (Blinkit / Zepto / Instamart) unit economics: ASSUMPTIONS ONLY.
+#
+# There is no official public rate card: commissions are agreed per brand/category during
+# onboarding. Values below are third-party claims collected by the project owner on 2026-11-27
+# (summarised in PROJECT_BRIEF.md section 3.2). Original source URLs: TODO (not recorded).
+#
+# confidence tags:
+#   third_party_estimate - a figure claimed by a third-party source (not verified)
+#   assumed              - the project owner's modelling choice (no source)
+# Every `mid` value is a modelling choice -> assumed, even when it sits inside a third-party range.
+# Fee items for which no figure was found are NOT modelled (listed under not_modelled), never invented.
+
+source: "Third-party claims as summarised in PROJECT_BRIEF.md section 3.2 (owner's research)"
+source_urls: TODO
+date_accessed: "2026-11-27"
+
+platforms:
+  blinkit:
+    commission_pct:
+      low: 2           # third_party_estimate (sources vary: 2-18% and 8-20%)
+      mid: 10          # assumed
+      high: 20         # third_party_estimate
+    inwarding_fee_per_unit: 5        # third_party_estimate
+    gst_on_fees_pct: 18              # GST on platform fees (same rule as Amazon's page); assumed to apply
+    not_modelled: [storage, fulfilment, marketing/ads, penalties]
+
+  zepto:
+    commission_pct:
+      low: 3           # third_party_estimate (3-20%)
+      mid: 11          # assumed
+      high: 20         # third_party_estimate
+    fulfilment_fee_per_unit: 55      # third_party_estimate
+    storage_per_unit_per_day:        # third_party_estimate; tiered by days held in the dark store
+      d1_21: 1.0
+      d22_45: 1.5
+      d46_plus: 2.0
+    gst_on_fees_pct: 18
+    not_modelled: [inwarding, marketing/ads, penalties]
+
+  instamart:
+    commission_pct:
+      low: 3           # third_party_estimate (3-18%)
+      mid: 12          # assumed
+      high: 22         # third_party_estimate (one report suggests 20-22%)
+    gst_on_fees_pct: 18
+    not_modelled: [inwarding, storage, fulfilment, marketing/ads, penalties]
+
+common:
+  seller_funded_discount_pct:        # assumed: share of the list price the seller funds as a discount
+    low: 0
+    mid: 5
+    high: 15
+  days_in_dark_store:                # assumed: average days a unit waits in a dark store before sale
+    low: 7
+    mid: 21
+    high: 45
+  # assumed: commission is charged on the price the customer pays AFTER the seller-funded discount
+  commission_base: price_after_seller_discount
+
+# ------------------------------------------------------------------ demand ----
+# Sales proxy shape reused from Segment 1: S(p) = (p / reference_price) ^ sensitivity
+# (the same constant-response form as the Day 4 assumed-response scenarios).
+demand_sensitivity:
+  low: -0.5     # from Segment 1 data: fitted models' median d log S / d log p is about -0.5
+                # (docs/results.md, demand section). Weak because of cross-sectional confounding.
+  mid: -2.5     # assumed (widened; same as the Day 4 robust scenario)
+  high: -4.0    # assumed (widened)
+  confidence: assumed
+
+# ---------------------------------------------------------------- products ----
+# Illustrative products, named by Amazon snapshot category. The simulator looks up each one's
+# reference price = median listing price of that category in the snapshot
+# (data/processed/category_stats.parquet, built by `python -m src.evaluate --policy`) - a
+# data-derived anchor, but Amazon listings are often multi-packs, so quick-commerce single packs
+# may be cheaper. cost_ratio is assumed.
+cost_ratio_of_reference_price: 0.55   # assumed
+products: ["Snack Foods", "Coffee, Tea & Beverages", "Skin Care", "Personal Care"]
+
+price_band: {low: 0.6, high: 1.6}     # search 0.6x-1.6x the reference price (same as Segment 1)

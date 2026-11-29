@@ -295,3 +295,140 @@ Pool: 3,000 random test listings; 1,551 excluded because the current price is ou
 
 Figure: `docs/figures/threshold_profit_curves.png`. Near-optimal = prices with >= 95% of the best expected profit proxy.
 <!-- END policy -->
+
+<!-- BEGIN quickcommerce -->
+## Quick-commerce scenario simulator (`python -m src.simulator_qc`)
+
+**Scenario analysis under stated assumptions - not estimated from data, not validated.** Commission and per-unit fees are third-party estimates; mid values, discounts, days held, cost (55% of reference price) and the demand sensitivities are assumptions (`config/fees_quickcommerce_assumptions.yaml`). Reference prices = Amazon snapshot category medians (often multi-packs). Fees not modelled for lack of a figure are listed in the config. Sales proxy S(p) = (p / reference)^sensitivity; low sensitivity (-0.5) is Segment 1's data-implied value, mid/high are widened assumptions.
+
+### Unit economics at the reference price (mid assumptions)
+| product | platform | price | cost | received | commission | per-unit fees | GST on fees | unit profit | margin % of price |
+|---|---|---|---|---|---|---|---|---|---|
+| Snack Foods | blinkit | 299 | 164 | 284 | 28.4 | 5 | 6.0 | 80.2 | 27% |
+| Snack Foods | zepto | 299 | 164 | 284 | 31.2 | 76 | 19.3 | -6.9 | -2% |
+| Snack Foods | instamart | 299 | 164 | 284 | 34.1 | 0 | 6.1 | 79.4 | 27% |
+| Coffee, Tea & Beverages | blinkit | 355 | 195 | 337 | 33.7 | 5 | 7.0 | 96.3 | 27% |
+| Coffee, Tea & Beverages | zepto | 355 | 195 | 337 | 37.1 | 76 | 20.4 | 8.5 | 2% |
+| Coffee, Tea & Beverages | instamart | 355 | 195 | 337 | 40.5 | 0 | 7.3 | 94.2 | 27% |
+| Skin Care | blinkit | 314 | 173 | 298 | 29.8 | 5 | 6.3 | 84.5 | 27% |
+| Skin Care | zepto | 314 | 173 | 298 | 32.8 | 76 | 19.6 | -2.8 | -1% |
+| Skin Care | instamart | 314 | 173 | 298 | 35.8 | 0 | 6.4 | 83.4 | 27% |
+| Personal Care | blinkit | 302 | 166 | 287 | 28.7 | 5 | 6.1 | 81.0 | 27% |
+| Personal Care | zepto | 302 | 166 | 287 | 31.6 | 76 | 19.4 | -6.1 | -2% |
+| Personal Care | instamart | 302 | 166 | 287 | 34.4 | 0 | 6.2 | 80.2 | 27% |
+
+### Recommended price / expected profit proxy by demand sensitivity (mid fees and discount)
+| product | platform | sensitivity low (-0.5) | sensitivity mid (-2.5) | sensitivity high (-4) |
+|---|---|---|---|---|
+| Snack Foods | blinkit | 478 (band cap) / proxy 182.0 | 339 / proxy 83.1 | 271 / proxy 84.1 |
+| Snack Foods | zepto | 478 (band cap) / proxy 111.5 | 478 (band cap) / proxy 43.6 | 410 / proxy 24.0 |
+| Snack Foods | instamart | 478 (band cap) / proxy 178.2 | 336 / proxy 81.8 | 269 / proxy 83.8 |
+| Coffee, Tea & Beverages | blinkit | 568 (band cap) / proxy 217.2 | 400 / proxy 99.4 | 320 / proxy 101.4 |
+| Coffee, Tea & Beverages | zepto | 568 (band cap) / proxy 146.0 | 568 (band cap) / proxy 57.0 | 460 / proxy 33.8 |
+| Coffee, Tea & Beverages | instamart | 568 (band cap) / proxy 211.8 | 399 / proxy 97.2 | 319 / proxy 99.5 |
+| Skin Care | blinkit | 502 (band cap) / proxy 191.4 | 355 / proxy 87.5 | 284 / proxy 88.7 |
+| Skin Care | zepto | 502 (band cap) / proxy 120.7 | 502 (band cap) / proxy 47.2 | 423 / proxy 26.5 |
+| Skin Care | instamart | 502 (band cap) / proxy 187.2 | 353 / proxy 85.9 | 282 / proxy 88.0 |
+| Personal Care | blinkit | 483 (band cap) / proxy 184.0 | 342 / proxy 83.9 | 274 / proxy 85.0 |
+| Personal Care | zepto | 483 (band cap) / proxy 113.5 | 483 (band cap) / proxy 44.4 | 413 / proxy 24.5 |
+| Personal Care | instamart | 483 (band cap) / proxy 180.1 | 339 / proxy 82.7 | 272 / proxy 84.7 |
+
+### Robustness: price for the mid scenario, then measure regret if another scenario is true
+Regret = expected profit proxy lost vs the best price for that scenario (27 = 3 commission x 3 sensitivity x 3 discount levels, days held at mid).
+
+| product | platform | mid-scenario price | best price range (27 scenarios) | scenarios within +-5% of mid price | regret of mid price: median | regret: worst | scenarios with no profitable price |
+|---|---|---|---|---|---|---|---|
+| Snack Foods | blinkit | 339 | 233-478 | 11% | 17.2% | 57.8% | 0/27 |
+| Snack Foods | zepto | 478 | 351-478 | 74% | 0.0% | 28.7% | 0/27 |
+| Snack Foods | instamart | 336 | 227-478 | 11% | 18.0% | 58.9% | 0/27 |
+| Coffee, Tea & Beverages | blinkit | 400 | 275-568 | 15% | 17.3% | 58.4% | 0/27 |
+| Coffee, Tea & Beverages | zepto | 568 | 394-568 | 63% | 0.0% | 36.0% | 0/27 |
+| Coffee, Tea & Beverages | instamart | 399 | 270-568 | 11% | 18.1% | 58.9% | 0/27 |
+| Skin Care | blinkit | 355 | 244-502 | 11% | 17.4% | 58.1% | 0/27 |
+| Skin Care | zepto | 502 | 363-502 | 70% | 0.0% | 30.9% | 0/27 |
+| Skin Care | instamart | 353 | 239-502 | 11% | 18.1% | 58.8% | 0/27 |
+| Personal Care | blinkit | 342 | 235-483 | 15% | 17.3% | 58.0% | 0/27 |
+| Personal Care | zepto | 483 | 354-483 | 74% | 0.0% | 29.2% | 0/27 |
+| Personal Care | instamart | 339 | 230-483 | 15% | 18.2% | 59.1% | 0/27 |
+
+Note: when the mid-scenario price is itself at the band cap (Zepto, where the assumed Rs 55 fulfilment fee makes margins thin), low regret means 'most scenarios also want the cap', not that the price is well determined.
+
+### Which unknown matters most? (vary one, others at mid)
+| platform | unknown varied (others at mid) | to | best price (range over products) | regret of mid price (median over products) |
+|---|---|---|---|---|
+| blinkit | commission | low (2) | 306-361 | 1.7% |
+| blinkit | commission | high (20) | 391-462 | 4.7% |
+| blinkit | discount | low (0) | 322-380 | 0.5% |
+| blinkit | discount | high (15) | 379-447 | 2.7% |
+| blinkit | sensitivity | low (-0.5) | 478-568 (band cap) | 41.5% |
+| blinkit | sensitivity | high (-4) | 271-320 | 18.0% |
+| zepto | commission | low (3) | 462-518 | 0.4% |
+| zepto | commission | high (20) | 478-568 (band cap) | 0.0% |
+| zepto | discount | low (0) | 478-546 | 0.0% |
+| zepto | discount | high (15) | 478-568 (band cap) | 0.0% |
+| zepto | sensitivity | low (-0.5) | 478-568 (band cap) | 0.0% |
+| zepto | sensitivity | high (-4) | 410-460 | 11.1% |
+| zepto | days | low (7) | 478-541 | 0.0% |
+| zepto | days | high (45) | 478-568 (band cap) | 0.0% |
+| instamart | commission | low (3) | 299-355 | 2.2% |
+| instamart | commission | high (22) | 390-463 | 5.0% |
+| instamart | discount | low (0) | 319-379 | 0.5% |
+| instamart | discount | high (15) | 376-446 | 2.7% |
+| instamart | sensitivity | low (-0.5) | 478-568 (band cap) | 42.0% |
+| instamart | sensitivity | high (-4) | 269-319 | 18.1% |
+
+### Full sensitivity table: Snack Foods, blinkit (best price; * = band cap; (regret of mid price))
+| commission | seller discount | sens. low (-0.5) | sens. mid (-2.5) | sens. high (-4) |
+|---|---|---|---|---|
+| low (2%) | low (0%) | 478* (36%) | 291 (4%) | 233 (37%) |
+| low (2%) | mid (5%) | 478* (37%) | 306 (2%) | 245 (31%) |
+| low (2%) | high (15%) | 478* (42%) | 342 (0%) | 274 (17%) |
+| mid (10%) | low (0%) | 478* (39%) | 322 (0%) | 258 (25%) |
+| mid (10%) | mid (5%) | 478* (41%) | 339 (0%) | 271 (18%) |
+| mid (10%) | high (15%) | 478* (47%) | 379 (3%) | 303 (6%) |
+| high (20%) | low (0%) | 478* (46%) | 372 (2%) | 297 (8%) |
+| high (20%) | mid (5%) | 478* (49%) | 391 (5%) | 313 (3%) |
+| high (20%) | high (15%) | 478* (58%) | 437 (17%) | 350 (1%) |
+
+### Full sensitivity table: Snack Foods, zepto (best price; * = band cap; (regret of mid price))
+| commission | seller discount | sens. low (-0.5) | sens. mid (-2.5) | sens. high (-4) |
+|---|---|---|---|---|
+| low (3%) | low (0%) | 478* (0%) | 439 (1%) | 351 (29%) |
+| low (3%) | mid (5%) | 478* (0%) | 462 (0%) | 370 (22%) |
+| low (3%) | high (15%) | 478* (0%) | 478* (0%) | 413 (9%) |
+| mid (11%) | low (0%) | 478* (0%) | 478* (0%) | 389 (16%) |
+| mid (11%) | mid (5%) | 478* (0%) | 478* (0%) | 410 (10%) |
+| mid (11%) | high (15%) | 478* (0%) | 478* (0%) | 458 (1%) |
+| high (20%) | low (0%) | 478* (0%) | 478* (0%) | 444 (3%) |
+| high (20%) | mid (5%) | 478* (0%) | 478* (0%) | 467 (0%) |
+| high (20%) | high (15%) | 478* (0%) | 478* (0%) | 478* (0%) |
+
+### Full sensitivity table: Snack Foods, instamart (best price; * = band cap; (regret of mid price))
+| commission | seller discount | sens. low (-0.5) | sens. mid (-2.5) | sens. high (-4) |
+|---|---|---|---|---|
+| low (3%) | low (0%) | 478* (36%) | 284 (4%) | 227 (39%) |
+| low (3%) | mid (5%) | 478* (37%) | 299 (2%) | 239 (33%) |
+| low (3%) | high (15%) | 478* (42%) | 334 (0%) | 267 (19%) |
+| mid (12%) | low (0%) | 478* (40%) | 319 (0%) | 255 (24%) |
+| mid (12%) | mid (5%) | 478* (42%) | 336 (0%) | 269 (18%) |
+| mid (12%) | high (15%) | 478* (48%) | 376 (3%) | 301 (6%) |
+| high (22%) | low (0%) | 478* (47%) | 370 (2%) | 296 (7%) |
+| high (22%) | mid (5%) | 478* (50%) | 390 (5%) | 312 (3%) |
+| high (22%) | high (15%) | 478* (59%) | 436 (18%) | 348 (1%) |
+
+### Days held in the dark store (Zepto storage fee; mid commission/discount/sensitivity)
+| product | platform | days held | storage per unit | best price | unit profit |
+|---|---|---|---|---|---|
+| Snack Foods | zepto | low (7) | 7.0 | 478 | 157.5 |
+| Snack Foods | zepto | mid (21) | 21.0 | 478 | 141.0 |
+| Snack Foods | zepto | high (45) | 57.0 | 478 | 98.5 |
+| Coffee, Tea & Beverages | zepto | low (7) | 7.0 | 541 | 178.8 |
+| Coffee, Tea & Beverages | zepto | mid (21) | 21.0 | 568 | 184.6 |
+| Coffee, Tea & Beverages | zepto | high (45) | 57.0 | 568 | 142.1 |
+| Skin Care | zepto | low (7) | 7.0 | 496 | 164.2 |
+| Skin Care | zepto | mid (21) | 21.0 | 502 | 152.6 |
+| Skin Care | zepto | high (45) | 57.0 | 502 | 110.1 |
+| Personal Care | zepto | low (7) | 7.0 | 482 | 159.2 |
+| Personal Care | zepto | mid (21) | 21.0 | 483 | 143.5 |
+| Personal Care | zepto | high (45) | 57.0 | 483 | 101.0 |
+<!-- END quickcommerce -->
